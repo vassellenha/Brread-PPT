@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brread! — Laporan Market Day Kewirausahaan | Kelompok 6</title>
+<meta name="description" content="Brread! Es Krim Sandwich Singapore Style. Laporan Market Day Kewirausahaan Kelompok 6, Telkom University Jakarta.">
+<meta name="theme-color" content="#f7a3b6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#fff4e6; --cream2:#ffe8d0; --pink:#f7a3b6; --pink-l:#fde0e7; --red:#c9435c;
+  --brown:#5a2a18; --brown-d:#3d1a0e; --blue:#4a8fc7; --blue-l:#dcecf8; --ink:#4a2416; --mute:#8a6a5c;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#2b130a;overflow:hidden;font-family:'Poppins',system-ui,sans-serif;color:var(--ink)}
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{width:1920px;height:1080px;position:relative;transform-origin:center center;flex:none;background:var(--cream);overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.slide{position:absolute;inset:0;padding:90px 120px 100px;opacity:0;visibility:hidden;transition:opacity .45s ease, visibility .45s;display:flex;flex-direction:column}
+.slide.active{opacity:1;visibility:visible}
+.slide.active .rise{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
+.slide.active .rise:nth-child(2){animation-delay:.08s}
+.slide.active .rise:nth-child(3){animation-delay:.16s}
+.slide.active .rise:nth-child(4){animation-delay:.24s}
+.slide.active .rise:nth-child(5){animation-delay:.32s}
+.slide.active .rise:nth-child(6){animation-delay:.40s}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.slide,.slide.active .rise{animation:none!important;transition:none!important}}
+
+/* type */
+.eyebrow{font-size:26px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--red);margin-bottom:14px}
+h1{font-size:112px;line-height:1.02;font-weight:800;color:var(--brown-d);letter-spacing:-.02em}
+h2{font-size:68px;line-height:1.1;font-weight:700;color:var(--brown-d);letter-spacing:-.01em;margin-bottom:44px;max-width:1500px}
+h3{font-size:34px;font-weight:600;color:var(--brown-d);margin-bottom:10px}
+p,li{font-size:32px;line-height:1.45}
+.lead{font-size:38px;line-height:1.4;color:var(--ink)}
+.mute{color:var(--mute)}
+.b{font-weight:700}
+.red{color:var(--red)}
+
+/* layout */
+.row{display:flex;gap:56px;align-items:stretch}
+.col{flex:1;min-width:0}
+.grow{flex:1}
+.center{align-items:center;justify-content:center}
+.card{background:#fff;border-radius:32px;padding:40px 44px;box-shadow:0 10px 30px rgba(90,42,24,.08)}
+.card.pink{background:var(--pink-l)}
+.card.brown{background:var(--brown);color:var(--cream)}
+.card.brown h3{color:#fff}
+.card.blue{background:var(--blue-l)}
+.pill{display:inline-block;background:var(--pink);color:var(--brown-d);font-weight:600;font-size:24px;padding:8px 22px;border-radius:99px}
+.photo{border-radius:28px;object-fit:cover;box-shadow:0 14px 36px rgba(90,42,24,.22);display:block}
+.cap{font-size:22px;color:var(--mute);margin-top:12px}
+
+ul.dots{list-style:none}
+ul.dots li{position:relative;padding-left:44px;margin-bottom:18px}
+ul.dots li::before{content:"";position:absolute;left:0;top:.5em;width:20px;height:20px;border-radius:50%;background:var(--pink)}
+ul.dots.bad li::before{background:var(--red)}
+ul.dots.good li::before{background:var(--blue)}
+
+/* tables */
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:28px;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 10px 30px rgba(90,42,24,.08)}
+th{background:var(--brown);color:#fff;font-weight:600;text-align:left;padding:18px 26px;font-size:25px}
+td{padding:15px 26px;border-top:1px solid #f3e4d6}
+td.n,th.n{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+tr.tot td{background:var(--pink-l);font-weight:700;border-top:2px solid var(--pink)}
+tr.sub td{background:var(--cream2);font-weight:600}
+
+/* stats */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
+.kpi{background:#fff;border-radius:32px;padding:44px 36px;box-shadow:0 10px 30px rgba(90,42,24,.08);border-top:12px solid var(--pink)}
+.kpi:nth-child(2){border-color:var(--red)} .kpi:nth-child(3){border-color:var(--brown)} .kpi:nth-child(4){border-color:var(--blue)}
+.kpi .v{font-size:76px;font-weight:800;color:var(--brown-d);line-height:1;letter-spacing:-.02em}
+.kpi .v small{font-size:34px;font-weight:600;margin-right:6px;color:var(--mute)}
+.kpi .l{font-size:27px;color:var(--mute);margin-top:16px;font-weight:500}
+.big{white-space:nowrap;font-size:96px;font-weight:800;line-height:1;letter-spacing:-.02em;color:var(--red)}
+
+/* bars */
+.bars .br{display:grid;grid-template-columns:330px 1fr 190px;align-items:center;gap:24px;margin-bottom:22px;font-size:30px}
+.bars .track{background:#fff;border-radius:99px;height:56px;overflow:hidden;box-shadow:inset 0 0 0 2px #f3e4d6}
+.bars .fill{height:100%;border-radius:99px;background:var(--brown);width:0;transition:width 1s cubic-bezier(.2,.8,.2,1) .25s}
+.bars .fill.top{background:var(--red)}
+.slide.active .bars .fill{width:var(--w)}
+.bars .val{font-weight:700}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:26px;counter-reset:s}
+.step{background:#fff;border-radius:28px;padding:36px 28px;position:relative;box-shadow:0 10px 30px rgba(90,42,24,.08)}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;font-size:32px;margin-bottom:22px}
+.step p{font-size:27px;line-height:1.4}
+
+/* timeline */
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;position:relative;margin-top:20px}
+.tl::before{content:"";position:absolute;left:0;right:0;top:19px;height:6px;background:var(--pink);border-radius:9px}
+.tl .t{position:relative;padding-top:58px}
+.tl .t::before{content:"";position:absolute;top:0;left:0;width:44px;height:44px;border-radius:50%;background:var(--red);border:8px solid var(--cream)}
+.tl .t .d{font-weight:700;font-size:30px;color:var(--red);margin-bottom:6px}
+.tl .t p{font-size:27px;line-height:1.4}
+
+/* waterfall */
+.wf{display:flex;align-items:flex-end;gap:28px;height:470px}
+.wf .c{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.wf .bar{width:100%;border-radius:20px 20px 0 0;height:0;transition:height 1s cubic-bezier(.2,.8,.2,1) .3s}
+.slide.active .wf .bar{height:var(--h)}
+.wf .amt{font-size:30px;font-weight:700;margin-bottom:10px}
+.wf .lab{font-size:25px;margin-top:14px;text-align:center;color:var(--mute);height:76px;font-weight:500}
+
+
+.xl li,.xl p.lead{font-size:42px!important;margin-bottom:26px}
+.xl table{font-size:36px}.xl th{font-size:30px}.xl td{padding:26px 32px}
+.xl .kpi{padding:64px 40px}.xl .kpi .v{font-size:92px}.xl .kpi .l{font-size:32px}
+.xl .card p{font-size:36px}.xl .big{font-size:130px}.xl .card{padding:56px 48px}
+.xl .vc{align-content:center}
+.tight table{font-size:21px}.tight td{padding:8px 24px}.tight th{padding:12px 24px;font-size:21px}
+/* chrome */
+.logo-corner{position:absolute;top:44px;right:80px;height:70px;opacity:.95}
+.foot{position:absolute;left:120px;right:120px;bottom:34px;display:flex;justify-content:space-between;font-size:20px;color:var(--mute)}
+#bar{position:absolute;left:0;top:0;height:8px;background:var(--red);width:0;transition:width .4s;z-index:5}
+#nav{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:10;opacity:0;transition:opacity .3s}
+body:hover #nav{opacity:1}
+#nav button{font:600 15px 'Poppins',sans-serif;background:rgba(255,244,230,.92);color:var(--brown-d);border:0;border-radius:99px;padding:8px 18px;cursor:pointer}
+#nav button:hover{background:#fff}
+
+/* title/closing slide */
+.s-title{background:var(--pink);justify-content:center;padding:0 120px}
+.s-title .blob{position:absolute;border-radius:50%;background:var(--cream);opacity:.5}
+.s-dark{background:var(--brown-d);color:var(--cream)}
+.s-dark h2{color:#fff} .s-dark .eyebrow{color:var(--pink)}
+.s-pink{background:var(--pink-l)}
+
+@media print{
+  html,body{overflow:visible;background:#fff}
+  #viewport{position:static;display:block}
+  #stage{transform:none!important;width:auto;height:auto;box-shadow:none;overflow:visible}
+  .slide{position:relative;opacity:1!important;visibility:visible!important;width:1920px;height:1080px;page-break-after:always}
+  #nav,#bar{display:none}
+  @page{size:1920px 1080px;margin:0}
+}
+</style>
+</head>
+<body>
+<div id="viewport">
+<div id="stage">
+<div id="bar"></div>
+
+<!-- 1 TITLE -->
+<section class="slide s-title">
+  <div class="blob" style="width:760px;height:760px;right:-160px;top:-200px"></div>
+  <div class="blob" style="width:420px;height:420px;right:300px;bottom:-180px;opacity:.35"></div>
+  <div class="row" style="align-items:center;position:relative">
+    <div class="col rise">
+      <div class="pill" style="background:var(--cream)">Laporan Market Day · Kewirausahaan</div>
+      <h1 style="margin-top:34px">Brread!</h1>
+      <p class="lead" style="font-size:48px;font-weight:600;color:var(--brown-d);margin-top:14px">Es Krim Sandwich Singapore Style</p>
+      <p style="margin-top:60px;font-size:28px;color:var(--brown-d)"><b>Kelompok 6</b> · Kelas S1SI-KJ-23-03<br>Sistem Informasi · Fakultas Rekayasa Industri<br>Telkom University Kampus Jakarta · 2026</p>
+      <p style="margin-top:22px;font-size:26px;color:var(--brown)">Dosen pengampu: Muhammad Ardiansyah, S.Kom., M.M</p>
+    </div>
+    <div style="width:640px;text-align:center" class="rise"><img src="img/image2.png" alt="Logo Brread!" style="width:640px;filter:drop-shadow(0 20px 30px rgba(90,42,24,.25))"></div>
+  </div>
+</section>
+
+<!-- 2 RINGKASAN -->
+<section class="slide xl">
+  <div class="eyebrow rise">Ringkasan eksekutif</div>
+  <h2 class="rise">Modal Rp 500.000 jadi laba bersih Rp 276.735 dalam satu pekan</h2>
+  <div class="kpis rise">
+    <div class="kpi"><div class="v"><small>Rp</small>911rb</div><div class="l">Pendapatan</div></div>
+    <div class="kpi"><div class="v"><small>Rp</small>276.735</div><div class="l">Laba bersih</div></div>
+    <div class="kpi"><div class="v">71</div><div class="l">Porsi terjual</div></div>
+    <div class="kpi"><div class="v">55,3%</div><div class="l">ROI terhadap modal</div></div>
+  </div>
+  <p class="lead rise" style="margin-top:70px;max-width:1600px">Penjualan 25 November – 3 Desember 2026. Neapolitan rasa terlaris (31 porsi). Perbaikan berikutnya: <b>batasi PO sesuai stok</b> dan <b>tetapkan pemasok es krim</b>.</p>
+</section>
+
+<!-- 3 KONSEP -->
+<section class="slide">
+  <div class="eyebrow rise">1.1 Produk &amp; konsep usaha</div>
+  <h2 class="rise">Satu roti dilipat mengelilingi satu slab es krim</h2>
+  <div class="row grow">
+    <div class="col rise">
+      <ul class="dots">
+        <li>Es krim sandwich <b>gaya Singapura</b>, dikemas dalam box karton kraft berlogo cokelat tua.</li>
+        <li>Pembeli <b>menyusun sendiri</b>: roti tawar, rasa es krim, dan topping.</li>
+        <li>Identitas visual: huruf Poppins, palet merah muda, krem, cokelat, dan biru.</li>
+        <li>Harga dasar mulai <b>Rp 10.000</b>, topping Rp 2.000 – 3.000.</li>
+      </ul>
+    </div>
+    <div class="col rise" style="display:flex;flex-direction:column;gap:22px">
+      <div class="card pink"><h3>Rasa</h3><p>Es Teler · Chocolate · Neapolitan · Matcha · Durian Musang King</p></div>
+      <div class="card blue"><h3>Topping</h3><p>Marshmallow Mini · Chocolate Sauce · Rainbow Sprinkles · Yupi Gummy Bear Mini</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 HARGA -->
+<section class="slide">
+  <div class="eyebrow rise">1.1 Daftar harga</div>
+  <h2 class="rise">Harga jual per komponen</h2>
+  <div class="row grow">
+    <div class="col rise" style="flex:1.5">
+      <table>
+        <tr><th>Komponen</th><th>Pilihan</th><th class="n">Harga</th></tr>
+        <tr><td>Roti</td><td>Roti tawar putih</td><td class="n">Rp 3.000</td></tr>
+        <tr><td>Es krim</td><td>Es Teler, Chocolate, Neapolitan</td><td class="n">Rp 7.000</td></tr>
+        <tr><td>Es krim</td><td>Matcha, Durian Musang King</td><td class="n">Rp 9.000</td></tr>
+        <tr><td>Topping</td><td>Marshmallow Mini</td><td class="n">Rp 2.000</td></tr>
+        <tr><td>Topping</td><td>Choco Sauce, Sprinkles, Yupi Bear</td><td class="n">Rp 3.000</td></tr>
+      </table>
+    </div>
+    <div class="col rise" style="display:flex;flex-direction:column;gap:22px">
+      <div class="card"><p class="mute" style="font-size:26px">Es Teler / Chocolate / Neapolitan</p><div class="big">Rp 10.000</div></div>
+      <div class="card"><p class="mute" style="font-size:26px">Matcha / Durian Musang King</p><div class="big" style="color:var(--brown)">Rp 12.000</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 WEBSITE -->
+<section class="slide s-pink">
+  <div class="eyebrow rise">1.1 Situs pemesanan</div>
+  <h2 class="rise">Brread! Studio: susun, pesan, dan lacak lewat web</h2>
+  <div class="row grow">
+    <div class="col rise">
+      <div class="card" style="height:100%">
+        <p class="mute" style="font-size:24px;letter-spacing:.1em;text-transform:uppercase;font-weight:600">brread-neon.vercel.app</p>
+        <p style="font-size:44px;font-weight:700;color:var(--brown-d);line-height:1.2;margin:14px 0 8px">“Ice cream sandwiches, built your way.”</p>
+        <p class="mute" style="font-size:28px">Singapore-style, made in Jakarta.</p>
+        <ul class="dots" style="margin-top:34px">
+          <li>Studio builder dengan pratinjau 3D</li>
+          <li>Pilih tanggal pengambilan</li>
+          <li>Pelacakan status lewat tautan</li>
+          <li>Halaman Reviews untuk rating pembeli</li>
+        </ul>
+      </div>
+    </div>
+    <div class="col rise">
+      <div class="card brown" style="height:100%">
+        <h3>Alur pembayaran</h3>
+        <ul class="dots" style="margin-top:20px">
+          <li>Pembeli memesan di situs atau langsung di stan.</li>
+          <li>Admin mengonfirmasi lewat <b>WhatsApp</b>.</li>
+          <li>Pembayaran lewat <b>QRIS</b> (DANA Bisnis) atau tunai.</li>
+          <li>Status pesanan berubah menjadi <b>selesai</b> saat diambil.</li>
+        </ul>
+        <p style="font-size:26px;margin-top:20px;color:var(--pink)">Jaminan di situs: box pengganti gratis jika pesanan tiba mencair.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 PEMASARAN -->
+<section class="slide">
+  <div class="eyebrow rise">1.2 Persiapan &amp; pemasaran</div>
+  <h2 class="rise">Dari pre-order sampai hari-H di stan BT37</h2>
+  <div class="tl rise">
+    <div class="t"><div class="d">29 Nov</div><p>Pre-order Batch 1 dibuka lewat pesan siaran dan poster digital.</p></div>
+    <div class="t"><div class="d">Rabu, 2 Des</div><p>Uji coba: pesanan PO diantar ke pembeli di kampus, sekaligus uji ketahanan es krim.</p></div>
+    <div class="t"><div class="d">Kamis, 3 Des</div><p>Market Day, 08.30 – 16.00 WIB. Stan BT37, Gedung Stasiun Bumi.</p></div>
+    <div class="t"><div class="d">Sepanjang pekan</div><p>Instagram <b>@brread.official</b>, poster A1 “mulai Rp 10.000”, dekorasi booth.</p></div>
+  </div>
+  <div class="row rise" style="margin-top:60px">
+    <div class="card pink col"><p class="mute" style="font-size:24px">Total belanja</p><div style="font-size:60px;font-weight:800;color:var(--brown-d)">Rp 655.000</div></div>
+    <div class="card col"><p class="mute" style="font-size:24px">Bahan baku &amp; kemasan</p><div style="font-size:60px;font-weight:800;color:var(--brown-d)">Rp 626.500</div></div>
+    <div class="card col"><p class="mute" style="font-size:24px">Operasional (tas &amp; poster)</p><div style="font-size:60px;font-weight:800;color:var(--brown-d)">Rp 28.500</div></div>
+  </div>
+</section>
+
+<!-- 7 DOKUMENTASI -->
+<section class="slide">
+  <div class="eyebrow rise">1.3 Dokumentasi</div>
+  <h2 class="rise" style="margin-bottom:30px">Stan, tim, dan belanja bahan</h2>
+  <div class="row grow rise" style="align-items:flex-start">
+    <div style="flex:1.35"><img class="photo" src="img/image3.jpg" alt="Stan Brread! di Market Day" style="width:100%;height:540px"><div class="cap">Stan Brread! dan tata letaknya</div></div>
+    <div style="flex:.8"><img class="photo" src="img/image4.jpg" alt="Foto tim Kelompok 6" style="width:100%;height:540px"><div class="cap">Tim Kelompok 6</div></div>
+    <div style="flex:.5"><img class="photo" src="img/image5.jpg" alt="Tim logistik belanja es krim" style="width:100%;height:540px;object-position:center 60%"><div class="cap">Logistik belanja es krim</div></div>
+  </div>
+</section>
+
+<!-- 8 OPERASIONAL -->
+<section class="slide">
+  <div class="eyebrow rise">1.4 Proses operasional</div>
+  <h2 class="rise">Dari pesanan sampai ke tangan pembeli</h2>
+  <div class="steps rise">
+    <div class="step"><h3>Simpan</h3><p>Es krim, roti, topping, dan kemasan masuk cooler box sebelum stan buka.</p></div>
+    <div class="step"><h3>Pesan</h3><p>Pesanan masuk lewat Brread! Studio atau langsung di stan.</p></div>
+    <div class="step"><h3>Konfirmasi</h3><p>Admin konfirmasi via WhatsApp dan kirim QRIS.</p></div>
+    <div class="step"><h3>Rakit</h3><p>Roti dilipat di sekeliling es krim, tambah topping, masuk box.</p></div>
+    <div class="step"><h3>Ambil</h3><p>Pembeli mengambil pesanan, status di situs jadi selesai.</p></div>
+  </div>
+  <div class="row rise" style="margin-top:50px">
+    <div class="card pink col"><h3>Pembagian tugas</h3><p>Pembelanja es krim &amp; bahan · admin PO via WhatsApp · pemegang kas &amp; QRIS · pengantar pesanan.</p></div>
+    <div class="card col" style="flex:.45;text-align:center"><div class="big">71</div><p class="mute">porsi terjual</p></div>
+  </div>
+</section>
+
+<!-- 9 KENDALA -->
+<section class="slide xl s-dark">
+  <div class="eyebrow rise">1.5 Kendala di lapangan</div>
+  <h2 class="rise">Pasokan dan kemasan jadi hambatan utama</h2>
+  <div class="row grow">
+    <div class="col rise"><ul class="dots bad">
+      <li><b>Stok es krim sulit.</b> Dibeli eceran di minimarket; rasa berubah-ubah dan jumlahnya sedikit.</li>
+      <li><b>Es krim mencair</b> di rumah salah satu anggota, sebagian stok dibeli ulang.</li>
+      <li><b>Kemasan tersisa 34</b>, minimum beli 50, produksi terbatas.</li>
+    </ul></div>
+    <div class="col rise"><ul class="dots bad">
+      <li>Sebagian <b>pesanan PO tak sampai</b> pada hari Market Day karena stok; tim minta maaf dan tetap membuatkannya.</li>
+      <li>Pesanan yang sudah disajikan saat uji coba tak bisa dijadwal ulang; mencari pembeli di kampus memakan waktu.</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- 10 MODAL & BELANJA -->
+<section class="slide tight">
+  <div class="eyebrow rise">2.1 – 2.2 Modal &amp; biaya</div>
+  <h2 class="rise" style="margin-bottom:22px;font-size:60px">Rincian belanja Rp 655.000</h2>
+  <div class="row grow">
+    <div class="col rise" style="flex:1.45">
+      <table style="font-size:24px">
+        <tr><th>Item</th><th class="n">Jml</th><th class="n">Biaya</th></tr>
+        <tr><td>Es potong Neapolitan</td><td class="n">31</td><td class="n">Rp 170.500</td></tr>
+        <tr><td>Es potong Chocolate</td><td class="n">17</td><td class="n">Rp 93.500</td></tr>
+        <tr><td>Es potong Es Teler</td><td class="n">10</td><td class="n">Rp 55.000</td></tr>
+        <tr><td>Es potong Matcha</td><td class="n">7</td><td class="n">Rp 52.500</td></tr>
+        <tr><td>Es potong Durian</td><td class="n">6</td><td class="n">Rp 45.000</td></tr>
+        <tr><td>Roti tawar jumbo (bungkus)</td><td class="n">5</td><td class="n">Rp 92.500</td></tr>
+        <tr><td>Topping &amp; saus (Yupi, marshmallow, coklat, sprinkles)</td><td class="n">7</td><td class="n">Rp 46.000</td></tr>
+        <tr><td>Box roti kraft laminasi</td><td class="n">100</td><td class="n">Rp 71.500</td></tr>
+        <tr class="sub"><td>Bahan baku &amp; kemasan</td><td></td><td class="n">Rp 626.500</td></tr>
+        <tr><td>Operasional (poster A1 Rp 24.000 + tas Rp 4.500)</td><td></td><td class="n">Rp 28.500</td></tr>
+        <tr class="tot"><td>Total belanja</td><td></td><td class="n">Rp 655.000</td></tr>
+      </table>
+    </div>
+    <div class="col rise" style="display:flex;flex-direction:column;gap:22px">
+      <div class="card brown"><h3>Modal awal</h3><div style="font-size:64px;font-weight:800">Rp 500.000</div><p style="font-size:24px;margin-top:6px">Dana kegiatan Telkom University, dikelola bendahara.</p></div>
+      <div class="card pink"><h3>Kas akhir</h3><p style="font-size:26px">500.000 + 911.000 − 655.000</p><div style="font-size:60px;font-weight:800;color:var(--brown-d)">Rp 756.000</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 PENJUALAN PER JENIS -->
+<section class="slide">
+  <div class="eyebrow rise">2.3 Rekapitulasi penjualan</div>
+  <h2 class="rise">Rp 911.000 dari 71 porsi; topping jadi penyumbang terbesar</h2>
+  <div class="row grow">
+    <div class="col rise" style="flex:1.6">
+      <table>
+        <tr><th>Produk</th><th class="n">Terjual</th><th class="n">Pendapatan</th></tr>
+        <tr><td>Roti putih + rasa dasar (Rp 10.000)</td><td class="n">19</td><td class="n">Rp 190.000</td></tr>
+        <tr><td>Roti putih + Matcha/Durian (Rp 12.000)</td><td class="n">4</td><td class="n">Rp 48.000</td></tr>
+        <tr><td>Rasa dasar + topping</td><td class="n">39</td><td class="n">Rp 520.000</td></tr>
+        <tr><td>Matcha/Durian + topping</td><td class="n">9</td><td class="n">Rp 137.000</td></tr>
+        <tr><td>Tambahan</td><td class="n">–</td><td class="n">Rp 16.000</td></tr>
+        <tr class="tot"><td>Total</td><td class="n">71</td><td class="n">Rp 911.000</td></tr>
+      </table>
+    </div>
+    <div class="col rise" style="display:flex;flex-direction:column;gap:22px">
+      <div class="card"><p class="mute" style="font-size:24px">DANA Bisnis</p><div style="font-size:54px;font-weight:800;color:var(--brown-d)">Rp 747.000</div></div>
+      <div class="card"><p class="mute" style="font-size:24px">Tunai Market Day (12 porsi)</p><div style="font-size:54px;font-weight:800;color:var(--brown-d)">Rp 164.000</div></div>
+      <p class="mute" style="font-size:23px">Penarikan saldo DANA Rp 65.000 adalah pemindahan uang, bukan biaya.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 12 PER RASA -->
+<section class="slide">
+  <div class="eyebrow rise">2.5 Penjualan per rasa</div>
+  <h2 class="rise">Neapolitan juara: 31 dari 71 porsi</h2>
+  <div class="bars rise" style="margin-top:10px">
+    <div class="br"><span>Neapolitan</span><div class="track"><div class="fill top" style="--w:100%"></div></div><span class="val">31 · Rp 372rb</span></div>
+    <div class="br"><span>Chocolate</span><div class="track"><div class="fill" style="--w:54.8%"></div></div><span class="val">17 · Rp 209rb</span></div>
+    <div class="br"><span>Es Teler</span><div class="track"><div class="fill" style="--w:32.3%"></div></div><span class="val">10 · Rp 129rb</span></div>
+    <div class="br"><span>Matcha</span><div class="track"><div class="fill" style="--w:22.6%"></div></div><span class="val">7 · Rp 102rb</span></div>
+    <div class="br"><span>Durian Musang King</span><div class="track"><div class="fill" style="--w:19.4%"></div></div><span class="val">6 · Rp 83rb</span></div>
+  </div>
+  <p class="mute rise" style="font-size:25px;margin-top:20px">Angka: porsi terjual · pendapatan per rasa (belum termasuk tambahan Rp 16.000).</p>
+</section>
+
+<!-- 13 HPP -->
+<section class="slide">
+  <div class="eyebrow rise">2.4 HPP &amp; margin</div>
+  <h2 class="rise">Laba kotor per porsi sama, persentase margin berbeda</h2>
+  <div class="row grow">
+    <div class="col rise" style="flex:1.5">
+      <table>
+        <tr><th>Jenis (tanpa topping)</th><th class="n">HPP</th><th class="n">Jual</th><th class="n">Margin</th></tr>
+        <tr><td>Es Teler / Chocolate / Neapolitan</td><td class="n">Rp 7.448</td><td class="n">Rp 10.000</td><td class="n b">25,5%</td></tr>
+        <tr><td>Matcha / Durian Musang King</td><td class="n">Rp 9.448</td><td class="n">Rp 12.000</td><td class="n b">21,3%</td></tr>
+      </table>
+      <div class="card pink" style="margin-top:30px"><p style="font-size:27px">HPP total = Rp 626.500 − sisa stok Rp 20.735 = <b>Rp 605.765</b><br>Rata-rata per porsi: HPP Rp 8.532 · jual Rp 12.831 · laba kotor <b>Rp 4.299</b></p></div>
+    </div>
+    <div class="col rise">
+      <div class="card"><h3>Biaya per unit</h3>
+        <p style="font-size:27px;line-height:1.7">Es krim dasar <b style="float:right">Rp 5.500</b><br>Es krim Matcha/Durian <b style="float:right">Rp 7.500</b><br>Roti (18.500 ÷ 15) <b style="float:right">Rp 1.233</b><br>Box kraft <b style="float:right">Rp 715</b></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 LABA RUGI -->
+<section class="slide">
+  <div class="eyebrow rise">2.5 Laporan laba rugi</div>
+  <h2 class="rise" style="margin-bottom:20px">Dari Rp 911.000 tersisa Rp 276.735</h2>
+  <div class="row grow" style="align-items:flex-end">
+    <div class="col rise" style="flex:1.5">
+      <div class="wf">
+        <div class="c"><div class="amt">911.000</div><div class="bar" style="--h:100%;background:var(--blue)"></div><div class="lab">Pendapatan</div></div>
+        <div class="c"><div class="amt red">−605.765</div><div class="bar" style="--h:66.5%;background:var(--brown)"></div><div class="lab">HPP</div></div>
+        <div class="c"><div class="amt">305.235</div><div class="bar" style="--h:33.5%;background:var(--pink)"></div><div class="lab">Laba kotor</div></div>
+        <div class="c"><div class="amt red">−28.500</div><div class="bar" style="--h:3.1%;background:var(--brown)"></div><div class="lab">Biaya operasional</div></div>
+        <div class="c"><div class="amt" style="color:var(--red)">276.735</div><div class="bar" style="--h:30.4%;background:var(--red)"></div><div class="lab b">Laba bersih</div></div>
+      </div>
+    </div>
+    <div class="col rise" style="flex:.55">
+      <div class="card"><p style="font-size:25px" class="mute">Pajak, honor, dan transportasi tidak dicatat karena tidak ada datanya.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 PERFORMA -->
+<section class="slide s-pink">
+  <div class="eyebrow rise">2.6 Performa keuangan</div>
+  <h2 class="rise">Margin bersih 30,4% dan ROI 55,3%</h2>
+  <div class="kpis rise" style="margin-bottom:44px">
+    <div class="kpi"><div class="v">33,5%</div><div class="l">Margin laba kotor</div></div>
+    <div class="kpi"><div class="v">30,4%</div><div class="l">Margin laba bersih</div></div>
+    <div class="kpi"><div class="v">55,3%</div><div class="l">ROI (laba ÷ modal)</div></div>
+    <div class="kpi"><div class="v">1,82×</div><div class="l">Perputaran modal</div></div>
+  </div>
+  <div class="row rise">
+    <div class="card col"><ul class="dots" style="margin:0"><li style="margin:0 0 14px">Rasio biaya operasional hanya <b>3,1%</b>; tiap Rp 1 biaya menghasilkan Rp 1,44 penjualan.</li><li style="margin:0">Topping menambah penjualan <b>Rp 159.000</b> dari belanja Rp 46.000.</li></ul></div>
+    <div class="card col"><ul class="dots" style="margin:0"><li style="margin:0 0 14px">Matcha/Durian bermodal Rp 7.500 (lainnya Rp 5.500): laba per porsi sama, % margin lebih rendah.</li><li style="margin:0">Laba senilai modal tercapai dalam <b>1,81 periode</b>.</li></ul></div>
+  </div>
+</section>
+
+<!-- 16 TARGET -->
+<section class="slide xl">
+  <div class="eyebrow rise">3.3 Pencapaian target</div>
+  <h2 class="rise">Semua target terlampaui</h2>
+  <div class="row rise" style="gap:36px">
+    <div class="card col" style="text-align:center"><p class="mute">Porsi terjual</p><div class="big">169%</div><p style="margin-top:14px">Target 42 → <b>71 porsi</b></p></div>
+    <div class="card col" style="text-align:center"><p class="mute">Pendapatan</p><div class="big">169%</div><p style="margin-top:14px">Target Rp 539.000 → <b>Rp 911.000</b></p></div>
+    <div class="card col" style="text-align:center"><p class="mute">Laba bersih</p><div class="big">184%</div><p style="margin-top:14px">Target Rp 150.000 → <b>Rp 276.735</b></p></div>
+  </div>
+</section>
+
+<!-- 17 RESPONS -->
+<section class="slide xl">
+  <div class="eyebrow rise">3.2 Respons konsumen</div>
+  <h2 class="rise">Rating rata-rata 4,9 dari pembeli</h2>
+  <div class="row grow">
+    <div class="col rise" style="flex:.55">
+      <div class="card brown" style="text-align:center;height:100%;display:flex;flex-direction:column;justify-content:center"><div style="font-size:170px;font-weight:800;line-height:1;color:var(--pink)">4,9</div><p style="font-size:30px;margin-top:10px">rating di halaman Reviews Brread! Studio</p></div>
+    </div>
+    <div class="col rise">
+      <ul class="dots">
+        <li>Roti lembut, es krim enak dan padat saat dikonsumsi.</li>
+        <li>Kemasan rapi dan praktis.</li>
+        <li>Rasa paling diminati: <b>Neapolitan</b>.</li>
+        <li><b>Saran:</b> perjelas alur dan jadwal pickup agar pembeli tidak bingung mengambil pesanan.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 18 KEBERHASILAN -->
+<section class="slide">
+  <div class="eyebrow rise">3.1 Evaluasi</div>
+  <h2 class="rise">Keberhasilan dan kekurangan</h2>
+  <div class="row grow">
+    <div class="col rise card blue"><h3>Keberhasilan</h3><ul class="dots good" style="margin-top:16px">
+      <li style="font-size:36px">Konsep susun-sendiri jadi pembeda.</li>
+      <li style="font-size:36px">Situs, QRIS, dan pelacakan membuat pesanan rapi.</li>
+      <li style="font-size:36px">Harga jual berdasar HPP dari harga beli bahan.</li>
+      <li style="font-size:36px">Pre-order terbukti diminati pembeli.</li>
+      <li style="font-size:36px">Pesanan gagal tetap dibuatkan, tim minta maaf.</li></ul></div>
+    <div class="col rise card pink"><h3>Kekurangan</h3><ul class="dots bad" style="margin-top:16px">
+      <li style="font-size:36px">Margin tanpa topping hanya 21,3% – 25,5%.</li>
+      <li style="font-size:36px">Matcha &amp; Durian bermodal lebih besar, margin terendah.</li>
+      <li style="font-size:36px">Pasokan es krim tak stabil, tanpa cadangan.</li>
+      <li style="font-size:36px">PO belum dibatasi sesuai stok dan jumlah kemasan.</li></ul></div>
+  </div>
+</section>
+
+<!-- 19 SOLUSI -->
+<section class="slide xl">
+  <div class="eyebrow rise">3.4 Kendala &amp; solusi</div>
+  <h2 class="rise" style="margin-bottom:30px">Cara tim menangani masalah</h2>
+  <div class="rise">
+  <table style="font-size:34px">
+    <tr><th style="width:42%">Kendala</th><th>Solusi</th></tr>
+    <tr><td>Menjaga es krim tetap beku saat berjualan</td><td>Cooler box 5,5 L + es batu; tester ketahanan es 2 Des dengan es batu dan garam.</td></tr>
+    <tr><td>Es krim mencair di rumah anggota</td><td>Beli ulang, dahulukan rasa yang sudah dipesan via PO.</td></tr>
+    <tr><td>Stok eceran sulit dan rasa acak</td><td>Tawarkan ganti rasa atau ganti hari; pesanan tetap dibuatkan.</td></tr>
+    <tr><td>Kemasan tersisa 34, minimum beli 50</td><td>Prioritaskan PO, batasi produksi, rencanakan beli kemasan tambahan.</td></tr>
+  </table></div>
+</section>
+
+<!-- 20 REKOMENDASI -->
+<section class="slide xl s-dark">
+  <div class="eyebrow rise">3.5 Rekomendasi pengembangan</div>
+  <h2 class="rise" style="margin-bottom:34px">Tujuh langkah untuk penjualan berikutnya</h2>
+  <div class="row grow">
+    <div class="col rise"><ul class="dots">
+      <li ><b>Pertahankan topping</b>: +Rp 159.000 dari belanja Rp 46.000.</li>
+      <li ><b>Naikkan Matcha/Durian ke Rp 13.000</b>: margin 21,3% → 27,3%.</li>
+      <li ><b>Beli es krim sesuai PO</b> per rasa, dengan pemasok tetap.</li>
+      <li ><b>Perluas pre-order</b> di Brread! Studio dengan tanggal pengambilan.</li>
+    </ul></div>
+    <div class="col rise"><ul class="dots">
+      <li ><b>Pakai ulang</b> peralatan penyimpanan dingin.</li>
+      <li ><b>Batasi PO sesuai stok</b> di tangan; simpan cadangan 10% untuk pesanan gagal.</li>
+      <li ><b>Simpan semua nota</b> agar HPP lebih akurat.</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- 21 TIM -->
+<section class="slide s-title">
+  <div class="blob" style="width:700px;height:700px;left:-200px;bottom:-260px"></div>
+  <div class="row" style="align-items:center;position:relative">
+    <div class="col rise" style="flex:1.1">
+      <h1 style="font-size:96px">Terima kasih!</h1>
+      <p class="lead" style="font-weight:600;color:var(--brown-d);margin:12px 0 36px">Kelompok 6 · Brread! Ice Cream Sandwich Singapore Style</p>
+      <table style="font-size:24px">
+        <tr><th>Nama</th><th>NIM</th><th>Jabatan</th></tr>
+        <tr><td>Rizky Sandi Pratama</td><td>102042300134</td><td>Ketua</td></tr>
+        <tr><td>Vassell Enha Atthayya</td><td>102042300140</td><td>Anggota</td></tr>
+        <tr><td>Evan Octavianus Haryo Handoko</td><td>102042300125</td><td>Anggota</td></tr>
+        <tr><td>Muhammad Jordan</td><td>102042300144</td><td>Anggota</td></tr>
+        <tr><td>Bhisma Abimanyu Putra Setiawan</td><td>102042400029</td><td>Anggota</td></tr>
+        <tr><td>Dhimas Aqillah Syah</td><td>102042400070</td><td>Anggota</td></tr>
+        <tr><td>Herlandito Ibnu Chandra</td><td>102042400076</td><td>Anggota</td></tr>
+        <tr><td>Muhammad Rafa Irhamsyah</td><td>102042400087</td><td>Anggota</td></tr>
+        <tr><td>Rafy Aderahma Putra</td><td>102042400140</td><td>Anggota</td></tr>
+      </table>
+    </div>
+    <div class="col rise" style="text-align:center">
+      <img src="img/image2.png" alt="Logo Brread!" style="width:520px;filter:drop-shadow(0 20px 30px rgba(90,42,24,.25))">
+      <p style="margin-top:30px;font-size:26px;color:var(--brown-d)"><b>brread-neon.vercel.app</b><br>@brread.official</p>
+      <img src="img/image1.png" alt="Telkom University" style="height:130px;margin-top:20px;background:#fff;border-radius:18px;padding:8px 18px">
+    </div>
+  </div>
+</section>
+
+<div id="nav"><button id="prev">← Sebelumnya</button><button id="count" disabled>1 / 1</button><button id="next">Berikutnya →</button><button id="fs">Layar penuh</button></div>
+</div>
+</div>
+
+<script>
+(function(){
+  var stage=document.getElementById('stage'),slides=[].slice.call(document.querySelectorAll('.slide')),
+      bar=document.getElementById('bar'),count=document.getElementById('count'),cur=0;
+  function fit(){var s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='scale('+s+')';}
+  function go(n,noHash){
+    cur=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach(function(s,i){s.classList.toggle('active',i===cur)});
+    bar.style.width=((cur+1)/slides.length*100)+'%';
+    count.textContent=(cur+1)+' / '+slides.length;
+    if(!noHash) history.replaceState(null,'','#'+(cur+1));
+    [].forEach.call(slides.map?slides:[],function(){});
+  }
+  // page footer on content slides
+  slides.forEach(function(s,i){
+    if(!s.classList.contains('s-title')){
+      var f=document.createElement('div');f.className='foot';
+      f.innerHTML='<span>Brread! · Laporan Market Day · Kelompok 6</span><span>'+(i+1)+' / '+slides.length+'</span>';
+      s.appendChild(f);
+      var l=document.createElement('img');l.src='img/image2.png';l.alt='';l.className='logo-corner';s.appendChild(l);
+    }
+  });
+  document.getElementById('prev').onclick=function(){go(cur-1)};
+  document.getElementById('next').onclick=function(){go(cur+1)};
+  document.getElementById('fs').onclick=function(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()};
+  addEventListener('keydown',function(e){
+    var k=e.key;
+    if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].indexOf(k)>-1){e.preventDefault();go(cur+1)}
+    else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].indexOf(k)>-1){e.preventDefault();go(cur-1)}
+    else if(k==='Home')go(0); else if(k==='End')go(slides.length-1);
+    else if(k==='f'||k==='F')document.getElementById('fs').click();
+  });
+  var tx=null;
+  addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
+  addEventListener('touchend',function(e){if(tx===null)return;var d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)go(cur+(d<0?1:-1));tx=null});
+  stage.addEventListener('click',function(e){if(e.target.closest('a,button'))return;go(cur+(e.clientX<innerWidth*.3?-1:1))});
+  addEventListener('resize',fit);
+  addEventListener('hashchange',function(){var n=parseInt(location.hash.slice(1),10);if(n)go(n-1,true)});
+  fit();go((parseInt(location.hash.slice(1),10)||1)-1,true);
+})();
+</script>
+</body>
+</html>
