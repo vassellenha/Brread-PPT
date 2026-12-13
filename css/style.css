@@ -145,7 +145,7 @@ p,li{font-size:32px;line-height:1.42;font-weight:500}
 
 /* ---------- segmented bars ---------- */
 .seg{display:flex;height:130px;border:4px solid var(--ink);border-radius:26px;overflow:hidden;box-shadow:8px 8px 0 var(--ink);background:#fff}
-.seg>button{position:relative;display:flex;align-items:flex-end;padding:0 0 14px 16px;border-right:4px solid var(--ink);font-weight:800;font-size:25px;text-align:left;transition:flex-grow .35s,filter .2s;flex-basis:0;overflow:hidden;white-space:nowrap}
+.seg>button{position:relative;display:flex;align-items:flex-end;padding:0 0 12px 10px;border-right:4px solid var(--ink);font-weight:800;font-size:20px;line-height:1.1;text-align:left;transition:flex-grow .35s,filter .2s;flex-basis:0;overflow:hidden;white-space:normal}
 .seg>button:last-child{border-right:0}
 .seg>button:hover,.seg>button.on{filter:brightness(1.1) saturate(1.2)}
 .seg>button.on::after{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:var(--ink)}
@@ -307,7 +307,7 @@ input[type=range]:focus-visible{outline:4px solid var(--blue)}
 .cv3d{display:block;touch-action:none;cursor:grab}.cv3d:active{cursor:grabbing}
 .c3w{position:relative}
 .lbl3d{position:absolute;left:0;top:0;pointer-events:none;font-family:var(--disp);font-size:34px;white-space:nowrap;transform:translate(-50%,-50%);color:var(--ink);text-shadow:0 0 0 #000}
-.lbl3d.n{font-family:var(--body);font-weight:800;font-size:25px}
+.lbl3d.n{font-family:var(--body);font-weight:800;font-size:22px}
 #meter{position:fixed;right:22px;top:20px;z-index:55;display:flex;flex-direction:column;align-items:flex-end;gap:6px;opacity:0;transition:opacity .25s;pointer-events:none}
 #meter.on{opacity:1}
 #meter .tr{width:260px;height:20px;border:3px solid var(--ink);border-radius:99px;background:#fff;overflow:hidden;box-shadow:3px 3px 0 var(--ink)}
