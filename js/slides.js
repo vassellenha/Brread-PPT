@@ -360,7 +360,7 @@ function Rekom() {
 
 /* ---------- 17 TIM ---------- */
 function Tim() {
-  const AV = ['#f7a3b6', '#ffd35c', '#b9dfa0', '#cfe6f7', '#f6a43c'];
+  const AV = ['#f4bccb', '#ffd35c', '#b9dfa0', '#dcebf6', '#f3bd7c'];
   return html`<div className="row" style=${css('align-items:center;gap:60px;flex:1')}>
     <div style=${css('flex:1.45')}>
       <${P} tag="h2" style="font-size:130px;margin-bottom:10px">Terima <em>kasih!</em><//>
@@ -376,21 +376,21 @@ function Tim() {
 }
 
 export const SLIDES = [
-  { t: 'Cover', bg: '#f7a3b6', cls: 'cover', C: Cover, steps: 0 },
+  { t: 'Cover', bg: '#f4bccb', cls: 'cover', C: Cover, steps: 0 },
   { t: 'Hasil sekilas', bg: '#fff1dc', C: Hasil, steps: 4 },
   { t: 'Produk & harga (3D)', bg: '#fff1dc', C: Produk, steps: 3 },
-  { t: 'Situs & alur penjualan', bg: '#fcd3dc', C: Studio, steps: 4 },
+  { t: 'Situs & alur penjualan', bg: '#fbe2e8', C: Studio, steps: 4 },
   { t: 'Persiapan & pemasaran', bg: '#fff1dc', C: Timeline, steps: 3 },
-  { t: 'Dokumentasi', bg: '#cfe6f7', C: Dok, steps: 3 },
+  { t: 'Dokumentasi', bg: '#dcebf6', C: Dok, steps: 3 },
   { t: 'Kendala & mitigasi', bg: '#3b1a0d', cls: 'bg-ink', C: Kendala, steps: 4 },
   { t: 'Modal & belanja (3D)', bg: '#fff1dc', C: Belanja, steps: 4 },
-  { t: 'Penjualan per rasa (3D)', bg: '#fcd3dc', C: Jual, steps: 5 },
+  { t: 'Penjualan per rasa (3D)', bg: '#fbe2e8', C: Jual, steps: 5 },
   { t: 'Laba rugi', bg: '#fff1dc', C: LabaRugi, steps: 4 },
-  { t: 'Simulasi harga & margin', bg: '#cfe6f7', C: Simulasi, steps: 1 },
+  { t: 'Simulasi harga & margin', bg: '#dcebf6', C: Simulasi, steps: 1 },
   { t: 'Performa keuangan', bg: '#fff1dc', C: Performa, steps: 4 },
-  { t: 'Target vs realisasi', bg: '#f6a43c', C: Target, steps: 3 },
+  { t: 'Target vs realisasi', bg: '#f3bd7c', C: Target, steps: 3 },
   { t: 'Respons konsumen', bg: '#3b1a0d', cls: 'bg-ink', C: Respons, steps: 4 },
   { t: 'Evaluasi', bg: '#fff1dc', C: Evaluasi, steps: 1 },
-  { t: 'Rekomendasi', bg: '#fcd3dc', C: Rekom, steps: 7 },
-  { t: 'Tim & terima kasih', bg: '#f7a3b6', C: Tim, steps: 0 },
+  { t: 'Rekomendasi', bg: '#fbe2e8', C: Rekom, steps: 7 },
+  { t: 'Tim & terima kasih', bg: '#f4bccb', C: Tim, steps: 0 },
 ];

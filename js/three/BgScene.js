@@ -8,15 +8,15 @@ const KEYS = ['neo', 'matcha', 'durian', 'choco', 'teler'];
 const TOPS = ['none', 'sprk', 'marsh', 'gummy', 'sauce'];
 // [fx, fy, scale, rotX, rotZ]
 const HERO = {
-  0: [0.76, 0.5, 1.75, 0.5, 0.05],
+  0: [0.8, 0.52, 1.1, 0.5, 0.05],
   1: [0.9, 0.13, 0.62, 0.45, 0.1],
   2: [0.5, 2.2, 0.001, 0.5, 0],
   16: [0.12, 0.9, 0.62, 0.45, -0.1],
 };
 const DEF = [0.965, 0.955, 0.5, 0.55, 0.05];
-const PAL = [0xfff1dc, 0xe0445f, 0xf6a43c, 0x5aa7e0, 0xb9dfa0, 0xffffff, 0x6b2a14, 0xf7a3b6];
+const PAL = [0xfff1dc, 0xd9566c, 0xf3bd7c, 0x7db6e2, 0xc5e3b0, 0xffffff, 0x6b2a14, 0xf4bccb];
 const ICE = [0xffffff, 0xcfe6f7, 0x9fd8ff, 0x5aa7e0];
-const N = 170;
+const N = 90;
 
 export class BgScene {
   constructor(canvas, cb = {}) {
