@@ -294,30 +294,63 @@ function Target() {
 }
 
 /* ---------- 14 RESPONS ---------- */
+// Data dari brread-neon.vercel.app/reviews: [nama, rasa, rating, ulasan, id foto]
 const REV = [
-  ['Dipan', 'Durian Musang King', 'Gila sih ini enak banget asli, gak nyesel beli di sini'],
-  ['Andika P.', 'Es Teler + Marshmallow', 'Rotinya empuk dan rasanya pas, tidak membuat enek. Kemasan rapi dan praktis.'],
-  ['Afif S.', 'Durian + Chocolate Sauce', 'Es krimnya kelihatan simpel, tapi rasanya worth the wait.'],
-  ['Aabid', 'Neapolitan', 'Roti lembut dan es krim enak. Saran: alur pengambilan pesanan diperjelas.'],
+  ['Aabid', 'Neapolitan', 5, 'rotinya lembut eskrimnya enak banget dan ide bisnisnya oke punya cuma masukannya di bagian alur pickup aja tolong diperjelas lagi biar ke depannya pembeli ga bingung nyari yang nganter eskrimnya', ['11?v=1797162551']],
+  ['Andika P.', 'Es Teler + Marshmallow Mini', 5, 'enak banget rotinya teksturnya empuk dan rasanya pas ga bikin enek kemasannya juga rapi dan praktis dibawa ke mana mana recommended banget', ['10?v=1797162446']],
+  ['Afif S.', 'Durian Musang King + Chocolate Sauce', 4, 'Es krimnya kelihatan simpel, tapi rasanya worth the wait. Mungkin mohon diperbaiki waktu pengambilan pesanan nya agar tidak sulit dalam mencari jadwal pick up nya', ['9?v=1797155644']],
+  ['Nopal', 'Neapolitan + Marshmallow Mini', 5, 'Es krim Neapolitan sabi sih', ['8?v=1797155487']],
+  ['Irgi R.', 'Matcha + Rainbow Sprinkles', 5, 'Gw nyesel belinya, gw nyesel cmn beli 1', ['4?v=1795692696', '5?v=1795692766']],
+  ['Dipan', 'Durian Musang King', 5, 'Gila sih ini enak banget asli, gak nyesel beli di sini', ['6?v=1795773393']],
+  ['Fadking', 'Matcha + Marshmallow Mini', 5, 'dingin banget mas kayak sikap dia ke aku🥴🥶', ['1?v=1795691560', '3?v=1795692795']],
+  ['Dhias A.', 'Matcha', 5, 'jujurly enak parah brread ini sekali gigit langsung nagih next time mau cobain varian rasa yang lain lagi ah', ['7?v=1795776644']],
 ];
-function Reviews() {
-  const [ok, setOk] = useState(0);
-  return html`<div style=${{ display: ok ? 'flex' : 'none', gap: 28, marginTop: 8, height: 250 }}>
-    ${[1, 2, 3].map((n) => html`<img key=${n} src=${'img/review-' + n + '.png'} alt=${'Tangkapan layar ulasan ' + n} onLoad=${() => setOk((v) => v + 1)} onError=${(e) => { e.currentTarget.style.display = 'none'; }}
-      style=${css('height:250px;width:auto;max-width:520px;object-fit:contain;border:4px solid var(--ink);border-radius:22px;box-shadow:7px 7px 0 var(--ink);background:#fff')} />`)}
-  </div>`;
-}
-function Respons() {
-  return html`<div style=${css('display:flex;flex-direction:column;flex:1;min-height:0')}>
-    <${P} className="kicker"><b>12</b>Respons konsumen<//>
-    <div className="row fill" style=${css('align-items:center;gap:80px')}>
-      <${P} i=${1} style="width:640px"><div className="score"><${Count} to=${4.9} dec=${1} /></div><div className="stars">★★★★★<i>★★★★★</i></div>
-        <p style=${css('margin-top:26px;font-size:30px;opacity:.85')}>rata-rata rating pada halaman ulasan Brread! Studio</p><//>
-      <div className="col"><${P} i=${2} className="mono" style="font-size:22px;margin-bottom:18px;color:var(--red)">ULASAN PEMBELI · brread-neon.vercel.app/reviews<//>
-        <div className="revs">${REV.map((r, i) => html`<${P} key=${i} i=${3 + i} className="rev"><div className="rh"><b>${r[0]}</b><span>★★★★★</span></div><small>${r[1]}</small><p>${r[2]}</p><//>`)}</div>
+const photo = (id) => 'https://brread-neon.vercel.app/reviews/photo/' + id;
+const Stars = ({ n }) => html`<span className="rs" aria-label=${n + ' dari 5 bintang'}>${'★'.repeat(n)}<em>${'★'.repeat(5 - n)}</em></span>`;
+
+function Lightbox({ i, setI }) {
+  const [ph, setPh] = useState(0);
+  const r = REV[i];
+  const go = (d) => { setPh(0); setI((i + d + REV.length) % REV.length); };
+  useEffect(() => {
+    const key = (e) => {
+      if (!['Escape', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', ' '].includes(e.key)) return;
+      e.preventDefault(); e.stopImmediatePropagation();
+      if (e.key === 'Escape') setI(null);
+      else go(['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key) ? -1 : 1);
+    };
+    addEventListener('keydown', key, true);
+    return () => removeEventListener('keydown', key, true);
+  });
+  return html`<div className="lb" onClick=${() => setI(null)}>
+    <div className="lbc" onClick=${(e) => e.stopPropagation()}>
+      <div className="lbp"><img src=${photo(r[4][ph])} alt=${'Foto dari ' + r[0]} />
+        ${r[4].length > 1 ? html`<div className="lbt">${r[4].map((id, k) => html`<button key=${id} className=${k === ph ? 'on' : ''} onClick=${() => setPh(k)}><img src=${photo(id)} alt=${'Foto ' + (k + 1)} /></button>`)}</div>` : null}
+      </div>
+      <div className="lbi"><h3>${r[0]}</h3><${Stars} n=${r[2]} /><small>${r[1]}</small><p>“${r[3]}”</p>
+        <div className="lbn"><button onClick=${() => go(-1)} aria-label="Ulasan sebelumnya">←</button><span>${i + 1} / ${REV.length}</span><button onClick=${() => go(1)} aria-label="Ulasan berikutnya">→</button><button onClick=${() => setI(null)}>Tutup</button></div>
       </div>
     </div>
-    <${P} i=${8}><${Reviews} /><//>
+  </div>`;
+}
+
+function Respons() {
+  const { active } = useActive();
+  const [sel, setSel] = useState(null);
+  useEffect(() => { if (!active) setSel(null); }, [active]);
+  return html`<div style=${css('display:flex;flex-direction:column;flex:1;min-height:0')}>
+    <${P} className="kicker"><b>12</b>Respons konsumen<//>
+    <div className="row fill" style=${css('align-items:center;gap:60px')}>
+      <${P} i=${1} style="width:560px"><div className="score"><${Count} to=${4.9} dec=${1} /></div><div className="stars">★★★★★<i>★★★★★</i></div>
+        <p style=${css('margin-top:26px;font-size:30px;opacity:.85')}>rata-rata rating pada halaman ulasan Brread! Studio</p>
+        <p className="mono" style=${css('margin-top:18px;font-size:22px;color:var(--red)')}>klik foto untuk baca ulasan</p><//>
+      <div className="col"><${P} i=${2} className="mono" style="font-size:22px;margin-bottom:18px;color:var(--red)">ULASAN PEMBELI · brread-neon.vercel.app/reviews<//>
+        <div className="rvws">${REV.map((r, i) => html`<${P} key=${r[0]} i=${3 + i}><button className="rvw" onClick=${() => setSel(i)}>
+          <img src=${photo(r[4][0])} alt=${'Foto dari ' + r[0]} />
+          <span className="rvw-nm"><b>${r[0]}</b><${Stars} n=${r[2]} /></span></button><//>`)}</div>
+      </div>
+    </div>
+    ${sel === null ? null : html`<${Lightbox} i=${sel} setI=${setSel} />`}
   </div>`;
 }
 

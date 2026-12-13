@@ -259,6 +259,27 @@ input[type=range]:focus-visible{outline:4px solid var(--blue)}
 .edge{position:fixed;top:0;bottom:0;width:7vw;z-index:30}
 .edge.l{left:0;cursor:w-resize}.edge.r{right:0;cursor:e-resize}
 
+/* ---------- ulasan: polaroid + lightbox ---------- */
+.rvws{display:grid;grid-template-columns:repeat(4,1fr);gap:30px 22px}
+.rvw{display:block;width:100%;position:relative;background:#fff;color:var(--ink);border:4px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink);padding:10px 10px 12px;cursor:pointer;transition:transform .2s ease-out,box-shadow .2s ease-out}
+.rvw::before{content:'';position:absolute;top:-14px;left:50%;width:90px;height:26px;margin-left:-45px;background:var(--orange);opacity:.6;transform:rotate(-3deg)}
+.rvw:hover,.rvw:focus-visible{transform:translateY(-6px) rotate(-1deg);box-shadow:10px 12px 0 var(--ink)}
+.rvw:active{transform:scale(.97)}
+.rvw img{display:block;width:100%;height:290px;object-fit:cover;object-position:50% 30%;border-radius:8px;background:var(--cream)}
+.rvw-nm{display:block;text-align:left;margin-top:8px}.rvw-nm b{display:block;font-size:26px}
+.rs{color:var(--orange);font-size:26px;letter-spacing:2px}.rs em{font-style:normal;opacity:.3}
+.lb{position:absolute;inset:-300px;z-index:30;display:grid;place-items:center;background:rgba(36,17,10,.82);animation:lbin .2s ease-out}
+.lbc{display:flex;gap:44px;width:1300px;height:820px;padding:30px;background:var(--cream);color:var(--ink);border:5px solid var(--ink);border-radius:34px;box-shadow:12px 12px 0 var(--ink)}
+.lbp{display:flex;flex-direction:column;gap:14px;width:600px;min-height:0}
+.lbp>img{flex:1;min-height:0;width:100%;object-fit:contain;background:#fff;border-radius:18px}
+.lbt{display:flex;gap:12px}.lbt button{padding:0;border:4px solid transparent;border-radius:14px;cursor:pointer;background:none}.lbt button.on{border-color:var(--ink)}
+.lbt img{display:block;width:80px;height:80px;object-fit:cover;border-radius:9px}
+.lbi{flex:1;display:flex;flex-direction:column;min-width:0}.lbi h3{font-family:var(--disp);font-weight:400;font-size:64px}
+.lbi .rs{font-size:44px}.lbi small{font-family:var(--mono);font-size:22px;opacity:.65;margin-top:8px}
+.lbi p{font-size:36px;line-height:1.4;font-weight:600;margin-top:30px}
+.lbn{display:flex;align-items:center;gap:16px;margin-top:auto;font:500 22px var(--mono)}
+.lbn button{padding:12px 24px;font-size:24px;font-weight:700;background:#fff;color:var(--ink);border:4px solid var(--ink);border-radius:99px;cursor:pointer}
+@keyframes lbin{from{opacity:0}}
 @media print{
   html,body{overflow:visible;background:#fff}
   #viewport{position:static;display:block}#stage{transform:none!important;overflow:visible;height:auto}
