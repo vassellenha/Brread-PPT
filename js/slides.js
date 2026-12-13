@@ -71,7 +71,7 @@ function Produk() {
   const [fl, setFl] = useState('neo'), [tp, setTp] = useState('none');
   const f = FLAVORS[fl], t = TOPPINGS[tp], tot = 3000 + f.p + t.p, hpp = f.c + 1233 + 715, gk = 3000 + f.p - hpp;
   return html`<div className="row" style=${css('flex:1;min-height:0;flex-direction:column;gap:0')}>
-    <${Head} n="02" kicker="Produk & harga" hint="simulasi: seret sandwich, pilih rasa & topping">Produk dan <em>harga jual</em><//>
+    <${Head} n="02" kicker="Produk & harga" hint="Seret sandwichnya, lalu pilih rasa dan topping">Produk dan <em>harga jual</em><//>
     <div className="row fill" style=${css('gap:40px')}>
       <${P} i=${3} className="st" style="flex:none;width:820px;height:690px;padding:0;background:var(--pink2);overflow:hidden;position:relative">
         ${mounted ? html`<${Builder3D} fl=${fl} tp=${tp} />` : null}
@@ -103,7 +103,7 @@ function Studio() {
   const [s, setS] = useState(0);
   useStep((k) => setS(k));
   return html`<div className="row" style=${css('flex:1;min-height:0;flex-direction:column;gap:0')}>
-    <${Head} n="03" kicker="Situs & operasional" hint="interaktif: pilih langkah">Alur pemesanan <em>terintegrasi</em><//>
+    <${Head} n="03" kicker="Situs & operasional" hint="Klik tiap langkah">Alur pemesanan <em>terintegrasi</em><//>
     <div className="row fill" style=${css('gap:56px')}>
       <${P} i=${2} style="flex:.95">
         <div className="browser"><div className="bar"><i></i><i></i><i></i><span>brread-neon.vercel.app</span></div>
@@ -125,7 +125,7 @@ function Timeline() {
   const [s, setS] = useState(0);
   useStep((k) => setS(k));
   return html`<div className="row" style=${css('flex:1;min-height:0;flex-direction:column;gap:0')}>
-    <${Head} n="04" kicker="Persiapan & pemasaran" hint="interaktif: pilih tahapan">Strategi pemasaran <em>bertahap</em><//>
+    <${Head} n="04" kicker="Persiapan & pemasaran" hint="Klik tiap tahapan">Strategi pemasaran <em>bertahap</em><//>
     <${P} i=${2} className="rail">${TL.map((t, i) => html`<button key=${i} className=${'node' + (s === i ? ' on' : '')} onClick=${() => setS(i)}><i></i>${t[0]}<small>${t[1]}</small></button>`)}<//>
     <div className="row fill" style=${css('gap:46px')}>
       <div className="col"><${P} i=${3} className="st tdet"><div className="mono" style=${css('font-size:24px;color:var(--red);margin-bottom:6px')}>${TL[s][0].toUpperCase()}</div><h3>${TL[s][1]}</h3><p>${TL[s][2]}</p><//></div>
@@ -156,7 +156,7 @@ function Kendala() {
   const tg = (i) => { setOn((o) => o.map((v, k) => (k === i ? !v : v))); fx.burst(12); };
   useStep((s) => { setOn(FLIP.map((_, k) => k < s)); if (s > 0) fx.burst(14); });
   return html`<div style=${css('display:flex;flex-direction:column;flex:1;min-height:0')}>
-    <${Head} n="06" kicker="Kendala & solusi" hint="interaktif: klik kartu">Kendala operasional dan <em>mitigasinya</em><//>
+    <${Head} n="06" kicker="Kendala & solusi" hint="Klik kartunya">Kendala operasional dan <em>mitigasinya</em><//>
     <${P} i=${3} className="flips">${FLIP.map((f, i) => html`<div key=${i} className=${'flip' + (on[i] ? ' on' : '')} tabIndex=${0} role="button" onClick=${() => tg(i)} onKeyDown=${(e) => { if (e.key === 'Enter') tg(i); }}>
       <div className="in"><div className="f f1"><div className="tag">Kendala ${i + 1}</div><p>${f[0]}</p></div><div className="f f2"><div className="tag">Solusi</div><p>${f[1]}</p></div></div></div>`)}<//>
   </div>`;
@@ -173,7 +173,7 @@ function Belanja() {
   const [sel, setSel] = useState(-1), [hov, setHov] = useState(-1);
   const cur = sel;
   return html`<div style=${css('display:flex;flex-direction:column;flex:1;min-height:0')}>
-    <${Head} n="07" kicker="Modal & biaya" hint="interaktif: arahkan atau klik irisan">Alokasi belanja <em>Rp 708.500</em><//>
+    <${Head} n="07" kicker="Modal & biaya" hint="Klik irisan diagramnya">Alokasi belanja <em>Rp 708.500</em><//>
     <div className="row fill" style=${css('gap:40px')}>
       <${P} i=${3} style="flex:none;width:760px;height:640px;position:relative">
         ${mounted ? html`<${Donut3D} onHover=${setHov} onSelect=${setSel} sel=${sel} />` : null}

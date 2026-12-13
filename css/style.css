@@ -36,8 +36,7 @@ h2 em{font-style:normal;color:var(--red)} .bg-ink h2 em{color:var(--pink)} .bg-p
 h3{font-family:var(--disp);font-weight:400;font-size:44px;line-height:1.1;margin-bottom:10px}
 p,li{font-size:32px;line-height:1.42;font-weight:500}
 .mono{font-family:var(--mono)}
-.hint{display:inline-flex;gap:10px;align-items:center;font-family:var(--mono);font-size:22px;background:var(--yellow);border:3px solid var(--ink);border-radius:99px;padding:6px 20px;box-shadow:4px 4px 0 var(--ink);rotate:-2deg;white-space:nowrap}
-.hint::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--red);animation:blink 1.2s infinite}
+.hint{font-size:26px;font-weight:600;opacity:.6;white-space:nowrap}
 @keyframes blink{50%{opacity:.2}}
 
 /* ---------- sticker components ---------- */
