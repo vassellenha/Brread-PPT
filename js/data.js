@@ -57,15 +57,15 @@ export const TEAM = [
   ['Herlandito Ibnu Chandra', '102042400076'], ['Muhammad Rafa Irhamsyah', '102042400087'], ['Rafy Aderahma Putra', '102042400140'],
 ];
 export const GOOD = [
-  'Konsep produk yang dapat disusun sendiri menjadi pembeda dari es krim konvensional',
-  'Situs pemesanan, QRIS, dan pelacakan status membuat pencatatan pesanan tertib',
-  'HPP dihitung dari harga beli aktual sehingga penetapan harga jual memiliki dasar yang jelas',
-  'Pre-order dan uji coba menunjukkan adanya minat pembeli untuk memesan lebih dahulu',
-  'Pada pesanan yang gagal terkirim, tim menyampaikan permohonan maaf dan tetap memenuhi pesanan',
+  'Konsep sandwich yang bisa disusun sendiri memberi pembeli alasan untuk memilih Brread! dibanding es krim biasa',
+  'Sistem pemesanan di situs, QRIS, dan pelacakan status membuat pesanan tercatat rapi dan mudah dicek',
+  'HPP sandwich dihitung dari harga beli bahan, sehingga harga jual punya dasar',
+  'Pre-order dan uji coba hari Rabu menunjukkan pembeli mau memesan lebih dulu',
+  'Saat pesanan gagal terkirim, tim meminta maaf dan tetap membuatkan pesanannya',
 ];
 export const BAD = [
-  'Margin produk tanpa topping relatif tipis, yaitu 21,3% – 25,5%',
-  'Matcha dan Durian bermodal lebih besar sehingga persentase marginnya paling rendah',
-  'Pasokan es krim belum stabil dan belum ada cadangan, sehingga sebagian PO gagal terkirim',
-  'Jumlah PO belum dibatasi sesuai stok es krim yang tersedia',
+  'Margin sandwich tanpa topping hanya 21,3% sampai 25,5%',
+  'Matcha dan Durian memerlukan modal es krim lebih besar, sehingga persentase marginnya paling rendah',
+  'Pasokan es krim tidak stabil dan tim tidak punya cadangan, sehingga sebagian pesanan PO gagal terkirim pada hari Market Day',
+  'Tim belum membatasi PO sesuai stok',
 ];

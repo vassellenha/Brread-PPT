@@ -197,7 +197,7 @@ input[type=range]:focus-visible{outline:4px solid var(--blue)}
 .ring svg{width:300px;height:300px;rotate:-90deg;overflow:visible}
 .ring .tr{fill:none;stroke:var(--cream);stroke-width:30}
 .ring .pg{fill:none;stroke:var(--red);stroke-width:30;stroke-linecap:round;stroke-dasharray:0 600;transition:stroke-dasharray 1.4s cubic-bezier(.2,.9,.2,1) .3s}
-.ring .ov{position:relative;margin-top:-258px;height:216px;display:grid;place-items:center;font-family:var(--disp);font-size:68px;letter-spacing:-.02em}
+.ring .ov{position:relative;margin-top:-258px;height:216px;display:grid;place-items:center;font-family:var(--disp);font-size:52px;letter-spacing:-.02em}
 .ring .l{margin-top:42px;font-weight:700;font-size:28px;line-height:1.2}
 .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:42px}
 .facts div{font-size:27px;font-weight:600;line-height:1.3;padding:20px 26px}
@@ -227,7 +227,7 @@ input[type=range]:focus-visible{outline:4px solid var(--blue)}
 .tabs{display:flex;gap:20px;margin-bottom:34px}
 .tabs .chip{font-size:36px;padding:16px 38px}
 .pane{display:none}.pane.on{display:block;animation:pop .5s backwards}
-.pane li{list-style:none;position:relative;padding:20px 28px 20px 84px;margin-bottom:20px;background:#fff;border:4px solid var(--ink);border-radius:24px;box-shadow:6px 6px 0 var(--ink);font-size:34px;font-weight:600}
+.pane li{list-style:none;position:relative;padding:14px 28px 14px 84px;margin-bottom:16px;background:#fff;border:4px solid var(--ink);border-radius:24px;box-shadow:6px 6px 0 var(--ink);font-size:31px;font-weight:600}
 .pane li::before{content:"";position:absolute;left:26px;top:50%;margin-top:-18px;width:36px;height:36px;border-radius:50%;border:4px solid var(--ink);background:var(--mint)}
 .pane.bad li::before{background:var(--red)}
 .pane li:nth-child(odd){rotate:-.4deg}.pane li:nth-child(even){rotate:.4deg}

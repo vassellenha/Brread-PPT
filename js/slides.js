@@ -109,7 +109,7 @@ function Studio() {
         <div className="browser"><div className="bar"><i></i><i></i><i></i><span>brread-neon.vercel.app</span></div>
           <div className="nav"><span>Home</span><span>Menu</span><span style=${css('background:var(--ink);color:var(--cream);padding:0 14px;border-radius:99px')}>Studio</span><span>About</span><span>Contact</span></div>
           <div className="hero"><b>Ice cream sandwiches, built your way.</b><p>Singapore-style, made in Jakarta.</p><span className="btn">Build yours</span><span className="btn o">See the menu</span></div>
-          <div style=${css('padding:20px 32px 26px;font-size:24px;font-weight:600;line-height:1.5;border-top:3px solid var(--ink)')}>Fitur: studio rakit dengan pratinjau 3D, pilihan tanggal pengambilan, pelacakan status pesanan, halaman ulasan, dan penggantian box gratis apabila pesanan tiba dalam kondisi mencair</div>
+          <div style=${css('padding:20px 32px 26px;font-size:24px;font-weight:600;line-height:1.5;border-top:3px solid var(--ink)')}>Fitur: studio rakit dengan pratinjau 3D, pilihan tanggal pengambilan, pelacakan status pesanan, dan halaman ulasan</div>
         </div>
       <//>
       <${P} i=${3} style="flex:1">
@@ -221,7 +221,7 @@ function Jual() {
       <${P} i=${3} className="c3w" style="flex:none;width:980px;height:640px">
         ${mounted ? html`<${Bars3D} mode=${mode} sel=${sel} onHover=${setHov} onSelect=${setSel} topRefs=${topRefs} baseRefs=${baseRefs} />` : null}
         ${FB.map((x, i) => html`<div key=${'t' + i} ref=${(el) => { topRefs.current[i] = el; }} className="lbl3d" style=${css('font-size:30px')}>${mode === 'p' ? x.porsi + ' porsi' : 'Rp ' + fmt(x.rev / 1000) + 'rb'}</div>`)}
-        ${FB.map((x, i) => html`<div key=${'b' + i} ref=${(el) => { baseRefs.current[i] = el; }} className="lbl3d n">${x.n.split(' ')[0]}</div>`)}
+        ${FB.map((x, i) => html`<div key=${'b' + i} ref=${(el) => { baseRefs.current[i] = el; }} className="lbl3d n">${x.n === 'Durian Musang King' ? 'Durian' : x.n}</div>`)}
       <//>
       <div className="col" style=${css('display:flex;flex-direction:column;gap:22px')}>
         <${P} i=${4} className="st yl hov"><div className="mono" style=${css('font-size:21px;opacity:.7')}>${f.n.toUpperCase()}</div>
@@ -251,36 +251,13 @@ function LabaRugi() {
   </div>`;
 }
 
-/* ---------- 12 PERFORMA ---------- */
-function Ring({ p, to, dec, suffix, label, i }) {
-  const { active, step } = useActive();
-  return html`<${P} i=${i} className=${'st ring hov' + fc(step, i - 2)}><svg viewBox="0 0 300 300"><circle className="tr" cx="150" cy="150" r="115" /><circle className="pg" cx="150" cy="150" r="115" style=${{ strokeDasharray: (active ? (p / 100) * 722 : 0) + ' 800' }} /></svg>
-    <div className="ov"><${Count} to=${to} dec=${dec} suffix=${suffix} /></div><div className="l">${label}</div><//>`;
-}
-function Performa() {
-  const fact = (cls, b, t, i) => html`<${P} i=${i} className=${'st hov ' + cls} style="font-size:27px;font-weight:600;line-height:1.3;padding:20px 26px"><b style=${css('display:block;font-family:var(--disp);font-weight:400;font-size:44px;color:var(--red)')}>${b}</b>${t}<//>`;
-  return html`<div>
-    <${P} className="kicker"><b>10</b>Performa keuangan<//>
-    <${P} tag="h2" i=${1}>Efisiensi biaya dan <em>profitabilitas</em><//>
-    <div className="rings">
-      <${Ring} i=${2} p=${29.3} to=${29.3} dec=${1} suffix="%" label="Margin laba kotor" />
-      <${Ring} i=${3} p=${21.1} to=${21.1} dec=${1} suffix="%" label="Margin laba bersih" />
-      <${Ring} i=${4} p=${36.4} to=${36.4} dec=${1} suffix="%" label="ROI (laba ÷ modal)" />
-      <${Ring} i=${5} p=${86.5} to=${1.73} dec=${2} suffix="×" label="Perputaran modal" />
-    </div>
-    <div className="facts" style=${css('margin-top:42px')}>
-      ${fact('yl', '8,2%', 'rasio biaya operasional', 6)}${fact('pk', 'Rp 1 → 1,27', 'penjualan per Rp 1 biaya', 7)}${fact('bl', '+Rp 127.000', 'tambahan penjualan topping, modal Rp 46.000', 8)}${fact('mn', '2,75 periode', 'periode hingga laba setara modal', 9)}
-    </div>
-  </div>`;
-}
-
 /* ---------- 13 TARGET ---------- */
 function Target() {
   const { active, step } = useActive();
   const row = (lab, pct, wd, sub, i) => html`<${P} i=${i} className=${'tg' + fc(step, i - 2)}><div className="head"><span>${lab}</span><b><${Count} to=${pct} suffix="%" /></b></div>
     <div className="track"><i style=${{ width: active ? wd + '%' : '0%' }}></i><u></u></div><div className="sub">${sub}</div><//>`;
   return html`<div>
-    <${P} className="kicker"><b>11</b>Target vs realisasi<//>
+    <${P} className="kicker"><b>10</b>Target vs realisasi<//>
     <${P} tag="h2" i=${1}>Seluruh target <em>terlampaui</em><//>
     ${row('Porsi terjual', 106, 53, 'target 66 porsi → realisasi 70 porsi', 2)}
     ${row('Pendapatan', 107, 53.5, 'target Rp 808.500 → realisasi Rp 863.000', 3)}
@@ -334,7 +311,7 @@ function Respons({ from = 0, page = 1 }) {
   const [sel, setSel] = useState(null);
   useEffect(() => { if (!active) setSel(null); }, [active]);
   return html`<div style=${css('display:flex;flex-direction:column;flex:1;min-height:0')}>
-    <${P} className="kicker"><b>12</b>Respons konsumen · ${page}/2<//>
+    <${P} className="kicker"><b>11</b>Respons konsumen · ${page}/2<//>
     <${P} i=${1} className="rvh"><span className="sc">4,9</span><span className="rs">★★★★★</span><p>rata-rata rating dari 8 ulasan di halaman ulasan Brread! Studio<br /><small>brread-neon.vercel.app/reviews</small></p><//>
     <div className="rvws">${REV.slice(from, from + 4).map((r, i) => html`<${P} key=${r[0]} i=${2 + i}><button className="rvw" onClick=${() => setSel(from + i)}>
       ${r[4].length ? html`<img src=${photo(r[4][0])} alt=${'Foto dari ' + r[0]} />` : html`<span className="rvq">“${r[3]}”</span>`}
@@ -351,7 +328,7 @@ function Evaluasi() {
   const L = t === 'g' ? GOOD : BAD;
   useStep((s) => setT(s ? 'b' : 'g'));
   return html`<div>
-    <${P} className="kicker"><b>13</b>Evaluasi<//>
+    <${P} className="kicker"><b>12</b>Evaluasi<//>
     <${P} tag="h2" i=${1}>Kekuatan dan <em>area perbaikan</em><//>
     <${P} i=${2} className="tabs"><button className=${'chip' + (t === 'g' ? ' on' : '')} onClick=${() => { setT('g'); fx.burst(8); }}>Kekuatan</button><button className=${'chip' + (t === 'b' ? ' on' : '')} onClick=${() => { setT('b'); fx.burst(8); }}>Area perbaikan</button><//>
     <ul key=${t} className=${'pane on ' + (t === 'g' ? 'good' : 'bad')}>${L.map((x, i) => html`<li key=${i}>${x}</li>`)}</ul>
@@ -387,7 +364,6 @@ export const SLIDES = [
   { t: 'Modal & belanja (3D)', bg: BG, C: Belanja, steps: 0 },
   { t: 'Penjualan per rasa (3D)', bg: BG, C: Jual, steps: 0 },
   { t: 'Laba rugi', bg: BG, C: LabaRugi, steps: 0 },
-  { t: 'Performa keuangan', bg: BG, C: Performa, steps: 0 },
   { t: 'Target vs realisasi', bg: BG, C: Target, steps: 0 },
   { t: 'Respons konsumen 1', bg: BG, C: Respons, steps: 0 },
   { t: 'Respons konsumen 2', bg: BG, C: Respons2, steps: 0 },
