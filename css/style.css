@@ -198,14 +198,14 @@ input[type=range]:focus-visible{outline:4px solid var(--blue)}
 .tg .head{display:flex;justify-content:space-between;align-items:baseline;font-weight:800;font-size:40px;margin-bottom:12px}
 .tg .head b{font-family:var(--disp);font-weight:400;font-size:80px;color:var(--ink);line-height:1}
 .tg .track{position:relative;height:84px;background:#fff;border:4px solid var(--ink);border-radius:99px;box-shadow:6px 6px 0 var(--ink);overflow:visible}
-.tg .track i{display:block;height:100%;width:0;background:var(--orange);border-right:4px solid var(--ink);border-radius:99px;transition:width 1.3s cubic-bezier(.2,.9,.2,1) .3s}
+.tg .track i{display:block;height:100%;width:0;background:#6fbf73;border-right:4px solid var(--ink);border-radius:99px;transition:width 1.3s cubic-bezier(.2,.9,.2,1) .3s}
 .tg .track u{position:absolute;left:50%;top:-14px;bottom:-14px;border-left:5px dashed var(--ink);text-decoration:none}
 .tg .track u::after{content:"target";position:absolute;top:-34px;left:-34px;font-family:var(--mono);font-size:21px}
 .tg .sub{font-family:var(--mono);font-size:28px;margin-top:14px;opacity:.85}
 
 /* ---------- rating ---------- */
-.score{font-family:var(--disp);font-size:300px;line-height:.9;letter-spacing:-.04em;color:var(--pink)}
-.stars{position:relative;font-size:92px;letter-spacing:10px;color:rgba(255,241,220,.25);line-height:1;margin-top:14px;display:inline-block}
+.score{font-family:var(--disp);font-size:300px;line-height:.9;letter-spacing:-.04em;color:var(--red)}
+.stars{position:relative;font-size:92px;letter-spacing:10px;color:rgba(59,26,13,.14);line-height:1;margin-top:14px;display:inline-block}
 .stars i{position:absolute;left:0;top:0;font-style:normal;color:var(--orange);overflow:hidden;width:0;white-space:nowrap;transition:width 1.4s cubic-bezier(.2,.9,.2,1) .4s}
 .slide.active .stars i{width:98%}
 .bub{color:var(--ink);position:relative;padding:22px 32px;background:#fff;border:4px solid var(--ink);border-radius:30px 30px 30px 6px;box-shadow:7px 7px 0 var(--ink);font-size:34px;font-weight:700;display:inline-block;margin:0 0 30px 0;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
@@ -293,3 +293,14 @@ input[type=range]:focus-visible{outline:4px solid var(--blue)}
 #dock .sp{display:flex;gap:4px;padding:0 10px;border-left:2px solid rgba(255,241,220,.25);margin-left:4px}
 #dock .sp i{width:14px;height:6px;border-radius:99px;background:rgba(255,241,220,.28);transition:all .25s}
 #dock .sp i.on{background:#ffd35c;width:20px}
+
+/* laporan laba rugi */
+.stmt{padding:10px 44px;margin-top:40px;background:#fff}
+.stmt .sr{display:flex;justify-content:space-between;align-items:center;gap:40px;padding:22px 0;border-bottom:3px dashed rgba(59,26,13,.25)}
+.stmt .sr:last-child{border-bottom:0}
+.stmt .l b{display:block;font-size:40px;font-weight:800}
+.stmt .l small{display:block;font-size:24px;font-weight:600;opacity:.7;margin-top:4px}
+.stmt .v{font-family:var(--disp);font-size:54px;white-space:nowrap}
+.stmt .sub{background:var(--mint);margin:0 -44px;padding:22px 44px;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
+.stmt .tot{background:var(--yellow);margin:0 -44px;padding:26px 44px;border-top:4px solid var(--ink);border-radius:0 0 26px 26px}
+.stmt .tot .v{font-size:68px}

@@ -240,39 +240,19 @@ function Jual() {
   </div>`;
 }
 
-/* ---------- 10 LABA RUGI ---------- */
+/* ---------- 10 LABA RUGI (laporan, bukan diagram) ---------- */
 function LabaRugi() {
-  const [s, setS] = useState(0); const mx = 911000, H = 330;
-  useStep((k) => setS(k));
+  const R = [
+    ['Pendapatan', 911000, '71 porsi · DANA Bisnis Rp 747.000 + tunai Rp 164.000', 'in'],
+    ['Harga pokok penjualan (HPP)', -605765, 'Belanja Rp 626.500 dikurangi sisa stok Rp 20.735 · 66,5% dari penjualan', ''],
+    ['Laba kotor', 305235, 'Margin 33,5% · rata-rata Rp 4.299 per porsi', 'sub'],
+    ['Biaya operasional', -28500, 'Poster A1 Rp 24.000 + tas Rp 4.500 · 3,1% dari penjualan', ''],
+    ['Laba bersih', 276735, 'Margin 30,4% · ROI 55,3% atas modal Rp 500.000', 'tot'],
+  ];
   return html`<div style=${css('display:flex;flex-direction:column;flex:1;min-height:0')}>
-    <${Head} n="09" kicker="Laba rugi" hint="interaktif: pilih batang">Dari Rp 911.000 <em>ke Rp 276.735</em><//>
-    <${P} i=${2} className="wf">${WF.map((w, i) => html`<div key=${i} className=${'wc' + (s === i ? ' on' : '')} style=${{ '--h': (w[2] / mx) * H + 'px', '--y': (w[1] / mx) * H + 'px' }} onMouseEnter=${() => setS(i)} onClick=${() => setS(i)}>
-      <div className="v" style=${css('font-size:32px')}>${(i === 1 || i === 3 ? '−' : '') + fmt(w[2])}</div><div className="b" style=${{ background: w[3] }}></div><div className="lab">${w[0]}</div></div>`)}<//>
-    <${P} i=${3} className="wnote st yl"><p><b>${WF[s][0]}:</b> ${WF[s][4]}</p><//>
-  </div>`;
-}
-
-/* ---------- 11 SIMULASI ---------- */
-function Sim({ title, hpp, base, min, max, v, set }) {
-  const gk = v - hpp, mg = (gk / v) * 100;
-  return html`<div className="sl">
-    <div className="top"><span>${title}<br /><small className="mono" style=${css('font-weight:400;font-size:22px')}>HPP ${rp(hpp)} · harga saat ini ${rp(base)}</small></span><output>${rp(v)}</output></div>
-    <input type="range" min=${min} max=${max} step=${500} value=${v} aria-label=${title} onChange=${(e) => set(+e.target.value)} onInput=${(e) => set(+e.target.value)} />
-    <div className="mbar"><i style=${{ width: (mg / 40) * 100 + '%' }}></i><u style=${{ left: ((base - hpp) / base) * 100 / 40 * 100 + '%' }}></u></div>
-    <div className="res"><div><small>Laba kotor / porsi</small><b>${rp(gk)}</b></div><div><small>Margin</small><b>${fmt(mg, 1)}%</b></div></div>
-  </div>`;
-}
-function Simulasi() {
-  const fx = useContext(FxCtx);
-  const [a, setA] = useState(12000), [b, setB] = useState(10000);
-  useStep((s) => { setA(s >= 1 ? 13000 : 12000); setB(10000); if (s > 0) fx.burst(24); });
-  return html`<div style=${css('display:flex;flex-direction:column;flex:1;min-height:0')}>
-    <${Head} n="10" kicker="HPP & margin" hint="interaktif: geser slider">Simulasi harga <em>dan margin</em><//>
-    <div className="row fill" style=${css('gap:50px')}>
-      <${P} i=${3} className="col st cr" style="padding-top:26px"><${Sim} title="Matcha / Durian Musang King" hpp=${9448} base=${12000} min=${12000} max=${16000} v=${a} set=${(v) => { setA(v); if (v === 13000) fx.burst(24); }} /><//>
-      <${P} i=${4} className="col st cr" style="padding-top:26px"><${Sim} title="Es Teler / Chocolate / Neapolitan" hpp=${7448} base=${10000} min=${10000} max=${14000} v=${b} set=${setB} /><//>
-    </div>
-    <${P} i=${5} tag="p" className="mono" style="font-size:25px;margin-top:20px">Perhitungan tanpa topping. Garis hitam menandai margin saat ini. Rekomendasi laporan: harga Matcha/Durian Rp 13.000 meningkatkan margin menjadi 27,3%.<//>
+    <${Head} n="09" kicker="Laba rugi">Dari Rp 911.000 <em>ke Rp 276.735</em><//>
+    <${P} i=${2} className="stmt st">${R.map((r, i) => html`<div key=${i} className=${'sr ' + r[3]}><div className="l"><b>${r[0]}</b><small>${r[2]}</small></div><div className="v">${r[1] < 0 ? '(' + rp(-r[1]) + ')' : rp(r[1])}</div></div>`)}<//>
+    <${P} i=${3} tag="p" className="mono" style="font-size:24px;margin-top:22px;opacity:.75">Pajak, honor, dan transportasi tidak dicatat karena datanya tidak tersedia.<//>
   </div>`;
 }
 
@@ -285,7 +265,7 @@ function Ring({ p, to, dec, suffix, label, i }) {
 function Performa() {
   const fact = (cls, b, t, i) => html`<${P} i=${i} className=${'st hov ' + cls} style="font-size:27px;font-weight:600;line-height:1.3;padding:20px 26px"><b style=${css('display:block;font-family:var(--disp);font-weight:400;font-size:44px;color:var(--red)')}>${b}</b>${t}<//>`;
   return html`<div>
-    <${P} className="kicker"><b>11</b>Performa keuangan<//>
+    <${P} className="kicker"><b>10</b>Performa keuangan<//>
     <${P} tag="h2" i=${1}>Efisiensi biaya dan <em>profitabilitas</em><//>
     <div className="rings">
       <${Ring} i=${2} p=${33.5} to=${33.5} dec=${1} suffix="%" label="Margin laba kotor" />
@@ -305,8 +285,8 @@ function Target() {
   const row = (lab, pct, wd, sub, i) => html`<${P} i=${i} className=${'tg' + fc(step, i - 2)}><div className="head"><span>${lab}</span><b><${Count} to=${pct} suffix="%" /></b></div>
     <div className="track"><i style=${{ width: active ? wd + '%' : '0%' }}></i><u></u></div><div className="sub">${sub}</div><//>`;
   return html`<div>
-    <${P} className="kicker"><b>12</b>Target vs realisasi<//>
-    <${P} tag="h2" i=${1}>Seluruh target <em style=${css('color:#fff')}>terlampaui</em><//>
+    <${P} className="kicker"><b>11</b>Target vs realisasi<//>
+    <${P} tag="h2" i=${1}>Seluruh target <em>terlampaui</em><//>
     ${row('Porsi terjual', 169, 84.5, 'target 42 porsi → realisasi 71 porsi', 2)}
     ${row('Pendapatan', 169, 84.5, 'target Rp 539.000 → realisasi Rp 911.000', 3)}
     ${row('Laba bersih', 184, 92, 'target Rp 150.000 → realisasi Rp 276.735', 4)}
@@ -314,18 +294,25 @@ function Target() {
 }
 
 /* ---------- 14 RESPONS ---------- */
+function Reviews() {
+  const [ok, setOk] = useState(0);
+  return html`<div style=${{ display: ok ? 'flex' : 'none', gap: 28, marginTop: 8, height: 250 }}>
+    ${[1, 2, 3].map((n) => html`<img key=${n} src=${'img/review-' + n + '.png'} alt=${'Tangkapan layar ulasan ' + n} onLoad=${() => setOk((v) => v + 1)} onError=${(e) => { e.currentTarget.style.display = 'none'; }}
+      style=${css('height:250px;width:auto;max-width:520px;object-fit:contain;border:4px solid var(--ink);border-radius:22px;box-shadow:7px 7px 0 var(--ink);background:#fff')} />`)}
+  </div>`;
+}
 function Respons() {
-  const { step } = useActive();
-  const bub = (cls, rot, ml, small, text, i) => html`<${P} i=${i} className=${fc(step, i - 3).trim()} style=${'margin-bottom:30px;margin-left:' + ml}><span className=${'bub ' + cls} style=${css('rotate:' + rot)}><small>${small}</small>${text}</span><//>`;
-  return html`<div style=${css('display:flex;flex-direction:column;flex:1')}>
-    <${P} className="kicker"><b>13</b>Respons konsumen<//>
+  const bub = (cls, rot, ml, small, text, i) => html`<${P} i=${i} style=${'margin-bottom:26px;margin-left:' + ml}><span className=${'bub ' + cls} style=${css('rotate:' + rot)}><small>${small}</small>${text}</span><//>`;
+  return html`<div style=${css('display:flex;flex-direction:column;flex:1;min-height:0')}>
+    <${P} className="kicker"><b>12</b>Respons konsumen<//>
     <div className="row fill" style=${css('align-items:center;gap:90px')}>
       <${P} i=${1} style="width:760px"><div className="score"><${Count} to=${4.9} dec=${1} /></div><div className="stars">★★★★★<i>★★★★★</i></div>
         <p style=${css('margin-top:26px;font-size:30px;opacity:.85')}>rata-rata rating pada halaman ulasan Brread! Studio</p><//>
-      <div className="col"><${P} i=${2} className="mono" style="font-size:22px;margin-bottom:20px;color:var(--pink)">RANGKUMAN KOMENTAR PEMBELI<//>
+      <div className="col"><${P} i=${2} className="mono" style="font-size:22px;margin-bottom:20px;color:var(--red)">RANGKUMAN KOMENTAR PEMBELI<//>
         ${bub('', '-1deg', '0', 'roti', 'Roti bertekstur lembut', 3)}${bub('', '1deg', '70px', 'es krim', 'Es krim enak dan padat', 4)}${bub('', '-.5deg', '0', 'kemasan', 'Rapi dan praktis', 5)}${bub('s', '1.2deg', '40px', 'masukan', 'Alur dan jadwal pengambilan perlu diperjelas', 6)}
       </div>
     </div>
+    <${P} i=${7}><${Reviews} /><//>
   </div>`;
 }
 
@@ -335,25 +322,10 @@ function Evaluasi() {
   const L = t === 'g' ? GOOD : BAD;
   useStep((s) => setT(s ? 'b' : 'g'));
   return html`<div>
-    <${P} className="kicker"><b>14</b>Evaluasi<//>
+    <${P} className="kicker"><b>13</b>Evaluasi<//>
     <${P} tag="h2" i=${1}>Kekuatan dan <em>area perbaikan</em><//>
     <${P} i=${2} className="tabs"><button className=${'chip' + (t === 'g' ? ' on' : '')} onClick=${() => { setT('g'); fx.burst(8); }}>Kekuatan</button><button className=${'chip' + (t === 'b' ? ' on' : '')} onClick=${() => { setT('b'); fx.burst(8); }}>Area perbaikan</button><//>
     <ul key=${t} className=${'pane on ' + (t === 'g' ? 'good' : 'bad')}>${L.map((x, i) => html`<li key=${i}>${x}</li>`)}</ul>
-  </div>`;
-}
-
-/* ---------- 16 REKOMENDASI ---------- */
-function Rekom() {
-  const fx = useContext(FxCtx); const [on, setOn] = useState(TODO.map(() => false));
-  const n = on.filter(Boolean).length;
-  useStep((s) => { setOn(TODO.map((_, k) => k < s)); if (s > 0) fx.burst(22); });
-  return html`<div style=${css('display:flex;flex-direction:column;flex:1')}>
-    <div className="row" style=${css('align-items:flex-end')}>
-      <div className="col"><${P} className="kicker"><b>15</b>Rekomendasi<//><${P} tag="h2" i=${1} style="margin-bottom:22px">Rencana pengembangan <em>tujuh langkah</em><//></div>
-      <${P} i=${2} style="margin-bottom:30px;text-align:right"><span className="hint">interaktif: tandai prioritas</span><div className="count">${n} / 7 prioritas</div><//>
-    </div>
-    <${P} i=${3} className="todo">${TODO.map((t, i) => html`<button key=${i} className=${'td' + (on[i] ? ' on' : '')} onClick=${() => { setOn((o) => o.map((v, k) => (k === i ? !v : v))); fx.burst(on[i] ? 4 : 22); }}>
-      <span><b>${t[0]}</b>${t[1] ? html`<br /><span style=${css('font-weight:500;font-size:25px')}>${t[1]}</span>` : null}</span></button>`)}<//>
   </div>`;
 }
 
@@ -374,22 +346,21 @@ function Tim() {
   </div>`;
 }
 
+const BG = '#fff1dc';
 export const SLIDES = [
-  { t: 'Cover', bg: '#f4bccb', cls: 'cover', C: Cover, steps: 0 },
-  { t: 'Hasil sekilas', bg: '#fff1dc', C: Hasil, steps: 0 },
-  { t: 'Produk & harga (3D)', bg: '#fff1dc', C: Produk, steps: 0 },
-  { t: 'Situs & alur penjualan', bg: '#fbe2e8', C: Studio, steps: 0 },
-  { t: 'Persiapan & pemasaran', bg: '#fff1dc', C: Timeline, steps: 3 },
-  { t: 'Dokumentasi', bg: '#dcebf6', C: Dok, steps: 0 },
-  { t: 'Kendala & mitigasi', bg: '#3b1a0d', cls: 'bg-ink', C: Kendala, steps: 0 },
-  { t: 'Modal & belanja (3D)', bg: '#fff1dc', C: Belanja, steps: 0 },
-  { t: 'Penjualan per rasa (3D)', bg: '#fbe2e8', C: Jual, steps: 0 },
-  { t: 'Laba rugi', bg: '#fff1dc', C: LabaRugi, steps: 4 },
-  { t: 'Simulasi harga & margin', bg: '#dcebf6', C: Simulasi, steps: 1 },
-  { t: 'Performa keuangan', bg: '#fff1dc', C: Performa, steps: 4 },
-  { t: 'Target vs realisasi', bg: '#f3bd7c', C: Target, steps: 3 },
-  { t: 'Respons konsumen', bg: '#3b1a0d', cls: 'bg-ink', C: Respons, steps: 4 },
-  { t: 'Evaluasi', bg: '#fff1dc', C: Evaluasi, steps: 1 },
-  { t: 'Rekomendasi', bg: '#fbe2e8', C: Rekom, steps: 7 },
-  { t: 'Tim & terima kasih', bg: '#f4bccb', C: Tim, steps: 0 },
+  { t: 'Cover', bg: BG, cls: 'cover', C: Cover, steps: 0 },
+  { t: 'Hasil sekilas', bg: BG, C: Hasil, steps: 0 },
+  { t: 'Produk & harga (3D)', bg: BG, C: Produk, steps: 0 },
+  { t: 'Situs & alur penjualan', bg: BG, C: Studio, steps: 0 },
+  { t: 'Persiapan & pemasaran', bg: BG, C: Timeline, steps: 3 },
+  { t: 'Dokumentasi', bg: BG, C: Dok, steps: 0 },
+  { t: 'Kendala & mitigasi', bg: BG, C: Kendala, steps: 0 },
+  { t: 'Modal & belanja (3D)', bg: BG, C: Belanja, steps: 0 },
+  { t: 'Penjualan per rasa (3D)', bg: BG, C: Jual, steps: 0 },
+  { t: 'Laba rugi', bg: BG, C: LabaRugi, steps: 0 },
+  { t: 'Performa keuangan', bg: BG, C: Performa, steps: 0 },
+  { t: 'Target vs realisasi', bg: BG, C: Target, steps: 0 },
+  { t: 'Respons konsumen', bg: BG, C: Respons, steps: 0 },
+  { t: 'Evaluasi', bg: BG, C: Evaluasi, steps: 1 },
+  { t: 'Tim & terima kasih', bg: BG, C: Tim, steps: 0 },
 ];
