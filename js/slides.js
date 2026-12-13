@@ -31,13 +31,14 @@ function Detail({ d, total, className, style }) {
 
 /* ---------- 1 COVER ---------- */
 function Cover() {
-  return html`<div className="row" style=${css('align-items:center;flex:1;gap:20px')}>
-    <div className="col" style=${css('flex:1.1')}>
-      <${P} i=${1}><img src="img/image2.png" alt="Logo Brread!" style=${css('width:640px;filter:drop-shadow(8px 10px 0 rgba(59,26,13,.2))')} /><//>
-      <${P} i=${2} style="font-family:var(--disp);font-size:50px;margin:10px 0 36px">Es Krim Sandwich Singapore Style<//>
-      <${P} i=${3} tag="p" style="font-size:28px;line-height:1.5;font-weight:600"><b>Kelompok 6</b> · S1SI-KJ-23-03 · Sistem Informasi<br />Fakultas Rekayasa Industri · Telkom University Kampus Jakarta · 2026<br /><span style=${css('font-weight:500')}>Dosen: Muhammad Ardiansyah, S.Kom., M.M</span><//>
+  return html`<div className="row" style=${css('position:static;align-items:center;flex:1')}>
+    <div className="cv-dk" />
+    <${P} i=${0} className="cv-ph"><img src="https://brread-neon.vercel.app/img/marketing/hero-held.jpg" alt="Es krim sandwich Brread! dengan sprinkles" /><//>
+    <${P} i=${1} tag="p" className="cv-top"><b>Kelompok 6</b> · S1SI-KJ-23-03 · Sistem Informasi · Telkom University Kampus Jakarta · 2026<br /><span>Dosen: Muhammad Ardiansyah, S.Kom., M.M</span><//>
+    <div className="col" style=${css('position:relative;z-index:1;width:820px')}>
+      <${P} i=${1}><img src="img/image2.png" alt="Logo Brread!" className="cv-lg" /><//>
+      <${P} i=${2} className="cv-tg">Es Krim Sandwich<br /><em>Singapore Style</em><//>
     </div>
-    <${P} i=${2} style="flex:none;width:700px;height:700px"><img src="https://brread-neon.vercel.app/img/marketing/hero-held.jpg" alt="Es krim sandwich Brread! dengan sprinkles" style=${css('width:100%;height:100%;object-fit:cover;border-radius:50%;display:block')} /><//>
   </div>`;
 }
 
