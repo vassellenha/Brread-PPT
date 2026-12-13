@@ -23,8 +23,8 @@ function shadowTex() {
 
 /* ------------------------------------------------------------------ */
 export class BuilderScene {
-  constructor(canvas, { w, h, scale }) {
-    this.canvas = canvas;
+  constructor(canvas, { w, h, scale, still }) {
+    this.canvas = canvas; this.still = !!still;
     this.r = baseRenderer(canvas, w, h, scale);
     this.scene = new THREE.Scene();
     this.cam = new THREE.PerspectiveCamera(30, w / h, 0.1, 100);
@@ -55,10 +55,10 @@ export class BuilderScene {
   _loop() {
     if (this.dead) return; this.raf = requestAnimationFrame(this._loop);
     const dt = Math.min(0.05, this.clock.getDelta()); this.t += dt;
-    if (!this.drag) { this.ry += this.vy * dt; this.vy += (0.5 - this.vy) * (1 - Math.exp(-dt * 1.5)); }
+    if (!this.drag) { this.ry += this.vy * dt; this.vy += ((this.still ? 0 : 0.5) - this.vy) * (1 - Math.exp(-dt * 1.5)); }
     this.pop *= Math.exp(-dt * 6);
     this.pivot.rotation.set(this.rx, this.ry, 0);
-    this.pivot.position.y = Math.sin(this.t * 1.7) * 0.1 + this.pop * 0.35;
+    this.pivot.position.y = (this.still ? 0 : Math.sin(this.t * 1.7) * 0.1) + this.pop * 0.35;
     this.pivot.scale.setScalar(1 + this.pop * 0.12);
     this.r.render(this.scene, this.cam);
   }

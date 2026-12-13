@@ -30,16 +30,20 @@ function Detail({ d, total, className, style }) {
 }
 
 /* ---------- 1 COVER ---------- */
+function Cover3D() {
+  const [ref] = useScene(BuilderScene, { w: 700, h: 700, still: true }, []);
+  return html`<canvas ref=${ref} className="cv3d" style=${{ width: 700, height: 700, cursor: 'grab' }} />`;
+}
 function Cover() {
-  return html`<div className="row" style=${css('align-items:center;justify-content:center;flex:1;text-align:center')}>
-    <div className="col" style=${css('flex:none;display:flex;flex-direction:column;align-items:center')}>
+  const { mounted } = useActive();
+  return html`<div className="row" style=${css('align-items:center;flex:1;gap:20px')}>
+    <div className="col" style=${css('flex:1.1')}>
       <${P}><span className="hint" style=${css('rotate:0deg;background:var(--cream)')}>Laporan Market Day · Kewirausahaan</span><//>
-      <${P} i=${1} style="margin-top:30px"><img src="img/image2.png" alt="Logo Brread!" style=${css('width:760px;filter:drop-shadow(8px 10px 0 rgba(59,26,13,.2))')} /><//>
-      <${P} i=${2} style="font-family:var(--disp);font-size:58px;margin:10px 0 40px">Es Krim Sandwich Singapore Style<//>
+      <${P} i=${1} style="margin-top:30px"><img src="img/image2.png" alt="Logo Brread!" style=${css('width:640px;filter:drop-shadow(8px 10px 0 rgba(59,26,13,.2))')} /><//>
+      <${P} i=${2} style="font-family:var(--disp);font-size:50px;margin:10px 0 36px">Es Krim Sandwich Singapore Style<//>
       <${P} i=${3} tag="p" style="font-size:28px;line-height:1.5;font-weight:600"><b>Kelompok 6</b> · S1SI-KJ-23-03 · Sistem Informasi<br />Fakultas Rekayasa Industri · Telkom University Kampus Jakarta · 2026<br /><span style=${css('font-weight:500')}>Dosen: Muhammad Ardiansyah, S.Kom., M.M</span><//>
     </div>
-    <div className="col" style=${css('height:760px;position:relative')}>
-    </div>
+    <${P} i=${2} style="flex:none;width:700px;height:700px;position:relative">${mounted ? html`<${Cover3D} />` : null}<//>
   </div>`;
 }
 
