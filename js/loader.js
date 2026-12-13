@@ -43,7 +43,7 @@
   var TIPS = [
     'Next stop: perut kamu. Pegang es krimnya baik-baik.',
     'Rotinya empuk, es krimnya dingin. Gigit sebelum meleleh.',
-    '71 porsi terjual dari target 42 porsi.',
+    '70 porsi terjual dari target 66 porsi.',
     'Satu Brread! tidak pernah cukup. Tanya saja Irgi.'
   ];
   var tip = $('ld-tip'), ti = 0, failed = false;

@@ -49,14 +49,14 @@ function Hasil() {
     <${Tilt} className=${'st tile ' + cls}><div className="l">${label}</div><div className="n">${body}</div><//><//>`;
   return html`<div>
     <${P} className="kicker"><b>01</b>Ringkasan eksekutif<//>
-    <${P} tag="h2" i=${1}>Modal Rp 500.000<br />menghasilkan <em>laba Rp 276.735</em><//>
+    <${P} tag="h2" i=${1}>Modal Rp 500.000<br />menghasilkan <em>laba Rp 182.117</em><//>
     <div className="tiles">
-      ${tile('pk', '-1.5deg', 'Pendapatan', html`<small>Rp</small><${Count} to=${911000} />`, 2)}
-      ${tile('or', '1deg', 'Laba bersih', html`<small>Rp</small><${Count} to=${276735} />`, 3)}
-      ${tile('bl', '-1deg', 'Porsi terjual', html`<${Count} to=${71} /><small style=${css('margin:8px 0 0;font-size:40px')}>porsi</small>`, 4)}
-      ${tile('mn', '1.5deg', 'ROI terhadap modal', html`<${Count} to=${55.3} dec=${1} suffix="%" />`, 5)}
+      ${tile('pk', '-1.5deg', 'Pendapatan', html`<small>Rp</small><${Count} to=${863000} />`, 2)}
+      ${tile('or', '1deg', 'Laba bersih', html`<small>Rp</small><${Count} to=${182117} />`, 3)}
+      ${tile('bl', '-1deg', 'Porsi terjual', html`<${Count} to=${70} /><small style=${css('margin:8px 0 0;font-size:40px')}>porsi</small>`, 4)}
+      ${tile('mn', '1.5deg', 'ROI terhadap modal', html`<${Count} to=${36.4} dec=${1} suffix="%" />`, 5)}
     </div>
-    <${P} i=${6}><span className="ribbon">Periode 25 Nov – 3 Des 2026 · Produk terlaris: Neapolitan (31 porsi) · Prioritas berikutnya: batasi PO sesuai stok</span><//>
+    <${P} i=${6}><span className="ribbon">Periode 25 Nov – 3 Des 2026 · Produk terlaris: Neapolitan (32 porsi) · Prioritas berikutnya: batasi PO sesuai stok dan tetapkan pemasok es krim</span><//>
   </div>`;
 }
 
@@ -173,19 +173,19 @@ function Belanja() {
   const [sel, setSel] = useState(-1), [hov, setHov] = useState(-1);
   const cur = sel;
   return html`<div style=${css('display:flex;flex-direction:column;flex:1;min-height:0')}>
-    <${Head} n="07" kicker="Modal & biaya" hint="interaktif: arahkan atau klik irisan">Alokasi belanja <em>Rp 655.000</em><//>
+    <${Head} n="07" kicker="Modal & biaya" hint="interaktif: arahkan atau klik irisan">Alokasi belanja <em>Rp 708.500</em><//>
     <div className="row fill" style=${css('gap:40px')}>
       <${P} i=${3} style="flex:none;width:760px;height:640px;position:relative">
         ${mounted ? html`<${Donut3D} onHover=${setHov} onSelect=${setSel} sel=${sel} />` : null}
-        <div style=${css('position:absolute;left:0;right:0;top:50%;margin-top:-52px;text-align:center;pointer-events:none')}><div className="mono" style=${css('font-size:20px;opacity:.7')}>TOTAL</div><div style=${css('font-family:var(--disp);font-size:46px;line-height:1.1')}>Rp 655.000</div></div>
+        <div style=${css('position:absolute;left:0;right:0;top:50%;margin-top:-52px;text-align:center;pointer-events:none')}><div className="mono" style=${css('font-size:20px;opacity:.7')}>TOTAL</div><div style=${css('font-family:var(--disp);font-size:46px;line-height:1.1')}>Rp 708.500</div></div>
       <//>
       <div className="col" style=${css('display:flex;flex-direction:column;gap:26px')}>
-        <${P} i=${4}>${cur >= 0 ? html`<${Detail} d=${SEG1[cur]} total=${655000} style=${css('margin:0')} />` : html`<div className="dpanel st cr" style=${css('margin:0')}>
+        <${P} i=${4}>${cur >= 0 ? html`<${Detail} d=${SEG1[cur]} total=${708500} style=${css('margin:0')} />` : html`<div className="dpanel st cr" style=${css('margin:0')}>
           <div className="mono" style=${css('font-size:22px;opacity:.7')}>RINGKASAN BELANJA · klik bagian diagram untuk rincian</div>
-          <ul style=${css('margin-top:14px')}>${SEG1.map((d, k) => html`<li key=${k}><span>${d.n}</span><span>${rp(d.v)} · ${fmt((d.v / 655000) * 100, 0)}%</span></li>`)}</ul></div>`}<//>
+          <ul style=${css('margin-top:14px')}>${SEG1.map((d, k) => html`<li key=${k}><span>${d.n}</span><span>${rp(d.v)} · ${fmt((d.v / 708500) * 100, 0)}%</span></li>`)}</ul></div>`}<//>
         <div className="row" style=${css('gap:26px')}>
-          <${P} i=${5} className="st or hov col"><div className="mono" style=${css('font-size:22px')}>MODAL AWAL</div><div style=${css('font-family:var(--disp);font-size:56px;line-height:1.1')}>Rp 500.000</div><p style=${css('font-size:22px;line-height:1.3')}>Dana kegiatan Telkom University yang dikelola bendahara kelompok</p><//>
-          <${P} i=${6} className="st mn hov col"><div className="mono" style=${css('font-size:22px')}>KAS AKHIR</div><div style=${css('font-family:var(--disp);font-size:56px;line-height:1.1')}>Rp 756.000</div><p className="mono" style=${css('font-size:21px')}>500.000 + 911.000 − 655.000</p><//>
+          <${P} i=${5} className="st or hov col"><div className="mono" style=${css('font-size:22px')}>MODAL AWAL</div><div style=${css('font-family:var(--disp);font-size:56px;line-height:1.1')}>Rp 500.000</div><p style=${css('font-size:22px;line-height:1.3')}>Investasi yang diberikan kepada tim</p><//>
+          <${P} i=${6} className="st mn hov col"><div className="mono" style=${css('font-size:22px')}>KAS AKHIR</div><div style=${css('font-family:var(--disp);font-size:56px;line-height:1.1')}>Rp 654.500</div><p className="mono" style=${css('font-size:21px')}>500.000 + 863.000 − 708.500</p><//>
         </div>
       </div>
     </div>
@@ -226,10 +226,10 @@ function Jual() {
       <div className="col" style=${css('display:flex;flex-direction:column;gap:22px')}>
         <${P} i=${4} className="st yl hov"><div className="mono" style=${css('font-size:21px;opacity:.7')}>${f.n.toUpperCase()}</div>
           <div style=${css('font-family:var(--disp);font-size:56px;line-height:1.1')}>${f.porsi} porsi</div>
-          <p style=${css('font-size:26px')}>Pendapatan ${rp(f.rev)} · ${fmt((f.porsi / 71) * 100, 1)}% dari 71 porsi</p><//>
-        <${P} i=${5}><div className="mono" style=${css('font-size:20px;margin-bottom:10px')}>KOMPOSISI PENDAPATAN Rp 911.000</div>
-          <${Seg} data=${SEG2} total=${911000} sel=${seg} onSel=${setSeg} height=${96} /><//>
-        <${P} i=${6}><${Detail} d=${SEG2[seg]} total=${911000} style=${css('margin:0;padding:24px 30px')} /><//>
+          <p style=${css('font-size:26px')}>Pendapatan ${rp(f.rev)} · ${fmt((f.porsi / 70) * 100, 1)}% dari 70 porsi</p><//>
+        <${P} i=${5}><div className="mono" style=${css('font-size:20px;margin-bottom:10px')}>KOMPOSISI PENDAPATAN Rp 863.000</div>
+          <${Seg} data=${SEG2} total=${863000} sel=${seg} onSel=${setSeg} height=${96} /><//>
+        <${P} i=${6}><${Detail} d=${SEG2[seg]} total=${863000} style=${css('margin:0;padding:24px 30px')} /><//>
       </div>
     </div>
   </div>`;
@@ -238,16 +238,16 @@ function Jual() {
 /* ---------- 10 LABA RUGI (laporan, bukan diagram) ---------- */
 function LabaRugi() {
   const R = [
-    ['Pendapatan', 911000, '71 porsi · DANA Bisnis Rp 747.000 + tunai Rp 164.000', 'in'],
-    ['Harga pokok penjualan (HPP)', -605765, 'Belanja Rp 626.500 dikurangi sisa stok Rp 20.735 · 66,5% dari penjualan', ''],
-    ['Laba kotor', 305235, 'Margin 33,5% · rata-rata Rp 4.299 per porsi', 'sub'],
-    ['Biaya operasional', -28500, 'Poster A1 Rp 24.000 + tas Rp 4.500 · 3,1% dari penjualan', ''],
-    ['Laba bersih', 276735, 'Margin 30,4% · ROI 55,3% atas modal Rp 500.000', 'tot'],
+    ['Pendapatan', 863000, '70 porsi · seluruhnya diterima lewat DANA Bisnis, tanpa tunai', 'in'],
+    ['Harga pokok penjualan (HPP)', -609883, 'Pembelian bahan Rp 637.500 dikurangi sisa stok Rp 27.617 · 70,7% dari penjualan', ''],
+    ['Laba kotor', 253117, 'Margin 29,3% · rata-rata Rp 3.616 per porsi', 'sub'],
+    ['Biaya operasional', -71000, 'Stiker Rp 42.500 + poster A1 Rp 24.000 + tas Rp 4.500 · 8,2% dari penjualan', ''],
+    ['Laba bersih', 182117, 'Margin 21,1% · ROI 36,4% atas modal Rp 500.000', 'tot'],
   ];
   return html`<div style=${css('display:flex;flex-direction:column;flex:1;min-height:0')}>
-    <${Head} n="09" kicker="Laba rugi">Dari Rp 911.000 <em>ke Rp 276.735</em><//>
+    <${Head} n="09" kicker="Laba rugi">Dari Rp 863.000 <em>ke Rp 182.117</em><//>
     <${P} i=${2} className="stmt st">${R.map((r, i) => html`<div key=${i} className=${'sr ' + r[3]}><div className="l"><b>${r[0]}</b><small>${r[2]}</small></div><div className="v">${r[1] < 0 ? '(' + rp(-r[1]) + ')' : rp(r[1])}</div></div>`)}<//>
-    <${P} i=${3} tag="p" className="mono" style="font-size:24px;margin-top:22px;opacity:.75">Pajak, honor, dan transportasi tidak dicatat karena datanya tidak tersedia.<//>
+    <${P} i=${3} tag="p" className="mono" style="font-size:24px;margin-top:22px;opacity:.75">Pajak, honor, dan transportasi tidak dihitung dalam laporan ini.<//>
   </div>`;
 }
 
@@ -263,13 +263,13 @@ function Performa() {
     <${P} className="kicker"><b>10</b>Performa keuangan<//>
     <${P} tag="h2" i=${1}>Efisiensi biaya dan <em>profitabilitas</em><//>
     <div className="rings">
-      <${Ring} i=${2} p=${33.5} to=${33.5} dec=${1} suffix="%" label="Margin laba kotor" />
-      <${Ring} i=${3} p=${30.4} to=${30.4} dec=${1} suffix="%" label="Margin laba bersih" />
-      <${Ring} i=${4} p=${55.3} to=${55.3} dec=${1} suffix="%" label="ROI (laba ÷ modal)" />
-      <${Ring} i=${5} p=${91} to=${1.82} dec=${2} suffix="×" label="Perputaran modal" />
+      <${Ring} i=${2} p=${29.3} to=${29.3} dec=${1} suffix="%" label="Margin laba kotor" />
+      <${Ring} i=${3} p=${21.1} to=${21.1} dec=${1} suffix="%" label="Margin laba bersih" />
+      <${Ring} i=${4} p=${36.4} to=${36.4} dec=${1} suffix="%" label="ROI (laba ÷ modal)" />
+      <${Ring} i=${5} p=${86.5} to=${1.73} dec=${2} suffix="×" label="Perputaran modal" />
     </div>
     <div className="facts" style=${css('margin-top:42px')}>
-      ${fact('yl', '3,1%', 'rasio biaya operasional', 6)}${fact('pk', 'Rp 1 → 1,44', 'penjualan per Rp 1 biaya', 7)}${fact('bl', '+Rp 159.000', 'tambahan penjualan topping, modal Rp 46.000', 8)}${fact('mn', '1,81 periode', 'periode hingga laba setara modal', 9)}
+      ${fact('yl', '8,2%', 'rasio biaya operasional', 6)}${fact('pk', 'Rp 1 → 1,27', 'penjualan per Rp 1 biaya', 7)}${fact('bl', '+Rp 127.000', 'tambahan penjualan topping, modal Rp 46.000', 8)}${fact('mn', '2,75 periode', 'periode hingga laba setara modal', 9)}
     </div>
   </div>`;
 }
@@ -282,9 +282,9 @@ function Target() {
   return html`<div>
     <${P} className="kicker"><b>11</b>Target vs realisasi<//>
     <${P} tag="h2" i=${1}>Seluruh target <em>terlampaui</em><//>
-    ${row('Porsi terjual', 169, 84.5, 'target 42 porsi → realisasi 71 porsi', 2)}
-    ${row('Pendapatan', 169, 84.5, 'target Rp 539.000 → realisasi Rp 911.000', 3)}
-    ${row('Laba bersih', 184, 92, 'target Rp 150.000 → realisasi Rp 276.735', 4)}
+    ${row('Porsi terjual', 106, 53, 'target 66 porsi → realisasi 70 porsi', 2)}
+    ${row('Pendapatan', 107, 53.5, 'target Rp 808.500 → realisasi Rp 863.000', 3)}
+    ${row('Kas akhir', 109, 54.5, 'target Rp 600.000 → realisasi Rp 654.500', 4)}
   </div>`;
 }
 
@@ -335,7 +335,7 @@ function Respons({ from = 0, page = 1 }) {
   useEffect(() => { if (!active) setSel(null); }, [active]);
   return html`<div style=${css('display:flex;flex-direction:column;flex:1;min-height:0')}>
     <${P} className="kicker"><b>12</b>Respons konsumen · ${page}/2<//>
-    <${P} i=${1} className="rvh"><span className="sc">4,9</span><span className="rs">★★★★★</span><p>rata-rata rating pada halaman ulasan Brread! Studio<br /><small>brread-neon.vercel.app/reviews</small></p><//>
+    <${P} i=${1} className="rvh"><span className="sc">4,9</span><span className="rs">★★★★★</span><p>rata-rata rating dari 8 ulasan di halaman ulasan Brread! Studio<br /><small>brread-neon.vercel.app/reviews</small></p><//>
     <div className="rvws">${REV.slice(from, from + 4).map((r, i) => html`<${P} key=${r[0]} i=${2 + i}><button className="rvw" onClick=${() => setSel(from + i)}>
       ${r[4].length ? html`<img src=${photo(r[4][0])} alt=${'Foto dari ' + r[0]} />` : html`<span className="rvq">“${r[3]}”</span>`}
       <span className="rvw-nm"><b>${r[0]}</b><${Stars} n=${r[2]} /><small>${r[1]}</small></span>
