@@ -63,7 +63,7 @@ p,li{font-size:32px;line-height:1.42;font-weight:500}
 .pol span{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-family:var(--mono);font-size:22px}
 .badge{position:absolute;display:grid;place-items:center;text-align:center;border:4px solid var(--ink);border-radius:50%;font-family:var(--disp);box-shadow:7px 7px 0 var(--ink);line-height:1}
 .spin{animation:spin 14s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
-.float{animation:flt 5s ease-in-out infinite}@keyframes flt{50%{translate:0 -14px}}
+.float{animation:none}
 
 /* ---------- KPI ---------- */
 .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;margin-top:6px}
@@ -266,7 +266,7 @@ input[type=range]:focus-visible{outline:4px solid var(--blue)}
   #dock,#prog,.edge{display:none}@page{size:1920px 1080px;margin:0}
 }
 
-.bgl{position:absolute;inset:0;transition:background .9s ease;background-image:radial-gradient(rgba(59,26,13,.07) 2.5px,transparent 3px);background-size:30px 30px}
+.bgl{position:absolute;inset:0;transition:background .9s ease;}
 #gl{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;z-index:1}
 .cv3d{display:block;touch-action:none;cursor:grab}.cv3d:active{cursor:grabbing}
 .c3w{position:relative}

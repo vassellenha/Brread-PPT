@@ -1,6 +1,5 @@
 import { html, React, ActiveCtx, FxCtx, ScaleCtx } from './core.js';
 import { SLIDES } from './slides.js';
-import { BgScene } from './three/BgScene.js';
 
 const { useState, useEffect, useRef, useMemo, useCallback } = React;
 const N = SLIDES.length;
@@ -61,8 +60,7 @@ export function App() {
   const setStep = (n) => { stepRef.current = n; setStepState(n); };
   const [scale, setScale] = useState(1);
   const [ov, setOv] = useState(false);
-  const [frost, setFrost] = useState(false);
-  const stageRef = useRef(), glRef = useRef(), bgRef = useRef(), idxRef = useRef(idx);
+    const stageRef = useRef(), glRef = useRef(), bgRef = useRef(), idxRef = useRef(idx);
 
   useEffect(() => {
     const f = () => {
@@ -73,16 +71,6 @@ export function App() {
     };
     f(); addEventListener('resize', f);
     return () => removeEventListener('resize', f);
-  }, []);
-
-  useEffect(() => {
-    let bg = null;
-    try {
-      bg = new BgScene(glRef.current, { onFreeze: setFrost });
-      bg.setScale(window.__stageScale || 1); bg.setSlide(idxRef.current, true);
-    } catch (e) { console.warn('WebGL tidak tersedia, mode 2D', e); bg = null; }
-    bgRef.current = bg;
-    return () => { if (bg) bg.dispose(); bgRef.current = null; };
   }, []);
 
   const shake = () => {
@@ -101,7 +89,7 @@ export function App() {
     if (d < 0 && st > 0) { setStep(st - 1); return; }
     const n = clamp(cur + d);
     if (n !== cur) goTo(n, d < 0 ? SLIDES[n].steps : 0);
-    else { if (bg) bg.bump(d); shake(); }
+
   }, [goTo]);
   const jump = useCallback((n) => { if (n !== idxRef.current) goTo(n); }, [goTo]);
 
@@ -130,11 +118,9 @@ export function App() {
   return html`<${Boundary}><${ScaleCtx.Provider} value=${scale}><${FxCtx.Provider} value=${fx}>
     <div id="viewport"><div id="stage" ref=${stageRef}>
       <div className="bgl" style=${{ background: SLIDES[idx].bg }}></div>
-      <canvas id="gl" ref=${glRef}></canvas>
       ${SLIDES.map((s, i) => html`<${SlideWrap} key=${i} i=${i} cur=${idx} s=${s} step=${step} />`)}
       <div id="prog" style=${{ width: ((idx + 1) / N) * 100 + '%' }}></div>
     </div></div>
-    <${Hud} bgRef=${bgRef} />
     <div id="dock">
       <button onClick=${() => move(-1)} aria-label="Sebelumnya">←</button>
       <div className="dots">${SLIDES.map((s, i) => html`<i key=${i} className=${i === idx ? 'on' : ''} onClick=${() => jump(i)}></i>`)}</div>
@@ -145,6 +131,5 @@ export function App() {
       <button onClick=${toggleFs}>Layar penuh</button>
     </div>
     <div id="ov" className=${ov ? 'on' : ''}><h4>Loncat ke slide</h4><div className="g">${SLIDES.map((s, i) => html`<button key=${i} className=${i === idx ? 'on' : ''} onClick=${() => { jump(i); setOv(false); }}><b>${i + 1}</b>${s.t}</button>`)}</div></div>
-    <div id="frost" className=${frost ? 'on' : ''}><div><b>BRAIN FREEZE!</b><span>Terlalu cepat. Silakan lanjutkan dengan tenang.</span></div></div>
   <//><//><//>`;
 }

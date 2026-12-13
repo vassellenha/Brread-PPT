@@ -34,7 +34,7 @@ export const SEG2 = [
 export const FB = [
   ['Neapolitan', 31, 372000, 31, 209000], ['Chocolate', 17, 209000], ['Es Teler', 10, 129000], ['Matcha', 7, 102000], ['Durian Musang King', 6, 83000],
 ].map((r) => ({ n: r[0], porsi: r[1], rev: r[2] }));
-export const FB_COL = ['#e0445f', '#6b2a14', '#6b2a14', '#6b2a14', '#6b2a14'];
+export const FB_COL = ['#ec8aa0', '#7aa7e0', '#f3a95f', '#8fc27a', '#f0cf5a'];
 export const WF = [
   ['Pendapatan', 0, 911000, '#5aa7e0', 'Pendapatan Rp 911.000 dari 71 porsi, terdiri dari DANA Bisnis Rp 747.000 dan penjualan tunai Market Day Rp 164.000.'],
   ['HPP', 305235, 605765, '#6b2a14', 'Pembelian bahan Rp 626.500 dikurangi sisa stok Rp 20.735 menghasilkan HPP Rp 605.765, atau 66,5% dari penjualan.'],

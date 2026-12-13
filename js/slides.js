@@ -31,25 +31,22 @@ function Detail({ d, total, className, style }) {
 
 /* ---------- 1 COVER ---------- */
 function Cover() {
-  return html`<div className="row" style=${css('align-items:center;flex:1')}>
-    <div className="col" style=${css('flex:1.15')}>
+  return html`<div className="row" style=${css('align-items:center;justify-content:center;flex:1;text-align:center')}>
+    <div className="col" style=${css('flex:none;display:flex;flex-direction:column;align-items:center')}>
       <${P}><span className="hint" style=${css('rotate:0deg;background:var(--cream)')}>Laporan Market Day · Kewirausahaan</span><//>
-      <${P} i=${1} style="margin-top:30px"><img src="img/image2.png" alt="Logo Brread!" style=${css('width:880px;rotate:-3deg;filter:drop-shadow(10px 12px 0 rgba(59,26,13,.22))')} /><//>
+      <${P} i=${1} style="margin-top:30px"><img src="img/image2.png" alt="Logo Brread!" style=${css('width:760px;filter:drop-shadow(8px 10px 0 rgba(59,26,13,.2))')} /><//>
       <${P} i=${2} style="font-family:var(--disp);font-size:58px;margin:10px 0 40px">Es Krim Sandwich Singapore Style<//>
       <${P} i=${3} tag="p" style="font-size:28px;line-height:1.5;font-weight:600"><b>Kelompok 6</b> · S1SI-KJ-23-03 · Sistem Informasi<br />Fakultas Rekayasa Industri · Telkom University Kampus Jakarta · 2026<br /><span style=${css('font-weight:500')}>Dosen: Muhammad Ardiansyah, S.Kom., M.M</span><//>
     </div>
     <div className="col" style=${css('height:760px;position:relative')}>
-      <${P} i=${3} className="badge float" style="width:230px;height:230px;left:0;top:480px;background:var(--orange);font-size:34px"><div>71<br /><span style=${css('font-size:26px;font-family:var(--body);font-weight:800')}>porsi terjual</span></div><//>
-      <${P} i=${4} className="badge" style="width:200px;height:200px;right:20px;top:560px;background:var(--blue2);font-size:44px;rotate:8deg"><div>55,3%<br /><span style=${css('font-size:22px;font-family:var(--body);font-weight:800')}>ROI</span></div><//>
     </div>
-    <${P} i=${6} className="tip"><span className="hint" style=${css('rotate:0deg')}>Navigasi: tekan → untuk menelusuri tiap bagian slide · tekan cepat berkali-kali untuk kejutan</span><//>
   </div>`;
 }
 
 /* ---------- 2 HASIL ---------- */
 function Hasil() {
-  const { step } = useActive();
-  const tile = (cls, rot, label, body, i) => html`<${P} i=${i} className=${fc(step, i - 2).trim()} style=${'rotate:' + rot}>
+  const [sel, setSel] = useState(-1);
+  const tile = (cls, rot, label, body, i) => html`<${P} i=${i} className=${(sel === i - 2 ? 'foc' : sel >= 0 ? 'dm' : '')} style=${'cursor:pointer;rotate:' + rot} onClick=${() => setSel(sel === i - 2 ? -1 : i - 2)}>
     <${Tilt} className=${'st tile ' + cls}><div className="l">${label}</div><div className="n">${body}</div><//><//>`;
   return html`<div>
     <${P} className="kicker"><b>01</b>Ringkasan eksekutif<//>
@@ -73,8 +70,6 @@ function Builder3D({ fl, tp }) {
 function Produk() {
   const { mounted } = useActive(); const fx = useContext(FxCtx);
   const [fl, setFl] = useState('neo'), [tp, setTp] = useState('none');
-  const PL = [['neo', 'none'], ['choco', 'marsh'], ['matcha', 'sprk'], ['durian', 'gummy']];
-  useStep((s) => { setFl(PL[s][0]); setTp(PL[s][1]); if (s > 0) fx.burst(14); });
   const f = FLAVORS[fl], t = TOPPINGS[tp], tot = 3000 + f.p + t.p, hpp = f.c + 1233 + 715, gk = 3000 + f.p - hpp;
   return html`<div className="row" style=${css('flex:1;min-height:0;flex-direction:column;gap:0')}>
     <${Head} n="02" kicker="Produk & harga" hint="simulasi: seret sandwich, pilih rasa & topping">Produk dan <em>harga jual</em><//>
@@ -176,9 +171,8 @@ function Donut3D({ onHover, onSelect, sel }) {
 }
 function Belanja() {
   const { mounted } = useActive();
-  const [sel, setSel] = useState(0), [hov, setHov] = useState(-1);
-  const cur = hov >= 0 ? hov : sel;
-  useStep((s) => setSel(s));
+  const [sel, setSel] = useState(-1), [hov, setHov] = useState(-1);
+  const cur = sel;
   return html`<div style=${css('display:flex;flex-direction:column;flex:1;min-height:0')}>
     <${Head} n="07" kicker="Modal & biaya" hint="interaktif: arahkan atau klik irisan">Alokasi belanja <em>Rp 655.000</em><//>
     <div className="row fill" style=${css('gap:40px')}>
@@ -187,7 +181,9 @@ function Belanja() {
         <div style=${css('position:absolute;left:0;right:0;top:50%;margin-top:-52px;text-align:center;pointer-events:none')}><div className="mono" style=${css('font-size:20px;opacity:.7')}>TOTAL</div><div style=${css('font-family:var(--disp);font-size:46px;line-height:1.1')}>Rp 655.000</div></div>
       <//>
       <div className="col" style=${css('display:flex;flex-direction:column;gap:26px')}>
-        <${P} i=${4}><${Detail} d=${SEG1[cur]} total=${655000} style=${css('margin:0')} /><//>
+        <${P} i=${4}>${cur >= 0 ? html`<${Detail} d=${SEG1[cur]} total=${655000} style=${css('margin:0')} />` : html`<div className="dpanel st cr" style=${css('margin:0')}>
+          <div className="mono" style=${css('font-size:22px;opacity:.7')}>RINGKASAN BELANJA · klik bagian diagram untuk rincian</div>
+          <ul style=${css('margin-top:14px')}>${SEG1.map((d, k) => html`<li key=${k}><span>${d.n}</span><span>${rp(d.v)} · ${fmt((d.v / 655000) * 100, 0)}%</span></li>`)}</ul></div>`}<//>
         <div className="row" style=${css('gap:26px')}>
           <${P} i=${5} className="st or hov col"><div className="mono" style=${css('font-size:22px')}>MODAL AWAL</div><div style=${css('font-family:var(--disp);font-size:56px;line-height:1.1')}>Rp 500.000</div><p style=${css('font-size:22px;line-height:1.3')}>Dana kegiatan Telkom University yang dikelola bendahara kelompok</p><//>
           <${P} i=${6} className="st mn hov col"><div className="mono" style=${css('font-size:22px')}>KAS AKHIR</div><div style=${css('font-family:var(--disp);font-size:56px;line-height:1.1')}>Rp 756.000</div><p className="mono" style=${css('font-size:21px')}>500.000 + 911.000 − 655.000</p><//>
@@ -217,7 +213,6 @@ function Jual() {
   const [mode, setMode] = useState('p'), [hov, setHov] = useState(-1), [sel, setSel] = useState(0), [seg, setSeg] = useState(0);
   const topRefs = useRef([]), baseRefs = useRef([]);
   const cur = hov >= 0 ? hov : sel, f = FB[cur];
-  useStep((s) => { if (s < 5) { setSel(s); setMode('p'); } else { setSel(0); setMode('r'); } });
   return html`<div style=${css('display:flex;flex-direction:column;flex:1;min-height:0')}>
     <div className="row" style=${css('align-items:flex-end')}>
       <div className="col"><${P} className="kicker"><b>08</b>Hasil penjualan<//><${P} tag="h2" i=${1} style="margin-bottom:26px">Neapolitan memimpin <em>penjualan</em><//></div>
@@ -377,14 +372,14 @@ function Tim() {
 
 export const SLIDES = [
   { t: 'Cover', bg: '#f4bccb', cls: 'cover', C: Cover, steps: 0 },
-  { t: 'Hasil sekilas', bg: '#fff1dc', C: Hasil, steps: 4 },
-  { t: 'Produk & harga (3D)', bg: '#fff1dc', C: Produk, steps: 3 },
-  { t: 'Situs & alur penjualan', bg: '#fbe2e8', C: Studio, steps: 4 },
+  { t: 'Hasil sekilas', bg: '#fff1dc', C: Hasil, steps: 0 },
+  { t: 'Produk & harga (3D)', bg: '#fff1dc', C: Produk, steps: 0 },
+  { t: 'Situs & alur penjualan', bg: '#fbe2e8', C: Studio, steps: 0 },
   { t: 'Persiapan & pemasaran', bg: '#fff1dc', C: Timeline, steps: 3 },
-  { t: 'Dokumentasi', bg: '#dcebf6', C: Dok, steps: 3 },
-  { t: 'Kendala & mitigasi', bg: '#3b1a0d', cls: 'bg-ink', C: Kendala, steps: 4 },
-  { t: 'Modal & belanja (3D)', bg: '#fff1dc', C: Belanja, steps: 4 },
-  { t: 'Penjualan per rasa (3D)', bg: '#fbe2e8', C: Jual, steps: 5 },
+  { t: 'Dokumentasi', bg: '#dcebf6', C: Dok, steps: 0 },
+  { t: 'Kendala & mitigasi', bg: '#3b1a0d', cls: 'bg-ink', C: Kendala, steps: 0 },
+  { t: 'Modal & belanja (3D)', bg: '#fff1dc', C: Belanja, steps: 0 },
+  { t: 'Penjualan per rasa (3D)', bg: '#fbe2e8', C: Jual, steps: 0 },
   { t: 'Laba rugi', bg: '#fff1dc', C: LabaRugi, steps: 4 },
   { t: 'Simulasi harga & margin', bg: '#dcebf6', C: Simulasi, steps: 1 },
   { t: 'Performa keuangan', bg: '#fff1dc', C: Performa, steps: 4 },
