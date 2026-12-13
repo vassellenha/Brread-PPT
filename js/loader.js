@@ -62,6 +62,7 @@
   };
   var finish = function () {
     clearInterval(tipT);
+    if (window.__intro && window.__introWant && window.__introWant()) window.__intro();
     L.classList.add('out');
     setTimeout(function () { if (L.parentNode) L.parentNode.removeChild(L); }, 320);
   };
