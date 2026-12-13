@@ -3,590 +3,749 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Brread! — Laporan Market Day Kewirausahaan | Kelompok 6</title>
+<title>Brread! — Laporan Market Day | Kelompok 6</title>
 <meta name="description" content="Brread! Es Krim Sandwich Singapore Style. Laporan Market Day Kewirausahaan Kelompok 6, Telkom University Jakarta.">
 <meta name="theme-color" content="#f7a3b6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=DM+Mono:wght@400;500&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --cream:#fff4e6; --cream2:#ffe8d0; --pink:#f7a3b6; --pink-l:#fde0e7; --red:#c9435c;
-  --brown:#5a2a18; --brown-d:#3d1a0e; --blue:#4a8fc7; --blue-l:#dcecf8; --ink:#4a2416; --mute:#8a6a5c;
+  --cream:#fff1dc; --paper:#fffaf0; --pink:#f7a3b6; --pink2:#fcd3dc; --red:#e0445f; --orange:#f6a43c;
+  --brown:#6b2a14; --ink:#3b1a0d; --blue:#5aa7e0; --blue2:#cfe6f7; --mint:#b9dfa0; --yellow:#ffd35c;
+  --disp:'Bagel Fat One','Arial Rounded MT Bold',system-ui,sans-serif;
+  --body:'Figtree',system-ui,sans-serif; --mono:'DM Mono',ui-monospace,monospace;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:#2b130a;overflow:hidden;font-family:'Poppins',system-ui,sans-serif;color:var(--ink)}
+html,body{height:100%;background:#24110a;overflow:hidden;font-family:var(--body);color:var(--ink);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 #viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
-#stage{width:1920px;height:1080px;position:relative;transform-origin:center center;flex:none;background:var(--cream);overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45)}
-.slide{position:absolute;inset:0;padding:90px 120px 100px;opacity:0;visibility:hidden;transition:opacity .45s ease, visibility .45s;display:flex;flex-direction:column}
-.slide.active{opacity:1;visibility:visible}
-.slide.active .rise{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
-.slide.active .rise:nth-child(2){animation-delay:.08s}
-.slide.active .rise:nth-child(3){animation-delay:.16s}
-.slide.active .rise:nth-child(4){animation-delay:.24s}
-.slide.active .rise:nth-child(5){animation-delay:.32s}
-.slide.active .rise:nth-child(6){animation-delay:.40s}
-@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.slide,.slide.active .rise{animation:none!important;transition:none!important}}
+#stage{width:1920px;height:1080px;position:relative;flex:none;overflow:hidden;background:var(--cream);transform-origin:center}
 
-/* type */
-.eyebrow{font-size:26px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--red);margin-bottom:14px}
-h1{font-size:112px;line-height:1.02;font-weight:800;color:var(--brown-d);letter-spacing:-.02em}
-h2{font-size:68px;line-height:1.1;font-weight:700;color:var(--brown-d);letter-spacing:-.01em;margin-bottom:44px;max-width:1500px}
-h3{font-size:34px;font-weight:600;color:var(--brown-d);margin-bottom:10px}
-p,li{font-size:32px;line-height:1.45}
-.lead{font-size:38px;line-height:1.4;color:var(--ink)}
-.mute{color:var(--mute)}
-.b{font-weight:700}
-.red{color:var(--red)}
+/* ---------- slides ---------- */
+.slide{position:absolute;inset:0;padding:78px 110px 110px;display:flex;flex-direction:column;opacity:0;visibility:hidden;
+  transition:opacity .5s ease,transform .6s cubic-bezier(.2,.8,.2,1),visibility .6s;transform:translateX(7%)}
+.slide.before{transform:translateX(-7%)}
+.slide.active{opacity:1;visibility:visible;transform:none;z-index:2}
+.bg-cream{background:var(--cream);background-image:radial-gradient(rgba(59,26,13,.07) 2.5px,transparent 3px);background-size:30px 30px}
+.bg-pink{background:var(--pink)} .bg-blue{background:var(--blue2)} .bg-ink{background:var(--ink);color:var(--cream)} .bg-orange{background:var(--orange)} .bg-pink2{background:var(--pink2)}
+.slide>*{position:relative;z-index:1}
+.slide>.confetti{position:absolute;z-index:0;inset:0;pointer-events:none}
+.confetti i{position:absolute;display:block;border-radius:99px;opacity:.55}
 
-/* layout */
-.row{display:flex;gap:56px;align-items:stretch}
-.col{flex:1;min-width:0}
-.grow{flex:1}
-.center{align-items:center;justify-content:center}
-.card{background:#fff;border-radius:32px;padding:40px 44px;box-shadow:0 10px 30px rgba(90,42,24,.08)}
-.card.pink{background:var(--pink-l)}
-.card.brown{background:var(--brown);color:var(--cream)}
-.card.brown h3{color:#fff}
-.card.blue{background:var(--blue-l)}
-.pill{display:inline-block;background:var(--pink);color:var(--brown-d);font-weight:600;font-size:24px;padding:8px 22px;border-radius:99px}
-.photo{border-radius:28px;object-fit:cover;box-shadow:0 14px 36px rgba(90,42,24,.22);display:block}
-.cap{font-size:22px;color:var(--mute);margin-top:12px}
+[data-a]{}
+.slide.active [data-a]{animation:pop .7s cubic-bezier(.2,.9,.25,1.15) backwards;animation-delay:calc(var(--i,0)*70ms + 120ms)}
+@keyframes pop{from{opacity:0;transform:translateY(40px) scale(.94)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-ul.dots{list-style:none}
-ul.dots li{position:relative;padding-left:44px;margin-bottom:18px}
-ul.dots li::before{content:"";position:absolute;left:0;top:.5em;width:20px;height:20px;border-radius:50%;background:var(--pink)}
-ul.dots.bad li::before{background:var(--red)}
-ul.dots.good li::before{background:var(--blue)}
+/* ---------- type ---------- */
+.kicker{display:flex;align-items:center;gap:16px;font-family:var(--mono);font-size:24px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
+.kicker b{display:grid;place-items:center;min-width:58px;height:58px;padding:0 10px;border-radius:99px;background:var(--ink);color:var(--cream);font-weight:500;letter-spacing:0;font-size:24px}
+.bg-ink .kicker b{background:var(--pink);color:var(--ink)}
+h2{font-family:var(--disp);font-weight:400;font-size:80px;line-height:1.04;letter-spacing:-.01em;margin-bottom:34px;max-width:1650px}
+h2 em{font-style:normal;color:var(--red)} .bg-ink h2 em{color:var(--pink)} .bg-pink h2 em{color:#fff;-webkit-text-stroke:0}
+h3{font-family:var(--disp);font-weight:400;font-size:44px;line-height:1.1;margin-bottom:10px}
+p,li{font-size:32px;line-height:1.42;font-weight:500}
+.mono{font-family:var(--mono)}
+.hint{display:inline-flex;gap:10px;align-items:center;font-family:var(--mono);font-size:22px;background:var(--yellow);border:3px solid var(--ink);border-radius:99px;padding:6px 20px;box-shadow:4px 4px 0 var(--ink);rotate:-2deg;white-space:nowrap}
+.hint::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--red);animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.2}}
 
-/* tables */
-table{border-collapse:separate;border-spacing:0;width:100%;font-size:28px;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 10px 30px rgba(90,42,24,.08)}
-th{background:var(--brown);color:#fff;font-weight:600;text-align:left;padding:18px 26px;font-size:25px}
-td{padding:15px 26px;border-top:1px solid #f3e4d6}
-td.n,th.n{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
-tr.tot td{background:var(--pink-l);font-weight:700;border-top:2px solid var(--pink)}
-tr.sub td{background:var(--cream2);font-weight:600}
+/* ---------- sticker components ---------- */
+.st{background:#fff;border:4px solid var(--ink);border-radius:30px;box-shadow:9px 9px 0 var(--ink);padding:34px 38px}
+.st.pk{background:var(--pink2)} .st.or{background:var(--orange)} .st.bl{background:var(--blue2)} .st.mn{background:var(--mint)} .st.rd{background:var(--red);color:#fff} .st.ik{background:var(--ink);color:var(--cream);box-shadow:9px 9px 0 var(--pink)} .st.yl{background:var(--yellow)} .st.cr{background:var(--paper)}
+.hov{transition:transform .25s cubic-bezier(.3,1.6,.5,1),box-shadow .25s}
+.hov:hover{transform:translate(-4px,-6px) rotate(-.8deg);box-shadow:14px 15px 0 var(--ink)}
+.row{display:flex;gap:44px}.col{flex:1;min-width:0}.fill{flex:1;min-height:0}
+.chip{display:inline-flex;align-items:center;gap:12px;padding:12px 26px;border:4px solid var(--ink);border-radius:99px;background:#fff;font-weight:700;font-size:30px;box-shadow:5px 5px 0 var(--ink);transition:transform .15s,box-shadow .15s,background .2s}
+.chip:hover{transform:translate(-2px,-3px);box-shadow:7px 8px 0 var(--ink)}
+.chip[aria-pressed=true],.chip.on{background:var(--red);color:#fff;transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.chip small{font-family:var(--mono);font-weight:500;font-size:22px;opacity:.7}
+.tape{position:absolute;width:150px;height:44px;background:rgba(246,164,60,.8);top:-22px;left:50%;margin-left:-75px;rotate:-3deg;border:2px dashed rgba(59,26,13,.3)}
+.sw{display:inline-block;width:22px;height:22px;border-radius:50%;border:3px solid var(--ink);vertical-align:middle}
 
-/* stats */
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
-.kpi{background:#fff;border-radius:32px;padding:44px 36px;box-shadow:0 10px 30px rgba(90,42,24,.08);border-top:12px solid var(--pink)}
-.kpi:nth-child(2){border-color:var(--red)} .kpi:nth-child(3){border-color:var(--brown)} .kpi:nth-child(4){border-color:var(--blue)}
-.kpi .v{font-size:76px;font-weight:800;color:var(--brown-d);line-height:1;letter-spacing:-.02em}
-.kpi .v small{font-size:34px;font-weight:600;margin-right:6px;color:var(--mute)}
-.kpi .l{font-size:27px;color:var(--mute);margin-top:16px;font-weight:500}
-.big{white-space:nowrap;font-size:96px;font-weight:800;line-height:1;letter-spacing:-.02em;color:var(--red)}
+/* ---------- cover ---------- */
+.cover{padding:0 110px;justify-content:center}
+.cover .logo{width:880px;rotate:-3deg;filter:drop-shadow(10px 12px 0 rgba(59,26,13,.22))}
+.cover .sub{font-family:var(--disp);font-size:58px;margin:10px 0 40px;color:var(--ink)}
+.cover .meta{font-size:28px;line-height:1.5;font-weight:600}
+.pol{position:absolute;background:#fff;border:4px solid var(--ink);box-shadow:10px 10px 0 var(--ink);padding:18px 18px 56px;border-radius:8px}
+.pol img{display:block;width:100%;height:100%;object-fit:cover;border:3px solid var(--ink)}
+.pol span{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-family:var(--mono);font-size:22px}
+.badge{position:absolute;display:grid;place-items:center;text-align:center;border:4px solid var(--ink);border-radius:50%;font-family:var(--disp);box-shadow:7px 7px 0 var(--ink);line-height:1}
+.spin{animation:spin 14s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.float{animation:flt 5s ease-in-out infinite}@keyframes flt{50%{translate:0 -14px}}
 
-/* bars */
-.bars .br{display:grid;grid-template-columns:330px 1fr 190px;align-items:center;gap:24px;margin-bottom:22px;font-size:30px}
-.bars .track{background:#fff;border-radius:99px;height:56px;overflow:hidden;box-shadow:inset 0 0 0 2px #f3e4d6}
-.bars .fill{height:100%;border-radius:99px;background:var(--brown);width:0;transition:width 1s cubic-bezier(.2,.8,.2,1) .25s}
-.bars .fill.top{background:var(--red)}
-.slide.active .bars .fill{width:var(--w)}
-.bars .val{font-weight:700}
+/* ---------- KPI ---------- */
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;margin-top:6px}
+.tile{padding:36px 30px 40px;min-height:370px;display:flex;flex-direction:column;justify-content:space-between}
+.tile .n{font-family:var(--disp);font-size:104px;line-height:1;letter-spacing:-.02em}
+.tile .n small{font-size:44px;display:block;margin-bottom:6px}
+.tile .l{font-size:30px;font-weight:700}
+.ribbon{margin-top:50px;display:inline-block;background:var(--ink);color:var(--cream);padding:20px 36px;border-radius:99px;font-size:31px;font-weight:600;box-shadow:7px 7px 0 var(--red)}
 
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:26px;counter-reset:s}
-.step{background:#fff;border-radius:28px;padding:36px 28px;position:relative;box-shadow:0 10px 30px rgba(90,42,24,.08)}
-.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;font-size:32px;margin-bottom:22px}
-.step p{font-size:27px;line-height:1.4}
+/* ---------- builder ---------- */
+.stage-b{position:relative;height:100%;display:grid;place-items:center;background:var(--pink2);overflow:hidden}
+#sandwich{width:92%;overflow:visible}
+.pulse{animation:wob .5s cubic-bezier(.3,1.7,.5,1)}@keyframes wob{0%{transform:scale(.88) rotate(-3deg)}100%{transform:none}}
+.recv{font-family:var(--mono);font-size:24px;background:#fff;border:4px solid var(--ink);border-radius:8px;padding:18px 28px 20px;box-shadow:9px 9px 0 var(--ink);position:relative}
+.recv .ln{display:flex;justify-content:space-between;padding:6px 0;border-bottom:3px dashed rgba(59,26,13,.3)}
+.recv .tot{display:flex;justify-content:space-between;font-family:var(--disp);font-size:46px;padding-top:8px}
+.recv .tot span:last-child{color:var(--red)}
+.recv .sm{font-size:21px;opacity:.75;margin-top:6px;line-height:1.35}
+#flv .chip,#top .chip{font-size:25px;padding:8px 20px;box-shadow:4px 4px 0 var(--ink)}
+#flv .chip small,#top .chip small{font-size:19px}
 
-/* timeline */
-.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;position:relative;margin-top:20px}
-.tl::before{content:"";position:absolute;left:0;right:0;top:19px;height:6px;background:var(--pink);border-radius:9px}
-.tl .t{position:relative;padding-top:58px}
-.tl .t::before{content:"";position:absolute;top:0;left:0;width:44px;height:44px;border-radius:50%;background:var(--red);border:8px solid var(--cream)}
-.tl .t .d{font-weight:700;font-size:30px;color:var(--red);margin-bottom:6px}
-.tl .t p{font-size:27px;line-height:1.4}
+/* ---------- browser + steps ---------- */
+.browser{border:4px solid var(--ink);border-radius:22px;overflow:hidden;box-shadow:9px 9px 0 var(--ink);background:#fff}
+.browser .bar{background:var(--ink);padding:14px 20px;display:flex;gap:10px;align-items:center}
+.browser .bar i{width:16px;height:16px;border-radius:50%;background:var(--pink)}.browser .bar i:nth-child(2){background:var(--orange)}.browser .bar i:nth-child(3){background:var(--mint)}
+.browser .bar span{font-family:var(--mono);font-size:21px;color:var(--cream);background:#5a3a2c;border-radius:99px;padding:5px 18px;margin-left:12px}
+.browser .nav{display:flex;gap:26px;padding:16px 28px;font-weight:700;font-size:22px;border-bottom:3px solid var(--ink);background:var(--pink2)}
+.browser .hero{padding:34px 32px 30px;background:var(--cream)}
+.browser .hero b{display:block;font-family:var(--disp);font-weight:400;font-size:50px;line-height:1.05;margin-bottom:8px}
+.browser .hero p{font-size:24px}
+.btn{display:inline-block;margin:16px 14px 0 0;padding:10px 24px;border:3px solid var(--ink);border-radius:99px;font-weight:700;font-size:22px;background:var(--red);color:#fff;box-shadow:4px 4px 0 var(--ink)}
+.btn.o{background:#fff;color:var(--ink)}
+.stepper{display:flex;flex-direction:column;gap:14px}
+.stp{display:flex;align-items:center;gap:22px;padding:14px 24px;border:4px solid var(--ink);border-radius:24px;background:#fff;text-align:left;box-shadow:6px 6px 0 var(--ink);transition:all .2s;font-weight:700;font-size:32px;width:100%}
+.stp b{display:grid;place-items:center;flex:none;width:54px;height:54px;border-radius:50%;background:var(--cream);border:3px solid var(--ink);font-family:var(--disp);font-weight:400;font-size:28px}
+.stp:hover{transform:translateX(8px)}
+.stp.on{background:var(--ink);color:var(--cream);transform:translateX(18px);box-shadow:6px 6px 0 var(--red)}
+.stp.on b{background:var(--pink)}
+.sdet{margin-top:22px;min-height:150px}
+.sdet p{font-size:30px}
 
-/* waterfall */
-.wf{display:flex;align-items:flex-end;gap:28px;height:470px}
-.wf .c{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
-.wf .bar{width:100%;border-radius:20px 20px 0 0;height:0;transition:height 1s cubic-bezier(.2,.8,.2,1) .3s}
-.slide.active .wf .bar{height:var(--h)}
-.wf .amt{font-size:30px;font-weight:700;margin-bottom:10px}
-.wf .lab{font-size:25px;margin-top:14px;text-align:center;color:var(--mute);height:76px;font-weight:500}
+/* ---------- timeline ---------- */
+.rail{position:relative;display:grid;grid-template-columns:repeat(4,1fr);margin:18px 0 34px}
+.rail::before{content:"";position:absolute;left:5%;right:5%;top:34px;height:10px;background:var(--ink);border-radius:9px}
+.node{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;font-weight:700;font-size:30px;text-align:center}
+.node i{display:block;width:78px;height:78px;border-radius:50%;background:#fff;border:6px solid var(--ink);box-shadow:5px 5px 0 var(--ink);transition:all .2s;position:relative;z-index:1}
+.node:hover i{transform:scale(1.12)}
+.node.on i{background:var(--red);transform:scale(1.25) translateY(-3px)}
+.node small{display:block;font-family:var(--mono);font-weight:500;font-size:22px;opacity:.7}
+.tdet{min-height:210px}
+.tdet p{font-size:34px}
 
+/* ---------- photos ---------- */
+.board{position:relative;flex:1}
+.board .pol{transition:all .35s cubic-bezier(.3,1.5,.5,1);cursor:pointer}
+.board .pol:hover{rotate:0deg!important;scale:1.08;z-index:9;box-shadow:16px 18px 0 var(--ink)}
 
-.xl li,.xl p.lead{font-size:42px!important;margin-bottom:26px}
-.xl table{font-size:36px}.xl th{font-size:30px}.xl td{padding:26px 32px}
-.xl .kpi{padding:64px 40px}.xl .kpi .v{font-size:92px}.xl .kpi .l{font-size:32px}
-.xl .card p{font-size:36px}.xl .big{font-size:130px}.xl .card{padding:56px 48px}
-.xl .vc{align-content:center}
-.tight table{font-size:21px}.tight td{padding:8px 24px}.tight th{padding:12px 24px;font-size:21px}
-/* chrome */
-.logo-corner{position:absolute;top:44px;right:80px;height:70px;opacity:.95}
-.foot{position:absolute;left:120px;right:120px;bottom:34px;display:flex;justify-content:space-between;font-size:20px;color:var(--mute)}
-#bar{position:absolute;left:0;top:0;height:8px;background:var(--red);width:0;transition:width .4s;z-index:5}
-#nav{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:10;opacity:0;transition:opacity .3s}
-body:hover #nav{opacity:1}
-#nav button{font:600 15px 'Poppins',sans-serif;background:rgba(255,244,230,.92);color:var(--brown-d);border:0;border-radius:99px;padding:8px 18px;cursor:pointer}
-#nav button:hover{background:#fff}
+/* ---------- flip ---------- */
+.flips{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:34px 44px;flex:1}
+.flip{perspective:1400px;cursor:pointer;min-height:0}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.3,1.3,.5,1);transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:4px solid var(--ink);border-radius:30px;box-shadow:9px 9px 0 var(--ink);padding:28px 38px;display:flex;flex-direction:column;justify-content:center}
+.flip .f1{background:var(--red);color:#fff}
+.flip .f2{color:var(--ink);background:var(--mint);transform:rotateY(180deg)}
+.flip .tag{font-family:var(--mono);font-size:24px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px;opacity:.85}
+.flip p{font-size:42px;font-weight:700;line-height:1.3}
+.flip .f2 p{font-weight:600;font-size:38px}
 
-/* title/closing slide */
-.s-title{background:var(--pink);justify-content:center;padding:0 120px}
-.s-title .blob{position:absolute;border-radius:50%;background:var(--cream);opacity:.5}
-.s-dark{background:var(--brown-d);color:var(--cream)}
-.s-dark h2{color:#fff} .s-dark .eyebrow{color:var(--pink)}
-.s-pink{background:var(--pink-l)}
+/* ---------- segmented bars ---------- */
+.seg{display:flex;height:130px;border:4px solid var(--ink);border-radius:26px;overflow:hidden;box-shadow:8px 8px 0 var(--ink);background:#fff}
+.seg>button{position:relative;display:flex;align-items:flex-end;padding:0 0 14px 16px;border-right:4px solid var(--ink);font-weight:800;font-size:25px;text-align:left;transition:flex-grow .35s,filter .2s;flex-basis:0;overflow:hidden;white-space:nowrap}
+.seg>button:last-child{border-right:0}
+.seg>button:hover,.seg>button.on{filter:brightness(1.1) saturate(1.2)}
+.seg>button.on::after{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:var(--ink)}
+.dpanel{margin-top:34px}
+.dpanel .big{font-family:var(--disp);font-size:78px;line-height:1}
+.dpanel li{list-style:none;display:flex;justify-content:space-between;font-family:var(--mono);font-size:27px;padding:7px 0;border-bottom:3px dashed rgba(59,26,13,.25)}
+.dpanel li:last-child{border:0}
+
+/* ---------- flavor bars ---------- */
+.togg{display:inline-flex;border:4px solid var(--ink);border-radius:99px;overflow:hidden;box-shadow:5px 5px 0 var(--ink);background:#fff}
+.togg button{padding:10px 30px;font-weight:700;font-size:28px}
+.togg button.on{background:var(--ink);color:var(--cream)}
+.fb{display:grid;grid-template-columns:340px 1fr;align-items:center;gap:26px;margin:0 0 34px;font-weight:700;font-size:34px}
+.fb .trk{height:96px;background:#fff;border:4px solid var(--ink);border-radius:99px;overflow:hidden;position:relative;box-shadow:5px 5px 0 var(--ink)}
+.fb .bar{height:100%;width:0;border-right:4px solid var(--ink);border-radius:99px;background:var(--brown);transition:width 1s cubic-bezier(.2,.9,.2,1);display:flex;align-items:center;justify-content:flex-end;padding-right:22px;color:#fff;font-family:var(--disp);font-weight:400;font-size:38px;white-space:nowrap;min-width:150px}
+.fb.top .bar{background:var(--red)}
+.fb:hover .bar{filter:brightness(1.15)}
+
+/* ---------- waterfall ---------- */
+.wf{position:relative;height:470px;margin-top:44px;display:flex;gap:30px;align-items:flex-end;padding-bottom:70px;border-bottom:5px solid var(--ink)}
+.wc{position:relative;flex:1;height:100%;cursor:pointer}
+.wc .b{position:absolute;left:0;right:0;border:4px solid var(--ink);border-radius:18px 18px 0 0;box-shadow:6px 0 0 var(--ink);transition:transform .2s,height 1s cubic-bezier(.2,.9,.2,1) .2s,bottom 1s cubic-bezier(.2,.9,.2,1) .2s;height:0}
+.slide.active .wc .b{height:var(--h);bottom:var(--y)}
+.wc:hover .b,.wc.on .b{transform:translateY(-10px)}
+.wc .v{position:absolute;left:0;right:0;text-align:center;font-family:var(--disp);font-size:36px;transition:bottom 1s cubic-bezier(.2,.9,.2,1) .2s;bottom:calc(var(--y) + var(--h) + 14px)}
+.wc .lab{position:absolute;left:-10px;right:-10px;bottom:-66px;text-align:center;font-weight:800;font-size:26px}
+.wnote{margin-top:96px;min-height:100px}
+.wnote p{font-size:33px}
+
+/* ---------- sliders ---------- */
+.sl{margin-bottom:34px}
+.sl .top{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:34px}
+.sl output{font-family:var(--disp);font-size:84px;line-height:1;color:var(--red);white-space:nowrap;margin-top:4px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:#fff;border:4px solid var(--ink);border-radius:99px;margin-top:16px;box-shadow:5px 5px 0 var(--ink);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:58px;height:58px;border-radius:50%;background:var(--orange);border:5px solid var(--ink);cursor:grab;box-shadow:3px 3px 0 var(--ink)}
+input[type=range]::-moz-range-thumb{width:46px;height:46px;border-radius:50%;background:var(--orange);border:5px solid var(--ink);cursor:grab}
+input[type=range]:focus-visible{outline:4px solid var(--blue)}
+.mbar{height:80px;border:4px solid var(--ink);border-radius:99px;background:#fff;overflow:hidden;margin:14px 0 8px;position:relative}
+.mbar i{display:block;height:100%;background:var(--red);border-right:4px solid var(--ink);width:0;transition:width .3s}
+.mbar u{position:absolute;top:-6px;bottom:-6px;width:5px;background:var(--ink);text-decoration:none}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+.res div{background:var(--cream);border:4px solid var(--ink);border-radius:22px;padding:16px 24px}
+.res small{display:block;font-family:var(--mono);font-size:21px;opacity:.75}
+.res b{font-family:var(--disp);font-weight:400;font-size:56px}
+
+/* ---------- rings ---------- */
+.rings{display:grid;grid-template-columns:repeat(4,1fr);gap:36px}
+.ring{text-align:center;padding:26px 20px 28px}
+.ring svg{width:300px;height:300px;rotate:-90deg;overflow:visible}
+.ring .tr{fill:none;stroke:var(--cream);stroke-width:30}
+.ring .pg{fill:none;stroke:var(--red);stroke-width:30;stroke-linecap:round;stroke-dasharray:0 600;transition:stroke-dasharray 1.4s cubic-bezier(.2,.9,.2,1) .3s}
+.ring .ov{position:relative;margin-top:-258px;height:216px;display:grid;place-items:center;font-family:var(--disp);font-size:68px;letter-spacing:-.02em}
+.ring .l{margin-top:42px;font-weight:700;font-size:28px;line-height:1.2}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:42px}
+.facts div{font-size:27px;font-weight:600;line-height:1.3;padding:20px 26px}
+.facts b{display:block;font-family:var(--disp);font-weight:400;font-size:46px;color:var(--red)}
+
+/* ---------- target ---------- */
+.tg{margin-bottom:28px}
+.tg .head{display:flex;justify-content:space-between;align-items:baseline;font-weight:800;font-size:40px;margin-bottom:12px}
+.tg .head b{font-family:var(--disp);font-weight:400;font-size:80px;color:var(--ink);line-height:1}
+.tg .track{position:relative;height:84px;background:#fff;border:4px solid var(--ink);border-radius:99px;box-shadow:6px 6px 0 var(--ink);overflow:visible}
+.tg .track i{display:block;height:100%;width:0;background:var(--orange);border-right:4px solid var(--ink);border-radius:99px;transition:width 1.3s cubic-bezier(.2,.9,.2,1) .3s}
+.tg .track u{position:absolute;left:50%;top:-14px;bottom:-14px;border-left:5px dashed var(--ink);text-decoration:none}
+.tg .track u::after{content:"target";position:absolute;top:-34px;left:-34px;font-family:var(--mono);font-size:21px}
+.tg .sub{font-family:var(--mono);font-size:28px;margin-top:14px;opacity:.85}
+
+/* ---------- rating ---------- */
+.score{font-family:var(--disp);font-size:300px;line-height:.9;letter-spacing:-.04em;color:var(--pink)}
+.stars{position:relative;font-size:92px;letter-spacing:10px;color:rgba(255,241,220,.25);line-height:1;margin-top:14px;display:inline-block}
+.stars i{position:absolute;left:0;top:0;font-style:normal;color:var(--orange);overflow:hidden;width:0;white-space:nowrap;transition:width 1.4s cubic-bezier(.2,.9,.2,1) .4s}
+.slide.active .stars i{width:98%}
+.bub{color:var(--ink);position:relative;padding:22px 32px;background:#fff;border:4px solid var(--ink);border-radius:30px 30px 30px 6px;box-shadow:7px 7px 0 var(--ink);font-size:34px;font-weight:700;display:inline-block;margin:0 0 30px 0;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.bub:hover{transform:rotate(-1.5deg) scale(1.05)}
+.bub.s{background:var(--yellow);border-radius:30px 30px 6px 30px}
+.bub small{display:block;font-family:var(--mono);font-size:21px;font-weight:500;opacity:.7;margin-bottom:4px}
+
+/* ---------- tabs ---------- */
+.tabs{display:flex;gap:20px;margin-bottom:34px}
+.tabs .chip{font-size:36px;padding:16px 38px}
+.pane{display:none}.pane.on{display:block;animation:pop .5s backwards}
+.pane li{list-style:none;position:relative;padding:20px 28px 20px 84px;margin-bottom:20px;background:#fff;border:4px solid var(--ink);border-radius:24px;box-shadow:6px 6px 0 var(--ink);font-size:34px;font-weight:600}
+.pane li::before{content:"";position:absolute;left:26px;top:50%;margin-top:-18px;width:36px;height:36px;border-radius:50%;border:4px solid var(--ink);background:var(--mint)}
+.pane.bad li::before{background:var(--red)}
+.pane li:nth-child(odd){rotate:-.4deg}.pane li:nth-child(even){rotate:.4deg}
+
+/* ---------- checklist ---------- */
+.todo{display:grid;grid-template-columns:1fr 1fr;gap:26px 40px}
+.td{display:flex;gap:24px;align-items:center;text-align:left;padding:22px 28px;border:4px solid var(--ink);border-radius:26px;background:#fff;box-shadow:7px 7px 0 var(--ink);transition:all .2s;font-size:30px;font-weight:600;line-height:1.28;width:100%}
+.td b{font-weight:800}
+.td::before{content:"";flex:none;width:58px;height:58px;border-radius:16px;border:4px solid var(--ink);background:#fff;transition:all .2s;display:grid;place-items:center;font-size:40px}
+.td:hover{transform:translate(-3px,-4px);box-shadow:10px 11px 0 var(--ink)}
+.td.on{background:var(--mint)}
+.td.on::before{content:"✓";background:var(--ink);color:var(--mint);font-weight:800}
+.td:nth-child(7){grid-column:1/-1;justify-self:center;width:calc(50% - 20px)}
+.count{font-family:var(--mono);font-size:26px;margin-top:6px}
+
+/* ---------- team ---------- */
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.mem{display:flex;align-items:center;gap:20px;padding:18px 22px;background:#fff;border:4px solid var(--ink);border-radius:26px;box-shadow:6px 6px 0 var(--ink)}
+.mem .av{flex:none;width:76px;height:76px;border-radius:50%;border:4px solid var(--ink);display:grid;place-items:center;font-family:var(--disp);font-size:34px;background:var(--pink)}
+.mem b{display:block;font-size:25px;line-height:1.15}.mem small{font-family:var(--mono);font-size:19px;opacity:.75}
+.mem.k{background:var(--yellow)}
+
+/* ---------- chrome ---------- */
+#prog{position:absolute;left:0;top:0;height:10px;background:var(--red);border-bottom:3px solid var(--ink);width:0;z-index:20;transition:width .5s}
+#dock{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:6px;align-items:center;padding:8px 10px;background:var(--ink);border-radius:99px;z-index:50;box-shadow:0 8px 24px rgba(0,0,0,.35);opacity:.92;transition:opacity .3s}
+#dock button{color:var(--cream);font:700 15px var(--body);padding:8px 16px;border-radius:99px}
+#dock button:hover{background:rgba(255,255,255,.14)}
+#dock .dots{display:flex;gap:5px;padding:0 8px}
+#dock .dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,241,220,.3);cursor:pointer;transition:all .2s}
+#dock .dots i.on{background:var(--pink);transform:scale(1.5)}
+#dock .ct{font:500 14px var(--mono);color:var(--pink);min-width:54px;text-align:center}
+#ov{position:fixed;inset:0;background:rgba(36,17,10,.94);z-index:60;display:none;padding:5vh 6vw;overflow:auto}
+#ov.on{display:block}
+#ov h4{font-family:var(--disp);font-weight:400;color:var(--pink);font-size:40px;margin-bottom:24px}
+#ov .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+#ov button{display:flex;gap:14px;align-items:center;text-align:left;padding:16px 18px;border-radius:18px;background:var(--cream);color:var(--ink);font-weight:700;font-size:17px;line-height:1.2;border:3px solid transparent}
+#ov button:hover,#ov button.on{border-color:var(--pink);background:#fff}
+#ov button b{flex:none;width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--cream);display:grid;place-items:center;font:500 15px var(--mono)}
+.edge{position:fixed;top:0;bottom:0;width:7vw;z-index:30}
+.edge.l{left:0;cursor:w-resize}.edge.r{right:0;cursor:e-resize}
 
 @media print{
   html,body{overflow:visible;background:#fff}
-  #viewport{position:static;display:block}
-  #stage{transform:none!important;width:auto;height:auto;box-shadow:none;overflow:visible}
-  .slide{position:relative;opacity:1!important;visibility:visible!important;width:1920px;height:1080px;page-break-after:always}
-  #nav,#bar{display:none}
-  @page{size:1920px 1080px;margin:0}
+  #viewport{position:static;display:block}#stage{transform:none!important;overflow:visible;height:auto}
+  .slide{position:relative!important;opacity:1!important;visibility:visible!important;transform:none!important;width:1920px;height:1080px;page-break-after:always}
+  #dock,#prog,.edge{display:none}@page{size:1920px 1080px;margin:0}
 }
 </style>
 </head>
 <body>
-<div id="viewport">
-<div id="stage">
-<div id="bar"></div>
+<div id="viewport"><div id="stage">
+<div id="prog"></div>
 
-<!-- 1 TITLE -->
-<section class="slide s-title">
-  <div class="blob" style="width:760px;height:760px;right:-160px;top:-200px"></div>
-  <div class="blob" style="width:420px;height:420px;right:300px;bottom:-180px;opacity:.35"></div>
-  <div class="row" style="align-items:center;position:relative">
-    <div class="col rise">
-      <div class="pill" style="background:var(--cream)">Laporan Market Day · Kewirausahaan</div>
-      <h1 style="margin-top:34px">Brread!</h1>
-      <p class="lead" style="font-size:48px;font-weight:600;color:var(--brown-d);margin-top:14px">Es Krim Sandwich Singapore Style</p>
-      <p style="margin-top:60px;font-size:28px;color:var(--brown-d)"><b>Kelompok 6</b> · Kelas S1SI-KJ-23-03<br>Sistem Informasi · Fakultas Rekayasa Industri<br>Telkom University Kampus Jakarta · 2026</p>
-      <p style="margin-top:22px;font-size:26px;color:var(--brown)">Dosen pengampu: Muhammad Ardiansyah, S.Kom., M.M</p>
+<!-- 1 COVER -->
+<section class="slide cover bg-pink" data-title="Cover">
+  <div class="confetti" data-confetti="26"></div>
+  <div class="row" style="align-items:center">
+    <div class="col" style="flex:1.15">
+      <div data-a style="--i:0"><span class="hint" style="rotate:0deg;background:var(--cream)">Laporan Market Day · Kewirausahaan</span></div>
+      <div data-a style="--i:1;margin-top:30px" data-depth="14"><img class="logo" src="img/image2.png" alt="Logo Brread!"></div>
+      <div class="sub" data-a style="--i:2">Es Krim Sandwich Singapore Style</div>
+      <p class="meta" data-a style="--i:3"><b>Kelompok 6</b> · S1SI-KJ-23-03 · Sistem Informasi<br>Fakultas Rekayasa Industri · Telkom University Kampus Jakarta · 2026<br><span style="font-weight:500">Dosen: Muhammad Ardiansyah, S.Kom., M.M</span></p>
     </div>
-    <div style="width:640px;text-align:center" class="rise"><img src="img/image2.png" alt="Logo Brread!" style="width:640px;filter:drop-shadow(0 20px 30px rgba(90,42,24,.25))"></div>
-  </div>
-</section>
-
-<!-- 2 RINGKASAN -->
-<section class="slide xl">
-  <div class="eyebrow rise">Ringkasan eksekutif</div>
-  <h2 class="rise">Modal Rp 500.000 jadi laba bersih Rp 276.735 dalam satu pekan</h2>
-  <div class="kpis rise">
-    <div class="kpi"><div class="v"><small>Rp</small>911rb</div><div class="l">Pendapatan</div></div>
-    <div class="kpi"><div class="v"><small>Rp</small>276.735</div><div class="l">Laba bersih</div></div>
-    <div class="kpi"><div class="v">71</div><div class="l">Porsi terjual</div></div>
-    <div class="kpi"><div class="v">55,3%</div><div class="l">ROI terhadap modal</div></div>
-  </div>
-  <p class="lead rise" style="margin-top:70px;max-width:1600px">Penjualan 25 November – 3 Desember 2026. Neapolitan rasa terlaris (31 porsi). Perbaikan berikutnya: <b>batasi PO sesuai stok</b> dan <b>tetapkan pemasok es krim</b>.</p>
-</section>
-
-<!-- 3 KONSEP -->
-<section class="slide">
-  <div class="eyebrow rise">1.1 Produk &amp; konsep usaha</div>
-  <h2 class="rise">Satu roti dilipat mengelilingi satu slab es krim</h2>
-  <div class="row grow">
-    <div class="col rise">
-      <ul class="dots">
-        <li>Es krim sandwich <b>gaya Singapura</b>, dikemas dalam box karton kraft berlogo cokelat tua.</li>
-        <li>Pembeli <b>menyusun sendiri</b>: roti tawar, rasa es krim, dan topping.</li>
-        <li>Identitas visual: huruf Poppins, palet merah muda, krem, cokelat, dan biru.</li>
-        <li>Harga dasar mulai <b>Rp 10.000</b>, topping Rp 2.000 – 3.000.</li>
-      </ul>
-    </div>
-    <div class="col rise" style="display:flex;flex-direction:column;gap:22px">
-      <div class="card pink"><h3>Rasa</h3><p>Es Teler · Chocolate · Neapolitan · Matcha · Durian Musang King</p></div>
-      <div class="card blue"><h3>Topping</h3><p>Marshmallow Mini · Chocolate Sauce · Rainbow Sprinkles · Yupi Gummy Bear Mini</p></div>
+    <div class="col" style="height:760px;position:relative">
+      <div class="pol float" data-depth="-24" style="width:640px;height:560px;right:120px;top:20px;rotate:5deg;--i:1" data-a><div class="tape"></div><img src="img/image3.jpg" alt="Stan Brread!" style="object-position:48% 50%"><span>stan BT37 · 3 Des 2026</span></div>
+      <div class="badge spin" data-depth="30" style="width:230px;height:230px;left:-30px;top:430px;background:var(--orange);font-size:34px;--i:3"><div style="animation:spin 14s linear infinite reverse">71<br><span style="font-size:26px;font-family:var(--body);font-weight:800">porsi terjual</span></div></div>
+      <div class="badge" data-depth="-36" style="width:200px;height:200px;right:0;top:520px;background:var(--blue2);font-size:44px;rotate:8deg;--i:4">55,3%<br><span style="font-size:22px;font-family:var(--body);font-weight:800">ROI</span></div>
     </div>
   </div>
 </section>
 
-<!-- 4 HARGA -->
-<section class="slide">
-  <div class="eyebrow rise">1.1 Daftar harga</div>
-  <h2 class="rise">Harga jual per komponen</h2>
-  <div class="row grow">
-    <div class="col rise" style="flex:1.5">
-      <table>
-        <tr><th>Komponen</th><th>Pilihan</th><th class="n">Harga</th></tr>
-        <tr><td>Roti</td><td>Roti tawar putih</td><td class="n">Rp 3.000</td></tr>
-        <tr><td>Es krim</td><td>Es Teler, Chocolate, Neapolitan</td><td class="n">Rp 7.000</td></tr>
-        <tr><td>Es krim</td><td>Matcha, Durian Musang King</td><td class="n">Rp 9.000</td></tr>
-        <tr><td>Topping</td><td>Marshmallow Mini</td><td class="n">Rp 2.000</td></tr>
-        <tr><td>Topping</td><td>Choco Sauce, Sprinkles, Yupi Bear</td><td class="n">Rp 3.000</td></tr>
-      </table>
-    </div>
-    <div class="col rise" style="display:flex;flex-direction:column;gap:22px">
-      <div class="card"><p class="mute" style="font-size:26px">Es Teler / Chocolate / Neapolitan</p><div class="big">Rp 10.000</div></div>
-      <div class="card"><p class="mute" style="font-size:26px">Matcha / Durian Musang King</p><div class="big" style="color:var(--brown)">Rp 12.000</div></div>
-    </div>
+<!-- 2 HASIL -->
+<section class="slide bg-cream" data-title="Hasil sekilas">
+  <div class="kicker" data-a><b>01</b>Ringkasan eksekutif</div>
+  <h2 data-a style="--i:1">Modal Rp 500.000<br>menghasilkan <em>laba Rp 276.735</em></h2>
+  <div class="tiles">
+    <div class="st pk tile hov" data-a style="--i:2;rotate:-1.5deg"><div class="l">Pendapatan</div><div class="n"><small>Rp</small><span data-count="911000"></span></div></div>
+    <div class="st or tile hov" data-a style="--i:3;rotate:1deg"><div class="l">Laba bersih</div><div class="n"><small>Rp</small><span data-count="276735"></span></div></div>
+    <div class="st bl tile hov" data-a style="--i:4;rotate:-1deg"><div class="l">Porsi terjual</div><div class="n"><span data-count="71"></span><small style="margin:8px 0 0;font-size:40px">porsi</small></div></div>
+    <div class="st mn tile hov" data-a style="--i:5;rotate:1.5deg"><div class="l">ROI terhadap modal</div><div class="n"><span data-count="55.3" data-dec="1" data-suffix="%"></span></div></div>
   </div>
+  <div data-a style="--i:6"><span class="ribbon">Periode 25 Nov – 3 Des 2026 · Produk terlaris: Neapolitan (31 porsi) · Prioritas berikutnya: batasi PO sesuai stok</span></div>
 </section>
 
-<!-- 5 WEBSITE -->
-<section class="slide s-pink">
-  <div class="eyebrow rise">1.1 Situs pemesanan</div>
-  <h2 class="rise">Brread! Studio: susun, pesan, dan lacak lewat web</h2>
-  <div class="row grow">
-    <div class="col rise">
-      <div class="card" style="height:100%">
-        <p class="mute" style="font-size:24px;letter-spacing:.1em;text-transform:uppercase;font-weight:600">brread-neon.vercel.app</p>
-        <p style="font-size:44px;font-weight:700;color:var(--brown-d);line-height:1.2;margin:14px 0 8px">“Ice cream sandwiches, built your way.”</p>
-        <p class="mute" style="font-size:28px">Singapore-style, made in Jakarta.</p>
-        <ul class="dots" style="margin-top:34px">
-          <li>Studio builder dengan pratinjau 3D</li>
-          <li>Pilih tanggal pengambilan</li>
-          <li>Pelacakan status lewat tautan</li>
-          <li>Halaman Reviews untuk rating pembeli</li>
-        </ul>
-      </div>
-    </div>
-    <div class="col rise">
-      <div class="card brown" style="height:100%">
-        <h3>Alur pembayaran</h3>
-        <ul class="dots" style="margin-top:20px">
-          <li>Pembeli memesan di situs atau langsung di stan.</li>
-          <li>Admin mengonfirmasi lewat <b>WhatsApp</b>.</li>
-          <li>Pembayaran lewat <b>QRIS</b> (DANA Bisnis) atau tunai.</li>
-          <li>Status pesanan berubah menjadi <b>selesai</b> saat diambil.</li>
-        </ul>
-        <p style="font-size:26px;margin-top:20px;color:var(--pink)">Jaminan di situs: box pengganti gratis jika pesanan tiba mencair.</p>
+<!-- 3 BUILDER -->
+<section class="slide bg-cream" data-title="Konsep &amp; harga: coba rakit sendiri">
+  <div class="row" style="align-items:flex-end;margin-bottom:0"><div class="col"><div class="kicker" data-a><b>02</b>Produk &amp; harga</div>
+  <h2 data-a style="--i:1;margin-bottom:18px">Produk dan <em>harga jual</em></h2></div><div data-a style="--i:2;margin-bottom:40px"><span class="hint">simulasi: pilih rasa &amp; topping</span></div></div>
+  <div class="row fill" style="gap:40px">
+    <div style="flex:1.05" data-a style="--i:3"><div class="st stage-b" style="padding:0;height:100%;border-radius:30px"><svg id="sandwich" viewBox="0 0 600 470" aria-label="Pratinjau sandwich"></svg></div></div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:14px;min-height:0">
+      <div data-a style="--i:4"><div class="mono" style="font-size:22px;margin-bottom:10px">RASA ES KRIM</div><div id="flv" style="display:flex;flex-wrap:wrap;gap:16px 14px"></div></div>
+      <div data-a style="--i:5"><div class="mono" style="font-size:22px;margin-bottom:10px">TOPPING</div><div id="top" style="display:flex;flex-wrap:wrap;gap:16px 14px"></div></div>
+      <div class="recv" data-a style="--i:6;margin-top:6px">
+        <div class="ln"><span>Roti tawar putih</span><span>Rp 3.000</span></div>
+        <div class="ln"><span id="r-fl">Es krim</span><span id="r-fp"></span></div>
+        <div class="ln"><span id="r-tn">Topping</span><span id="r-tp"></span></div>
+        <div class="tot"><span>Harga jual</span><span id="r-tot"></span></div>
+        <div class="sm" id="r-m"></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 6 PEMASARAN -->
-<section class="slide">
-  <div class="eyebrow rise">1.2 Persiapan &amp; pemasaran</div>
-  <h2 class="rise">Dari pre-order sampai hari-H di stan BT37</h2>
-  <div class="tl rise">
-    <div class="t"><div class="d">29 Nov</div><p>Pre-order Batch 1 dibuka lewat pesan siaran dan poster digital.</p></div>
-    <div class="t"><div class="d">Rabu, 2 Des</div><p>Uji coba: pesanan PO diantar ke pembeli di kampus, sekaligus uji ketahanan es krim.</p></div>
-    <div class="t"><div class="d">Kamis, 3 Des</div><p>Market Day, 08.30 – 16.00 WIB. Stan BT37, Gedung Stasiun Bumi.</p></div>
-    <div class="t"><div class="d">Sepanjang pekan</div><p>Instagram <b>@brread.official</b>, poster A1 “mulai Rp 10.000”, dekorasi booth.</p></div>
-  </div>
-  <div class="row rise" style="margin-top:60px">
-    <div class="card pink col"><p class="mute" style="font-size:24px">Total belanja</p><div style="font-size:60px;font-weight:800;color:var(--brown-d)">Rp 655.000</div></div>
-    <div class="card col"><p class="mute" style="font-size:24px">Bahan baku &amp; kemasan</p><div style="font-size:60px;font-weight:800;color:var(--brown-d)">Rp 626.500</div></div>
-    <div class="card col"><p class="mute" style="font-size:24px">Operasional (tas &amp; poster)</p><div style="font-size:60px;font-weight:800;color:var(--brown-d)">Rp 28.500</div></div>
-  </div>
-</section>
-
-<!-- 7 DOKUMENTASI -->
-<section class="slide">
-  <div class="eyebrow rise">1.3 Dokumentasi</div>
-  <h2 class="rise" style="margin-bottom:30px">Stan, tim, dan belanja bahan</h2>
-  <div class="row grow rise" style="align-items:flex-start">
-    <div style="flex:1.35"><img class="photo" src="img/image3.jpg" alt="Stan Brread! di Market Day" style="width:100%;height:540px"><div class="cap">Stan Brread! dan tata letaknya</div></div>
-    <div style="flex:.8"><img class="photo" src="img/image4.jpg" alt="Foto tim Kelompok 6" style="width:100%;height:540px"><div class="cap">Tim Kelompok 6</div></div>
-    <div style="flex:.5"><img class="photo" src="img/image5.jpg" alt="Tim logistik belanja es krim" style="width:100%;height:540px;object-position:center 60%"><div class="cap">Logistik belanja es krim</div></div>
-  </div>
-</section>
-
-<!-- 8 OPERASIONAL -->
-<section class="slide">
-  <div class="eyebrow rise">1.4 Proses operasional</div>
-  <h2 class="rise">Dari pesanan sampai ke tangan pembeli</h2>
-  <div class="steps rise">
-    <div class="step"><h3>Simpan</h3><p>Es krim, roti, topping, dan kemasan masuk cooler box sebelum stan buka.</p></div>
-    <div class="step"><h3>Pesan</h3><p>Pesanan masuk lewat Brread! Studio atau langsung di stan.</p></div>
-    <div class="step"><h3>Konfirmasi</h3><p>Admin konfirmasi via WhatsApp dan kirim QRIS.</p></div>
-    <div class="step"><h3>Rakit</h3><p>Roti dilipat di sekeliling es krim, tambah topping, masuk box.</p></div>
-    <div class="step"><h3>Ambil</h3><p>Pembeli mengambil pesanan, status di situs jadi selesai.</p></div>
-  </div>
-  <div class="row rise" style="margin-top:50px">
-    <div class="card pink col"><h3>Pembagian tugas</h3><p>Pembelanja es krim &amp; bahan · admin PO via WhatsApp · pemegang kas &amp; QRIS · pengantar pesanan.</p></div>
-    <div class="card col" style="flex:.45;text-align:center"><div class="big">71</div><p class="mute">porsi terjual</p></div>
-  </div>
-</section>
-
-<!-- 9 KENDALA -->
-<section class="slide xl s-dark">
-  <div class="eyebrow rise">1.5 Kendala di lapangan</div>
-  <h2 class="rise">Pasokan dan kemasan jadi hambatan utama</h2>
-  <div class="row grow">
-    <div class="col rise"><ul class="dots bad">
-      <li><b>Stok es krim sulit.</b> Dibeli eceran di minimarket; rasa berubah-ubah dan jumlahnya sedikit.</li>
-      <li><b>Es krim mencair</b> di rumah salah satu anggota, sebagian stok dibeli ulang.</li>
-      <li><b>Kemasan tersisa 34</b>, minimum beli 50, produksi terbatas.</li>
-    </ul></div>
-    <div class="col rise"><ul class="dots bad">
-      <li>Sebagian <b>pesanan PO tak sampai</b> pada hari Market Day karena stok; tim minta maaf dan tetap membuatkannya.</li>
-      <li>Pesanan yang sudah disajikan saat uji coba tak bisa dijadwal ulang; mencari pembeli di kampus memakan waktu.</li>
-    </ul></div>
-  </div>
-</section>
-
-<!-- 10 MODAL & BELANJA -->
-<section class="slide tight">
-  <div class="eyebrow rise">2.1 – 2.2 Modal &amp; biaya</div>
-  <h2 class="rise" style="margin-bottom:22px;font-size:60px">Rincian belanja Rp 655.000</h2>
-  <div class="row grow">
-    <div class="col rise" style="flex:1.45">
-      <table style="font-size:24px">
-        <tr><th>Item</th><th class="n">Jml</th><th class="n">Biaya</th></tr>
-        <tr><td>Es potong Neapolitan</td><td class="n">31</td><td class="n">Rp 170.500</td></tr>
-        <tr><td>Es potong Chocolate</td><td class="n">17</td><td class="n">Rp 93.500</td></tr>
-        <tr><td>Es potong Es Teler</td><td class="n">10</td><td class="n">Rp 55.000</td></tr>
-        <tr><td>Es potong Matcha</td><td class="n">7</td><td class="n">Rp 52.500</td></tr>
-        <tr><td>Es potong Durian</td><td class="n">6</td><td class="n">Rp 45.000</td></tr>
-        <tr><td>Roti tawar jumbo (bungkus)</td><td class="n">5</td><td class="n">Rp 92.500</td></tr>
-        <tr><td>Topping &amp; saus (Yupi, marshmallow, coklat, sprinkles)</td><td class="n">7</td><td class="n">Rp 46.000</td></tr>
-        <tr><td>Box roti kraft laminasi</td><td class="n">100</td><td class="n">Rp 71.500</td></tr>
-        <tr class="sub"><td>Bahan baku &amp; kemasan</td><td></td><td class="n">Rp 626.500</td></tr>
-        <tr><td>Operasional (poster A1 Rp 24.000 + tas Rp 4.500)</td><td></td><td class="n">Rp 28.500</td></tr>
-        <tr class="tot"><td>Total belanja</td><td></td><td class="n">Rp 655.000</td></tr>
-      </table>
-    </div>
-    <div class="col rise" style="display:flex;flex-direction:column;gap:22px">
-      <div class="card brown"><h3>Modal awal</h3><div style="font-size:64px;font-weight:800">Rp 500.000</div><p style="font-size:24px;margin-top:6px">Dana kegiatan Telkom University, dikelola bendahara.</p></div>
-      <div class="card pink"><h3>Kas akhir</h3><p style="font-size:26px">500.000 + 911.000 − 655.000</p><div style="font-size:60px;font-weight:800;color:var(--brown-d)">Rp 756.000</div></div>
-    </div>
-  </div>
-</section>
-
-<!-- 11 PENJUALAN PER JENIS -->
-<section class="slide">
-  <div class="eyebrow rise">2.3 Rekapitulasi penjualan</div>
-  <h2 class="rise">Rp 911.000 dari 71 porsi; topping jadi penyumbang terbesar</h2>
-  <div class="row grow">
-    <div class="col rise" style="flex:1.6">
-      <table>
-        <tr><th>Produk</th><th class="n">Terjual</th><th class="n">Pendapatan</th></tr>
-        <tr><td>Roti putih + rasa dasar (Rp 10.000)</td><td class="n">19</td><td class="n">Rp 190.000</td></tr>
-        <tr><td>Roti putih + Matcha/Durian (Rp 12.000)</td><td class="n">4</td><td class="n">Rp 48.000</td></tr>
-        <tr><td>Rasa dasar + topping</td><td class="n">39</td><td class="n">Rp 520.000</td></tr>
-        <tr><td>Matcha/Durian + topping</td><td class="n">9</td><td class="n">Rp 137.000</td></tr>
-        <tr><td>Tambahan</td><td class="n">–</td><td class="n">Rp 16.000</td></tr>
-        <tr class="tot"><td>Total</td><td class="n">71</td><td class="n">Rp 911.000</td></tr>
-      </table>
-    </div>
-    <div class="col rise" style="display:flex;flex-direction:column;gap:22px">
-      <div class="card"><p class="mute" style="font-size:24px">DANA Bisnis</p><div style="font-size:54px;font-weight:800;color:var(--brown-d)">Rp 747.000</div></div>
-      <div class="card"><p class="mute" style="font-size:24px">Tunai Market Day (12 porsi)</p><div style="font-size:54px;font-weight:800;color:var(--brown-d)">Rp 164.000</div></div>
-      <p class="mute" style="font-size:23px">Penarikan saldo DANA Rp 65.000 adalah pemindahan uang, bukan biaya.</p>
-    </div>
-  </div>
-</section>
-
-<!-- 12 PER RASA -->
-<section class="slide">
-  <div class="eyebrow rise">2.5 Penjualan per rasa</div>
-  <h2 class="rise">Neapolitan juara: 31 dari 71 porsi</h2>
-  <div class="bars rise" style="margin-top:10px">
-    <div class="br"><span>Neapolitan</span><div class="track"><div class="fill top" style="--w:100%"></div></div><span class="val">31 · Rp 372rb</span></div>
-    <div class="br"><span>Chocolate</span><div class="track"><div class="fill" style="--w:54.8%"></div></div><span class="val">17 · Rp 209rb</span></div>
-    <div class="br"><span>Es Teler</span><div class="track"><div class="fill" style="--w:32.3%"></div></div><span class="val">10 · Rp 129rb</span></div>
-    <div class="br"><span>Matcha</span><div class="track"><div class="fill" style="--w:22.6%"></div></div><span class="val">7 · Rp 102rb</span></div>
-    <div class="br"><span>Durian Musang King</span><div class="track"><div class="fill" style="--w:19.4%"></div></div><span class="val">6 · Rp 83rb</span></div>
-  </div>
-  <p class="mute rise" style="font-size:25px;margin-top:20px">Angka: porsi terjual · pendapatan per rasa (belum termasuk tambahan Rp 16.000).</p>
-</section>
-
-<!-- 13 HPP -->
-<section class="slide">
-  <div class="eyebrow rise">2.4 HPP &amp; margin</div>
-  <h2 class="rise">Laba kotor per porsi sama, persentase margin berbeda</h2>
-  <div class="row grow">
-    <div class="col rise" style="flex:1.5">
-      <table>
-        <tr><th>Jenis (tanpa topping)</th><th class="n">HPP</th><th class="n">Jual</th><th class="n">Margin</th></tr>
-        <tr><td>Es Teler / Chocolate / Neapolitan</td><td class="n">Rp 7.448</td><td class="n">Rp 10.000</td><td class="n b">25,5%</td></tr>
-        <tr><td>Matcha / Durian Musang King</td><td class="n">Rp 9.448</td><td class="n">Rp 12.000</td><td class="n b">21,3%</td></tr>
-      </table>
-      <div class="card pink" style="margin-top:30px"><p style="font-size:27px">HPP total = Rp 626.500 − sisa stok Rp 20.735 = <b>Rp 605.765</b><br>Rata-rata per porsi: HPP Rp 8.532 · jual Rp 12.831 · laba kotor <b>Rp 4.299</b></p></div>
-    </div>
-    <div class="col rise">
-      <div class="card"><h3>Biaya per unit</h3>
-        <p style="font-size:27px;line-height:1.7">Es krim dasar <b style="float:right">Rp 5.500</b><br>Es krim Matcha/Durian <b style="float:right">Rp 7.500</b><br>Roti (18.500 ÷ 15) <b style="float:right">Rp 1.233</b><br>Box kraft <b style="float:right">Rp 715</b></p>
+<!-- 4 STUDIO + ALUR -->
+<section class="slide bg-pink2" data-title="Brread! Studio &amp; alur penjualan">
+  <div class="row" style="align-items:flex-end"><div class="col"><div class="kicker" data-a><b>03</b>Situs &amp; operasional</div>
+  <h2 data-a style="--i:1;margin-bottom:30px">Alur pemesanan <em>terintegrasi</em></h2></div><div data-a style="margin-bottom:40px"><span class="hint">interaktif: pilih langkah</span></div></div>
+  <div class="row fill" style="gap:56px">
+    <div style="flex:.95" data-a>
+      <div class="browser"><div class="bar"><i></i><i></i><i></i><span>brread-neon.vercel.app</span></div>
+        <div class="nav"><span>Home</span><span>Menu</span><span style="background:var(--ink);color:var(--cream);padding:0 14px;border-radius:99px">Studio</span><span>About</span><span>Contact</span></div>
+        <div class="hero"><b>Ice cream sandwiches, built your way.</b><p>Singapore-style, made in Jakarta.</p><span class="btn">Build yours</span><span class="btn o">See the menu</span></div>
+        <div style="padding:20px 32px 26px;font-size:24px;font-weight:600;line-height:1.5;border-top:3px solid var(--ink)">Fitur: studio rakit dengan pratinjau 3D, pilihan tanggal pengambilan, pelacakan status pesanan, halaman ulasan, dan penggantian box gratis apabila pesanan tiba dalam kondisi mencair</div>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- 14 LABA RUGI -->
-<section class="slide">
-  <div class="eyebrow rise">2.5 Laporan laba rugi</div>
-  <h2 class="rise" style="margin-bottom:20px">Dari Rp 911.000 tersisa Rp 276.735</h2>
-  <div class="row grow" style="align-items:flex-end">
-    <div class="col rise" style="flex:1.5">
-      <div class="wf">
-        <div class="c"><div class="amt">911.000</div><div class="bar" style="--h:100%;background:var(--blue)"></div><div class="lab">Pendapatan</div></div>
-        <div class="c"><div class="amt red">−605.765</div><div class="bar" style="--h:66.5%;background:var(--brown)"></div><div class="lab">HPP</div></div>
-        <div class="c"><div class="amt">305.235</div><div class="bar" style="--h:33.5%;background:var(--pink)"></div><div class="lab">Laba kotor</div></div>
-        <div class="c"><div class="amt red">−28.500</div><div class="bar" style="--h:3.1%;background:var(--brown)"></div><div class="lab">Biaya operasional</div></div>
-        <div class="c"><div class="amt" style="color:var(--red)">276.735</div><div class="bar" style="--h:30.4%;background:var(--red)"></div><div class="lab b">Laba bersih</div></div>
-      </div>
-    </div>
-    <div class="col rise" style="flex:.55">
-      <div class="card"><p style="font-size:25px" class="mute">Pajak, honor, dan transportasi tidak dicatat karena tidak ada datanya.</p></div>
+    <div style="flex:1" data-a style="--i:2">
+      <div class="stepper" id="steps"></div>
+      <div class="sdet st yl" id="sdet" style="padding:22px 30px"></div>
     </div>
   </div>
 </section>
 
-<!-- 15 PERFORMA -->
-<section class="slide s-pink">
-  <div class="eyebrow rise">2.6 Performa keuangan</div>
-  <h2 class="rise">Margin bersih 30,4% dan ROI 55,3%</h2>
-  <div class="kpis rise" style="margin-bottom:44px">
-    <div class="kpi"><div class="v">33,5%</div><div class="l">Margin laba kotor</div></div>
-    <div class="kpi"><div class="v">30,4%</div><div class="l">Margin laba bersih</div></div>
-    <div class="kpi"><div class="v">55,3%</div><div class="l">ROI (laba ÷ modal)</div></div>
-    <div class="kpi"><div class="v">1,82×</div><div class="l">Perputaran modal</div></div>
-  </div>
-  <div class="row rise">
-    <div class="card col"><ul class="dots" style="margin:0"><li style="margin:0 0 14px">Rasio biaya operasional hanya <b>3,1%</b>; tiap Rp 1 biaya menghasilkan Rp 1,44 penjualan.</li><li style="margin:0">Topping menambah penjualan <b>Rp 159.000</b> dari belanja Rp 46.000.</li></ul></div>
-    <div class="card col"><ul class="dots" style="margin:0"><li style="margin:0 0 14px">Matcha/Durian bermodal Rp 7.500 (lainnya Rp 5.500): laba per porsi sama, % margin lebih rendah.</li><li style="margin:0">Laba senilai modal tercapai dalam <b>1,81 periode</b>.</li></ul></div>
+<!-- 5 TIMELINE -->
+<section class="slide bg-cream" data-title="Persiapan &amp; pemasaran">
+  <div class="confetti" data-confetti="14"></div>
+  <div class="row" style="align-items:flex-end"><div class="col"><div class="kicker" data-a><b>04</b>Persiapan &amp; pemasaran</div>
+  <h2 data-a style="--i:1">Strategi pemasaran <em>bertahap</em></h2></div><div data-a style="margin-bottom:40px"><span class="hint">interaktif: pilih tahapan</span></div></div>
+  <div class="rail" id="rail" data-a style="--i:2"></div>
+  <div class="row fill" style="gap:46px">
+    <div class="col"><div class="st tdet" id="tdet" data-a style="--i:3"></div></div>
+    <div style="width:560px" data-a style="--i:4"><div class="st" style="padding:0;overflow:hidden;height:100%"><img src="img/image3.jpg" alt="Stan BT37" style="width:100%;height:100%;object-fit:cover;display:block"></div></div>
   </div>
 </section>
 
-<!-- 16 TARGET -->
-<section class="slide xl">
-  <div class="eyebrow rise">3.3 Pencapaian target</div>
-  <h2 class="rise">Semua target terlampaui</h2>
-  <div class="row rise" style="gap:36px">
-    <div class="card col" style="text-align:center"><p class="mute">Porsi terjual</p><div class="big">169%</div><p style="margin-top:14px">Target 42 → <b>71 porsi</b></p></div>
-    <div class="card col" style="text-align:center"><p class="mute">Pendapatan</p><div class="big">169%</div><p style="margin-top:14px">Target Rp 539.000 → <b>Rp 911.000</b></p></div>
-    <div class="card col" style="text-align:center"><p class="mute">Laba bersih</p><div class="big">184%</div><p style="margin-top:14px">Target Rp 150.000 → <b>Rp 276.735</b></p></div>
+<!-- 6 DOKUMENTASI -->
+<section class="slide bg-blue" data-title="Dokumentasi">
+  <div class="kicker" data-a><b>05</b>Dokumentasi</div>
+  <h2 data-a style="--i:1">Dokumentasi <em>pelaksanaan</em></h2>
+  <div class="board">
+    <div class="pol" data-a style="--i:2;width:900px;height:640px;left:10px;top:20px;rotate:-3deg"><div class="tape"></div><img src="img/image3.jpg" alt="Stan Brread!"><span>stan Brread! &amp; tata letaknya</span></div>
+    <div class="pol" data-a style="--i:3;width:640px;height:560px;left:800px;top:110px;rotate:4deg"><div class="tape"></div><img src="img/image4.jpg" alt="Foto tim Kelompok 6"><span>tim Kelompok 6</span></div>
+    <div class="pol" data-a style="--i:4;width:420px;height:640px;left:1330px;top:-10px;rotate:-5deg"><div class="tape"></div><img src="img/image5.jpg" alt="Belanja es krim" style="object-position:center 60%"><span>logistik: Vassell &amp; Evan</span></div>
   </div>
 </section>
 
-<!-- 17 RESPONS -->
-<section class="slide xl">
-  <div class="eyebrow rise">3.2 Respons konsumen</div>
-  <h2 class="rise">Rating rata-rata 4,9 dari pembeli</h2>
-  <div class="row grow">
-    <div class="col rise" style="flex:.55">
-      <div class="card brown" style="text-align:center;height:100%;display:flex;flex-direction:column;justify-content:center"><div style="font-size:170px;font-weight:800;line-height:1;color:var(--pink)">4,9</div><p style="font-size:30px;margin-top:10px">rating di halaman Reviews Brread! Studio</p></div>
-    </div>
-    <div class="col rise">
-      <ul class="dots">
-        <li>Roti lembut, es krim enak dan padat saat dikonsumsi.</li>
-        <li>Kemasan rapi dan praktis.</li>
-        <li>Rasa paling diminati: <b>Neapolitan</b>.</li>
-        <li><b>Saran:</b> perjelas alur dan jadwal pickup agar pembeli tidak bingung mengambil pesanan.</li>
-      </ul>
+<!-- 7 KENDALA -->
+<section class="slide bg-ink" data-title="Kendala &amp; solusi">
+  <div class="row" style="align-items:flex-end"><div class="col"><div class="kicker" data-a><b>06</b>Kendala &amp; solusi</div>
+  <h2 data-a style="--i:1;margin-bottom:26px">Kendala operasional dan <em>mitigasinya</em></h2></div><div data-a style="margin-bottom:34px"><span class="hint">interaktif: klik kartu</span></div></div>
+  <div class="flips" id="flips"></div>
+</section>
+
+<!-- 8 UANG -->
+<section class="slide bg-cream" data-title="Modal &amp; belanja">
+  <div class="row" style="align-items:flex-end"><div class="col"><div class="kicker" data-a><b>07</b>Modal &amp; biaya</div>
+  <h2 data-a style="--i:1;margin-bottom:30px">Alokasi belanja <em>Rp 655.000</em></h2></div><div data-a style="margin-bottom:40px"><span class="hint">interaktif: pilih segmen</span></div></div>
+  <div data-a style="--i:2"><div class="seg" id="seg1"></div></div>
+  <div class="row fill" style="gap:44px;margin-top:6px">
+    <div class="col dpanel st cr" id="dp1" data-a style="--i:3;margin-top:38px"></div>
+    <div style="width:560px;display:flex;flex-direction:column;gap:26px;margin-top:38px">
+      <div class="st or hov" data-a style="--i:4"><div class="mono" style="font-size:22px">MODAL AWAL</div><div style="font-family:var(--disp);font-size:68px;line-height:1.1">Rp 500.000</div><p style="font-size:24px">Dana kegiatan Telkom University yang dikelola bendahara kelompok</p></div>
+      <div class="st mn hov" data-a style="--i:5"><div class="mono" style="font-size:22px">KAS AKHIR</div><div style="font-family:var(--disp);font-size:68px;line-height:1.1">Rp 756.000</div><p style="font-size:24px" class="mono">500.000 + 911.000 − 655.000</p></div>
     </div>
   </div>
 </section>
 
-<!-- 18 KEBERHASILAN -->
-<section class="slide">
-  <div class="eyebrow rise">3.1 Evaluasi</div>
-  <h2 class="rise">Keberhasilan dan kekurangan</h2>
-  <div class="row grow">
-    <div class="col rise card blue"><h3>Keberhasilan</h3><ul class="dots good" style="margin-top:16px">
-      <li style="font-size:36px">Konsep susun-sendiri jadi pembeda.</li>
-      <li style="font-size:36px">Situs, QRIS, dan pelacakan membuat pesanan rapi.</li>
-      <li style="font-size:36px">Harga jual berdasar HPP dari harga beli bahan.</li>
-      <li style="font-size:36px">Pre-order terbukti diminati pembeli.</li>
-      <li style="font-size:36px">Pesanan gagal tetap dibuatkan, tim minta maaf.</li></ul></div>
-    <div class="col rise card pink"><h3>Kekurangan</h3><ul class="dots bad" style="margin-top:16px">
-      <li style="font-size:36px">Margin tanpa topping hanya 21,3% – 25,5%.</li>
-      <li style="font-size:36px">Matcha &amp; Durian bermodal lebih besar, margin terendah.</li>
-      <li style="font-size:36px">Pasokan es krim tak stabil, tanpa cadangan.</li>
-      <li style="font-size:36px">PO belum dibatasi sesuai stok dan jumlah kemasan.</li></ul></div>
+<!-- 9 PENJUALAN -->
+<section class="slide bg-pink2" data-title="Penjualan per rasa">
+  <div class="row" style="align-items:flex-end"><div class="col"><div class="kicker" data-a><b>08</b>Hasil penjualan</div>
+  <h2 data-a style="--i:1;margin-bottom:26px">Neapolitan memimpin <em>penjualan</em></h2></div>
+  <div data-a style="margin-bottom:34px"><div class="togg" id="togg"><button class="on" data-m="p">Porsi</button><button data-m="r">Pendapatan</button></div></div></div>
+  <div class="row fill" style="gap:56px">
+    <div style="flex:1.3" id="fbars" data-a style="--i:2"></div>
+    <div class="col" data-a style="--i:3"><div class="mono" style="font-size:22px;margin-bottom:12px">KOMPOSISI PENDAPATAN Rp 911.000 · interaktif</div>
+      <div class="seg" id="seg2" style="height:110px;flex-wrap:nowrap"></div>
+      <div class="dpanel st cr" id="dp2" style="margin-top:34px"></div></div>
   </div>
 </section>
 
-<!-- 19 SOLUSI -->
-<section class="slide xl">
-  <div class="eyebrow rise">3.4 Kendala &amp; solusi</div>
-  <h2 class="rise" style="margin-bottom:30px">Cara tim menangani masalah</h2>
-  <div class="rise">
-  <table style="font-size:34px">
-    <tr><th style="width:42%">Kendala</th><th>Solusi</th></tr>
-    <tr><td>Menjaga es krim tetap beku saat berjualan</td><td>Cooler box 5,5 L + es batu; tester ketahanan es 2 Des dengan es batu dan garam.</td></tr>
-    <tr><td>Es krim mencair di rumah anggota</td><td>Beli ulang, dahulukan rasa yang sudah dipesan via PO.</td></tr>
-    <tr><td>Stok eceran sulit dan rasa acak</td><td>Tawarkan ganti rasa atau ganti hari; pesanan tetap dibuatkan.</td></tr>
-    <tr><td>Kemasan tersisa 34, minimum beli 50</td><td>Prioritaskan PO, batasi produksi, rencanakan beli kemasan tambahan.</td></tr>
-  </table></div>
+<!-- 10 LABA RUGI -->
+<section class="slide bg-cream" data-title="Laporan laba rugi">
+  <div class="row" style="align-items:flex-end"><div class="col"><div class="kicker" data-a><b>09</b>Laba rugi</div>
+  <h2 data-a style="--i:1;margin-bottom:26px">Dari Rp 911.000 <em>ke Rp 276.735</em></h2></div><div data-a style="margin-bottom:34px"><span class="hint">interaktif: pilih batang</span></div></div>
+  <div class="wf" id="wf" data-a style="--i:2"></div>
+  <div class="wnote st yl" id="wnote" data-a style="--i:3"></div>
 </section>
 
-<!-- 20 REKOMENDASI -->
-<section class="slide xl s-dark">
-  <div class="eyebrow rise">3.5 Rekomendasi pengembangan</div>
-  <h2 class="rise" style="margin-bottom:34px">Tujuh langkah untuk penjualan berikutnya</h2>
-  <div class="row grow">
-    <div class="col rise"><ul class="dots">
-      <li ><b>Pertahankan topping</b>: +Rp 159.000 dari belanja Rp 46.000.</li>
-      <li ><b>Naikkan Matcha/Durian ke Rp 13.000</b>: margin 21,3% → 27,3%.</li>
-      <li ><b>Beli es krim sesuai PO</b> per rasa, dengan pemasok tetap.</li>
-      <li ><b>Perluas pre-order</b> di Brread! Studio dengan tanggal pengambilan.</li>
-    </ul></div>
-    <div class="col rise"><ul class="dots">
-      <li ><b>Pakai ulang</b> peralatan penyimpanan dingin.</li>
-      <li ><b>Batasi PO sesuai stok</b> di tangan; simpan cadangan 10% untuk pesanan gagal.</li>
-      <li ><b>Simpan semua nota</b> agar HPP lebih akurat.</li>
-    </ul></div>
-  </div>
-</section>
-
-<!-- 21 TIM -->
-<section class="slide s-title">
-  <div class="blob" style="width:700px;height:700px;left:-200px;bottom:-260px"></div>
-  <div class="row" style="align-items:center;position:relative">
-    <div class="col rise" style="flex:1.1">
-      <h1 style="font-size:96px">Terima kasih!</h1>
-      <p class="lead" style="font-weight:600;color:var(--brown-d);margin:12px 0 36px">Kelompok 6 · Brread! Ice Cream Sandwich Singapore Style</p>
-      <table style="font-size:24px">
-        <tr><th>Nama</th><th>NIM</th><th>Jabatan</th></tr>
-        <tr><td>Rizky Sandi Pratama</td><td>102042300134</td><td>Ketua</td></tr>
-        <tr><td>Vassell Enha Atthayya</td><td>102042300140</td><td>Anggota</td></tr>
-        <tr><td>Evan Octavianus Haryo Handoko</td><td>102042300125</td><td>Anggota</td></tr>
-        <tr><td>Muhammad Jordan</td><td>102042300144</td><td>Anggota</td></tr>
-        <tr><td>Bhisma Abimanyu Putra Setiawan</td><td>102042400029</td><td>Anggota</td></tr>
-        <tr><td>Dhimas Aqillah Syah</td><td>102042400070</td><td>Anggota</td></tr>
-        <tr><td>Herlandito Ibnu Chandra</td><td>102042400076</td><td>Anggota</td></tr>
-        <tr><td>Muhammad Rafa Irhamsyah</td><td>102042400087</td><td>Anggota</td></tr>
-        <tr><td>Rafy Aderahma Putra</td><td>102042400140</td><td>Anggota</td></tr>
-      </table>
+<!-- 11 WHAT-IF -->
+<section class="slide bg-blue" data-title="Simulasi harga &amp; margin">
+  <div class="row" style="align-items:flex-end"><div class="col"><div class="kicker" data-a><b>10</b>HPP &amp; margin</div>
+  <h2 data-a style="--i:1;margin-bottom:26px">Simulasi harga <em>dan margin</em></h2></div><div data-a style="margin-bottom:34px"><span class="hint">interaktif: geser slider</span></div></div>
+  <div class="row fill" style="gap:50px">
+    <div class="col st cr" data-a style="--i:2">
+      <div class="sl"><div class="top"><span>Matcha / Durian Musang King<br><small class="mono" style="font-weight:400;font-size:22px">HPP Rp 9.448 · harga saat ini Rp 12.000</small></span><output id="o1"></output></div>
+        <input type="range" id="r1" min="12000" max="16000" step="500" value="12000" aria-label="Harga Matcha dan Durian">
+        <div class="mbar"><i id="m1"></i><u id="u1"></u></div>
+        <div class="res"><div><small>Laba kotor / porsi</small><b id="l1"></b></div><div><small>Margin</small><b id="g1"></b></div></div></div>
     </div>
-    <div class="col rise" style="text-align:center">
-      <img src="img/image2.png" alt="Logo Brread!" style="width:520px;filter:drop-shadow(0 20px 30px rgba(90,42,24,.25))">
-      <p style="margin-top:30px;font-size:26px;color:var(--brown-d)"><b>brread-neon.vercel.app</b><br>@brread.official</p>
-      <img src="img/image1.png" alt="Telkom University" style="height:130px;margin-top:20px;background:#fff;border-radius:18px;padding:8px 18px">
+    <div class="col st cr" data-a style="--i:3">
+      <div class="sl"><div class="top"><span>Es Teler / Chocolate / Neapolitan<br><small class="mono" style="font-weight:400;font-size:22px">HPP Rp 7.448 · harga saat ini Rp 10.000</small></span><output id="o2"></output></div>
+        <input type="range" id="r2" min="10000" max="14000" step="500" value="10000" aria-label="Harga rasa dasar">
+        <div class="mbar"><i id="m2"></i><u id="u2"></u></div>
+        <div class="res"><div><small>Laba kotor / porsi</small><b id="l2"></b></div><div><small>Margin</small><b id="g2"></b></div></div></div>
     </div>
   </div>
+  <p data-a style="--i:4;font-size:26px;margin-top:22px" class="mono">Perhitungan tanpa topping. Garis hitam menandai margin saat ini. Rekomendasi laporan: harga Matcha/Durian Rp 13.000 meningkatkan margin menjadi 27,3%.</p>
 </section>
 
-<div id="nav"><button id="prev">← Sebelumnya</button><button id="count" disabled>1 / 1</button><button id="next">Berikutnya →</button><button id="fs">Layar penuh</button></div>
-</div>
-</div>
+<!-- 12 PERFORMA -->
+<section class="slide bg-cream" data-title="Performa keuangan">
+  <div class="kicker" data-a><b>11</b>Performa keuangan</div>
+  <h2 data-a style="--i:1">Efisiensi biaya dan <em>profitabilitas</em></h2>
+  <div class="rings">
+    <div class="st ring hov" data-a style="--i:2"><svg viewBox="0 0 300 300"><circle class="tr" cx="150" cy="150" r="115"/><circle class="pg" cx="150" cy="150" r="115" data-p="33.5"/></svg><div class="ov"><span data-count="33.5" data-dec="1" data-suffix="%"></span></div><div class="l">Margin laba kotor</div></div>
+    <div class="st ring hov" data-a style="--i:3"><svg viewBox="0 0 300 300"><circle class="tr" cx="150" cy="150" r="115"/><circle class="pg" cx="150" cy="150" r="115" data-p="30.4"/></svg><div class="ov"><span data-count="30.4" data-dec="1" data-suffix="%"></span></div><div class="l">Margin laba bersih</div></div>
+    <div class="st ring hov" data-a style="--i:4"><svg viewBox="0 0 300 300"><circle class="tr" cx="150" cy="150" r="115"/><circle class="pg" cx="150" cy="150" r="115" data-p="55.3"/></svg><div class="ov"><span data-count="55.3" data-dec="1" data-suffix="%"></span></div><div class="l">ROI (laba ÷ modal)</div></div>
+    <div class="st ring hov" data-a style="--i:5"><svg viewBox="0 0 300 300"><circle class="tr" cx="150" cy="150" r="115"/><circle class="pg" cx="150" cy="150" r="115" data-p="91"/></svg><div class="ov"><span data-count="1.82" data-dec="2" data-suffix="×"></span></div><div class="l">Perputaran modal</div></div>
+  </div>
+  <div class="facts">
+    <div class="st yl hov" data-a style="--i:6"><b>3,1%</b>rasio biaya operasional</div>
+    <div class="st pk hov" data-a style="--i:7"><b>Rp 1 → 1,44</b>penjualan per Rp 1 biaya</div>
+    <div class="st bl hov" data-a style="--i:8"><b>+Rp 159.000</b>tambahan penjualan topping, modal Rp 46.000</div>
+    <div class="st mn hov" data-a style="--i:9"><b>1,81 periode</b>periode hingga laba setara modal</div>
+  </div>
+</section>
+
+<!-- 13 TARGET -->
+<section class="slide bg-orange" data-title="Pencapaian target">
+  <div class="kicker" data-a><b>12</b>Target vs realisasi</div>
+  <h2 data-a style="--i:1">Seluruh target <em style="color:#fff">terlampaui</em></h2>
+  <div class="tg" data-a style="--i:2"><div class="head"><span>Porsi terjual</span><b><span data-count="169" data-suffix="%"></span></b></div><div class="track"><i style="--w:84.5%"></i><u></u></div><div class="sub">target 42 porsi → realisasi 71 porsi</div></div>
+  <div class="tg" data-a style="--i:3"><div class="head"><span>Pendapatan</span><b><span data-count="169" data-suffix="%"></span></b></div><div class="track"><i style="--w:84.5%"></i><u></u></div><div class="sub">target Rp 539.000 → realisasi Rp 911.000</div></div>
+  <div class="tg" data-a style="--i:4"><div class="head"><span>Laba bersih</span><b><span data-count="184" data-suffix="%"></span></b></div><div class="track"><i style="--w:92%"></i><u></u></div><div class="sub">target Rp 150.000 → realisasi Rp 276.735</div></div>
+</section>
+
+<!-- 14 RESPONS -->
+<section class="slide bg-ink" data-title="Respons konsumen">
+  <div class="confetti" data-confetti="18"></div>
+  <div class="kicker" data-a><b>13</b>Respons konsumen</div>
+  <div class="row fill" style="align-items:center;gap:90px">
+    <div style="width:760px" data-a style="--i:1"><div class="score"><span data-count="4.9" data-dec="1"></span></div><div class="stars">★★★★★<i>★★★★★</i></div><p style="margin-top:26px;font-size:30px;opacity:.85">rata-rata rating pada halaman ulasan Brread! Studio</p></div>
+    <div class="col" data-a style="--i:2"><div class="mono" style="font-size:22px;margin-bottom:20px;color:var(--pink)">RANGKUMAN KOMENTAR PEMBELI</div>
+      <div class="bub" style="rotate:-1deg"><small>roti</small>Roti bertekstur lembut</div><br>
+      <div class="bub" style="rotate:1deg;margin-left:70px"><small>es krim</small>Es krim enak dan padat</div><br>
+      <div class="bub" style="rotate:-.5deg"><small>kemasan</small>Rapi dan praktis</div><br>
+      <div class="bub s" style="rotate:1.2deg;margin-left:40px"><small>masukan</small>Alur dan jadwal pengambilan perlu diperjelas</div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 EVALUASI -->
+<section class="slide bg-cream" data-title="Keberhasilan &amp; kekurangan">
+  <div class="kicker" data-a><b>14</b>Evaluasi</div>
+  <h2 data-a style="--i:1">Kekuatan dan <em>area perbaikan</em></h2>
+  <div class="tabs" data-a style="--i:2"><button class="chip on" data-t="g">Kekuatan</button><button class="chip" data-t="b">Area perbaikan</button></div>
+  <div data-a style="--i:3">
+    <ul class="pane good on" id="p-g"><li>Konsep produk yang dapat disusun sendiri menjadi pembeda dari es krim konvensional</li><li>Situs pemesanan, QRIS, dan pelacakan status membuat pencatatan pesanan tertib</li><li>HPP dihitung dari harga beli aktual sehingga penetapan harga jual memiliki dasar yang jelas</li><li>Pre-order dan uji coba menunjukkan adanya minat pembeli untuk memesan lebih dahulu</li><li>Pada pesanan yang gagal terkirim, tim menyampaikan permohonan maaf dan tetap memenuhi pesanan</li></ul>
+    <ul class="pane bad" id="p-b"><li>Margin produk tanpa topping relatif tipis, yaitu 21,3% – 25,5%</li><li>Matcha dan Durian bermodal lebih besar sehingga persentase marginnya paling rendah</li><li>Pasokan es krim belum stabil dan belum ada cadangan, sehingga sebagian PO gagal terkirim</li><li>Jumlah PO belum dibatasi sesuai stok dan jumlah kemasan</li></ul>
+  </div>
+</section>
+
+<!-- 16 REKOMENDASI -->
+<section class="slide bg-pink2" data-title="Rekomendasi">
+  <div class="row" style="align-items:flex-end"><div class="col"><div class="kicker" data-a><b>15</b>Rekomendasi</div>
+  <h2 data-a style="--i:1;margin-bottom:22px">Rencana pengembangan <em>tujuh langkah</em></h2></div><div data-a style="margin-bottom:30px;text-align:right"><span class="hint">interaktif: tandai prioritas</span><div class="count" id="cnt">0 / 7 prioritas</div></div></div>
+  <div class="todo" id="todo" data-a style="--i:2"></div>
+</section>
+
+<!-- 17 TIM -->
+<section class="slide bg-pink" data-title="Tim &amp; terima kasih">
+  <div class="confetti" data-confetti="30"></div>
+  <div class="row" style="align-items:center;gap:60px;flex:1">
+    <div style="flex:1.45">
+      <h2 data-a style="font-size:130px;margin-bottom:10px">Terima <em>kasih!</em></h2>
+      <p data-a style="--i:1;font-size:34px;font-weight:700;margin-bottom:30px">Kelompok 6 · S1SI-KJ-23-03 · Telkom University Jakarta</p>
+      <div class="team" id="team"></div>
+    </div>
+    <div style="width:520px;text-align:center" data-a style="--i:2">
+      <img class="float" src="img/image2.png" alt="Logo Brread!" style="width:520px;rotate:4deg;filter:drop-shadow(8px 10px 0 rgba(59,26,13,.22))">
+      <div class="st cr" style="margin-top:40px;font-family:var(--mono);font-size:28px;line-height:1.6;padding:24px"><b>brread-neon.vercel.app</b><br>@brread.official</div>
+      <img src="img/image1.png" alt="Telkom University" style="height:120px;margin-top:26px;background:#fff;border:4px solid var(--ink);border-radius:20px;padding:8px 18px;box-shadow:6px 6px 0 var(--ink)">
+    </div>
+  </div>
+</section>
+
+<div class="edge l" id="eL"></div><div class="edge r" id="eR"></div>
+</div></div>
+
+<div id="dock"><button id="bP" aria-label="Sebelumnya">←</button><div class="dots" id="dots"></div><span class="ct" id="ct"></span><button id="bN" aria-label="Berikutnya">→</button><button id="bO">Daftar</button><button id="bF">Layar penuh</button></div>
+<div id="ov"><h4>Loncat ke slide</h4><div class="g" id="ovg"></div></div>
 
 <script>
 (function(){
-  var stage=document.getElementById('stage'),slides=[].slice.call(document.querySelectorAll('.slide')),
-      bar=document.getElementById('bar'),count=document.getElementById('count'),cur=0;
-  function fit(){var s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='scale('+s+')';}
-  function go(n,noHash){
-    cur=Math.max(0,Math.min(slides.length-1,n));
-    slides.forEach(function(s,i){s.classList.toggle('active',i===cur)});
-    bar.style.width=((cur+1)/slides.length*100)+'%';
-    count.textContent=(cur+1)+' / '+slides.length;
-    if(!noHash) history.replaceState(null,'','#'+(cur+1));
-    [].forEach.call(slides.map?slides:[],function(){});
-  }
-  // page footer on content slides
-  slides.forEach(function(s,i){
-    if(!s.classList.contains('s-title')){
-      var f=document.createElement('div');f.className='foot';
-      f.innerHTML='<span>Brread! · Laporan Market Day · Kelompok 6</span><span>'+(i+1)+' / '+slides.length+'</span>';
-      s.appendChild(f);
-      var l=document.createElement('img');l.src='img/image2.png';l.alt='';l.className='logo-corner';s.appendChild(l);
-    }
-  });
-  document.getElementById('prev').onclick=function(){go(cur-1)};
-  document.getElementById('next').onclick=function(){go(cur+1)};
-  document.getElementById('fs').onclick=function(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()};
-  addEventListener('keydown',function(e){
-    var k=e.key;
-    if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].indexOf(k)>-1){e.preventDefault();go(cur+1)}
-    else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].indexOf(k)>-1){e.preventDefault();go(cur-1)}
-    else if(k==='Home')go(0); else if(k==='End')go(slides.length-1);
-    else if(k==='f'||k==='F')document.getElementById('fs').click();
-  });
-  var tx=null;
-  addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
-  addEventListener('touchend',function(e){if(tx===null)return;var d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)go(cur+(d<0?1:-1));tx=null});
-  stage.addEventListener('click',function(e){if(e.target.closest('a,button'))return;go(cur+(e.clientX<innerWidth*.3?-1:1))});
-  addEventListener('resize',fit);
-  addEventListener('hashchange',function(){var n=parseInt(location.hash.slice(1),10);if(n)go(n-1,true)});
-  fit();go((parseInt(location.hash.slice(1),10)||1)-1,true);
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+var stage=$('#stage'), slides=$$('.slide'), cur=-1;
+var fmt=function(n,d){return n.toLocaleString('id-ID',{minimumFractionDigits:d||0,maximumFractionDigits:d||0})};
+var rp=function(n){return 'Rp '+fmt(n)};
+
+/* ---------- data ---------- */
+var FL={
+ teler:{n:'Es Teler',p:7000,c:5500,col:['#f6a7bd','#bfe3a4','#fff3e0']},
+ choco:{n:'Chocolate',p:7000,c:5500,col:['#6a3a22','#6a3a22','#7d4a2e']},
+ neo:{n:'Neapolitan',p:7000,c:5500,col:['#6a3a22','#fff3e0','#f6a7bd']},
+ matcha:{n:'Matcha',p:9000,c:7500,col:['#94c26b','#a9d27f','#94c26b']},
+ durian:{n:'Durian Musang King',p:9000,c:7500,col:['#f2cf4a','#f7dd76','#f2cf4a']}
+};
+var TP={none:{n:'Tanpa topping',p:0},marsh:{n:'Marshmallow Mini',p:2000},sauce:{n:'Chocolate Sauce',p:3000},sprk:{n:'Rainbow Sprinkles',p:3000},gummy:{n:'Yupi Gummy Bear Mini',p:3000}};
+
+var STEPS=[
+ ['Penyimpanan','Seluruh bahan dan kemasan disimpan dalam cooler box sebelum stan dibuka. Uji ketahanan es dilakukan pada 2 Desember.'],
+ ['Pemesanan','Pesanan diterima melalui Brread! Studio (dengan pilihan tanggal pengambilan) maupun langsung di stan.'],
+ ['Konfirmasi','Admin mengonfirmasi pesanan melalui WhatsApp dan mengirimkan QRIS. Pembayaran diterima melalui DANA Bisnis atau tunai.'],
+ ['Produksi','Roti dilipat mengelilingi satu slab es krim, topping ditambahkan sesuai pilihan, kemudian dikemas dalam box kraft.'],
+ ['Pengambilan','Pembeli mengambil pesanan dan status pada situs berubah menjadi selesai. Pembagian peran: pembelanja bahan, admin PO, pemegang kas &amp; QRIS, serta pengantar pesanan.']
+];
+var TL=[
+ ['29 Nov','Pre-order','Pre-order Batch 1 dibuka melalui pesan siaran dan poster digital. Pembeli memilih roti, rasa, dan topping, kemudian memperoleh jadwal pengambilan.'],
+ ['Rabu, 2 Des','Uji coba','Pesanan PO diantarkan langsung kepada pembeli di kampus sekaligus untuk menguji ketahanan es krim.'],
+ ['Kamis, 3 Des','Market Day','Stan BT37, Gedung Stasiun Bumi, Telkom University Jakarta. Jam operasional 08.30 – 16.00 WIB.'],
+ ['Sepanjang pekan','Promosi','Kanal Instagram @brread.official, poster A1 (biaya cetak Rp 24.000) dengan penawaran harga mulai Rp 10.000, serta dekorasi booth.']
+];
+var FLIP=[
+ ['Pasokan es krim eceran terbatas dan variasi rasa tidak menentu','Pembeli ditawarkan penggantian rasa atau jadwal. Seluruh pesanan akhirnya tetap dipenuhi.'],
+ ['Sebagian stok es krim mencair saat persiapan','Stok dibeli ulang dengan memprioritaskan rasa yang telah dipesan melalui PO.'],
+ ['Kemasan tersisa 34 buah dengan minimum pembelian 50 buah','PO diprioritaskan, produksi dibatasi sesuai jumlah kemasan, dan pembelian kemasan tambahan direncanakan.'],
+ ['Es krim harus tetap beku sepanjang jam operasional','Penyimpanan menggunakan cooler box Lion Star 5,5 L dan es batu. Uji ketahanan es pada 2 Des menggunakan es batu dan garam.']
+];
+var SEG1=[
+ {n:'Es krim',v:416500,c:'#e0445f',d:[['Neapolitan · 31',170500],['Chocolate · 17',93500],['Es Teler · 10',55000],['Matcha · 7',52500],['Durian · 6',45000]]},
+ {n:'Roti',v:92500,c:'#f6a43c',d:[['Roti tawar jumbo · 5 bungkus',92500],['@Rp 18.500, isi 15 lembar',null]]},
+ {n:'Box',v:71500,c:'#5aa7e0',d:[['Box roti kraft laminasi · 100',71500],['Rp 715 per box',null]]},
+ {n:'Topping',v:46000,c:'#f7a3b6',d:[['Saus cokelat · 4',23600],['Marshmallow (Chomp Chomp)',10400],['Yupi Bears (diskon)',6000],['Sprinkles',6000]]},
+ {n:'Operasional',v:28500,c:'#b9dfa0',d:[['Print poster A1',24000],['Tas ramah lingkungan',4500]]}
+];
+var SEG2=[
+ {n:'Rasa dasar + topping',v:520000,c:'#e0445f',d:[['39 porsi · Rp 12.000–16.000',null]]},
+ {n:'Matcha/Durian + topping',v:137000,c:'#f6a43c',d:[['9 porsi · Rp 14.000–17.000',null]]},
+ {n:'Roti + rasa dasar',v:190000,c:'#5aa7e0',d:[['19 porsi · Rp 10.000',null]]},
+ {n:'Roti + Matcha/Durian',v:48000,c:'#b9dfa0',d:[['4 porsi · Rp 12.000',null]]},
+ {n:'Tambahan',v:16000,c:'#f7a3b6',d:[['di luar porsi',null]]}
+];
+var FB=[['Neapolitan',31,372000],['Chocolate',17,209000],['Es Teler',10,129000],['Matcha',7,102000],['Durian Musang King',6,83000]];
+var WF=[
+ ['Pendapatan',0,911000,'#5aa7e0','Pendapatan Rp 911.000 dari 71 porsi, terdiri dari DANA Bisnis Rp 747.000 dan penjualan tunai Market Day Rp 164.000.'],
+ ['HPP',305235,605765,'#6b2a14','Pembelian bahan Rp 626.500 dikurangi sisa stok Rp 20.735 menghasilkan HPP Rp 605.765, atau 66,5% dari penjualan.'],
+ ['Laba kotor',0,305235,'#f7a3b6','Margin laba kotor 33,5%, atau rata-rata Rp 4.299 per porsi (harga jual Rp 12.831 dikurangi HPP Rp 8.532).'],
+ ['Biaya operasional',276735,28500,'#6b2a14','Poster A1 Rp 24.000 dan tas Rp 4.500, setara 3,1% dari penjualan.'],
+ ['Laba bersih',0,276735,'#e0445f','Margin laba bersih 30,4% dan ROI 55,3% atas modal Rp 500.000. Pajak, honor, dan transportasi tidak dicatat karena tidak tersedia datanya.']
+];
+var TODO=[
+ ['Pertahankan pilihan topping','menambah penjualan Rp 159.000 dari belanja Rp 46.000'],
+ ['Sesuaikan harga Matcha/Durian menjadi Rp 13.000','margin meningkat dari 21,3% menjadi 27,3%'],
+ ['Beli es krim sesuai jumlah PO per rasa','melalui pemasok tetap agar ketersediaan rasa terjamin'],
+ ['Perluas pre-order melalui Brread! Studio','produksi direncanakan berdasarkan pesanan masuk'],
+ ['Gunakan kembali peralatan penyimpanan dingin',''],
+ ['Batasi PO sesuai stok yang tersedia','sediakan cadangan 10% untuk pesanan yang gagal'],
+ ['Simpan seluruh nota pembelian','agar pencatatan HPP lebih akurat']
+];
+var TEAM=[['Rizky Sandi Pratama','102042300134','Ketua'],['Vassell Enha Atthayya','102042300140'],['Evan Octavianus Haryo Handoko','102042300125'],['Muhammad Jordan','102042300144'],['Bhisma Abimanyu Putra Setiawan','102042400029'],['Dhimas Aqillah Syah','102042400070'],['Herlandito Ibnu Chandra','102042400076'],['Muhammad Rafa Irhamsyah','102042400087'],['Rafy Aderahma Putra','102042400140']];
+
+/* ---------- confetti ---------- */
+var CC=['#fff1dc','#e0445f','#f6a43c','#5aa7e0','#b9dfa0','#fff','#6b2a14'];
+$$('[data-confetti]').forEach(function(el,k){
+  var n=+el.dataset.confetti,seed=k*97+13;function r(){seed=(seed*9301+49297)%233280;return seed/233280}
+  for(var i=0;i<n;i++){var s=document.createElement('i');var w=10+r()*10,h=26+r()*28;
+    s.style.cssText='left:'+(r()*100)+'%;top:'+(r()*100)+'%;width:'+w+'px;height:'+h+'px;background:'+CC[Math.floor(r()*CC.length)]+';rotate:'+(r()*180)+'deg';el.appendChild(s)}
+});
+
+/* ---------- builder ---------- */
+var B={fl:'neo',tp:'none'};
+function svg(){
+ var f=FL[B.fl],c=f.col;
+ var s='<defs><clipPath id="slab"><rect x="96" y="186" width="408" height="120" rx="14"/></clipPath></defs>'+
+ '<ellipse cx="300" cy="438" rx="250" ry="20" fill="rgba(59,26,13,.18)"/>'+
+ '<g class="pulse" id="sg" style="transform-origin:300px 300px">'+
+ '<path d="M80 306 h440 v52 q0 44 -44 44 h-352 q-44 0 -44 -44z" fill="#f2c785" stroke="#3b1a0d" stroke-width="7" stroke-linejoin="round"/>'+
+ '<path d="M80 340 h440" stroke="#d98e3a" stroke-width="10" opacity=".6"/>'+
+ '<g clip-path="url(#slab)"><rect x="96" y="186" width="136" height="120" fill="'+c[0]+'"/><rect x="232" y="186" width="136" height="120" fill="'+c[1]+'"/><rect x="368" y="186" width="136" height="120" fill="'+c[2]+'"/></g>'+
+ '<rect x="96" y="186" width="408" height="120" rx="14" fill="none" stroke="#3b1a0d" stroke-width="7"/>'+
+ '<path d="M80 186 v-34 q0 -54 60 -62 q60 -8 160 -8 q100 0 160 8 q60 8 60 62 v34 q-60 -18 -220 -18 t-220 18z" fill="#f6d9a0" stroke="#3b1a0d" stroke-width="7" stroke-linejoin="round"/>'+
+ '<path d="M110 128 q190 -26 380 0" stroke="#e8b25e" stroke-width="9" fill="none" stroke-linecap="round" opacity=".8"/>'+
+ '<circle cx="470" cy="174" r="9" fill="#fff" stroke="#3b1a0d" stroke-width="5"/><path d="M470 174 q-30 -30 -78 -46" stroke="#3b1a0d" stroke-width="5" fill="none" stroke-dasharray="2 9" stroke-linecap="round"/>';
+ if(B.tp==='marsh'){[[170,100],[240,78],[318,86],[388,72],[440,106],[290,120]].forEach(function(p,i){s+='<rect x="'+p[0]+'" y="'+p[1]+'" width="40" height="34" rx="9" fill="#fff" stroke="#3b1a0d" stroke-width="5" transform="rotate('+(i*13-25)+' '+(p[0]+20)+' '+(p[1]+17)+')"/>'})}
+ if(B.tp==='sauce'){s+='<path d="M100 104 q80 -26 200 -26 t200 28 q8 14 -10 20 q-10 4 -14 22 q-4 26 -26 20 q-14 -4 -16 -22 q-4 -20 -30 -10 q-24 8 -28 28 q-6 28 -30 22 q-16 -6 -14 -24 q2 -20 -22 -16 q-26 6 -36 22 q-14 22 -34 12 q-14 -8 -8 -28 q4 -16 -14 -16 q-26 2 -36 -4z" fill="#4a2112" stroke="#3b1a0d" stroke-width="6" stroke-linejoin="round"/><ellipse cx="190" cy="104" rx="30" ry="7" fill="#fff" opacity=".25"/>'}
+ if(B.tp==='sprk'){var sc=['#e0445f','#5aa7e0','#ffd35c','#b9dfa0','#fff','#f7a3b6'];for(var i=0;i<34;i++){var x=120+((i*53)%360),y=88+((i*37)%70),a=(i*47)%180;s+='<rect x="'+x+'" y="'+y+'" width="26" height="10" rx="5" fill="'+sc[i%6]+'" stroke="#3b1a0d" stroke-width="3" transform="rotate('+a+' '+(x+13)+' '+(y+5)+')"/>'}}
+ if(B.tp==='gummy'){[[170,92],[262,70],[356,78],[430,100]].forEach(function(p,i){var cl=['#e0445f','#f6a43c','#b9dfa0','#ffd35c'][i];s+='<g transform="translate('+p[0]+' '+p[1]+') rotate('+(i*21-30)+' 24 26)"><circle cx="9" cy="6" r="9" fill="'+cl+'" stroke="#3b1a0d" stroke-width="4"/><circle cx="39" cy="6" r="9" fill="'+cl+'" stroke="#3b1a0d" stroke-width="4"/><rect x="2" y="2" width="44" height="50" rx="20" fill="'+cl+'" stroke="#3b1a0d" stroke-width="5"/><circle cx="18" cy="22" r="3.5" fill="#3b1a0d"/><circle cx="31" cy="22" r="3.5" fill="#3b1a0d"/></g>'})}
+ s+='</g>';return s;
+}
+function build(){
+ var f=FL[B.fl],t=TP[B.tp],tot=3000+f.p+t.p,hpp=f.c+1233+715,gk=3000+f.p-hpp;
+ $('#sandwich').innerHTML=svg();
+ $('#r-fl').textContent=f.n;$('#r-fp').textContent=rp(f.p);
+ $('#r-tn').textContent=t.n;$('#r-tp').textContent=t.p?'+'+rp(t.p):'Rp 0';
+ $('#r-tot').textContent=rp(tot);
+ $('#r-m').textContent='Tanpa topping: HPP '+rp(hpp)+' → laba kotor '+rp(gk)+' ('+fmt(gk/(3000+f.p)*100,1)+'%)';
+ $$('#flv .chip').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===B.fl)});
+ $$('#top .chip').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===B.tp)});
+}
+Object.keys(FL).forEach(function(k){var b=document.createElement('button');b.className='chip';b.dataset.k=k;b.innerHTML=FL[k].n+' <small>'+(FL[k].p/1000)+'rb</small>';b.onclick=function(){B.fl=k;build()};$('#flv').appendChild(b)});
+Object.keys(TP).forEach(function(k){var b=document.createElement('button');b.className='chip';b.dataset.k=k;b.innerHTML=TP[k].n+(TP[k].p?' <small>+'+(TP[k].p/1000)+'rb</small>':'');b.onclick=function(){B.tp=k;build()};$('#top').appendChild(b)});
+build();
+
+/* ---------- stepper ---------- */
+STEPS.forEach(function(s,i){var b=document.createElement('button');b.className='stp';b.innerHTML='<b>'+(i+1)+'</b>'+s[0];b.onclick=function(){stp(i)};$('#steps').appendChild(b)});
+function stp(i){$$('.stp').forEach(function(b,k){b.classList.toggle('on',k===i)});$('#sdet').innerHTML='<p>'+STEPS[i][1]+'</p>'}
+stp(0);
+
+/* ---------- timeline ---------- */
+TL.forEach(function(t,i){var d=document.createElement('button');d.className='node';d.innerHTML='<i></i>'+t[0]+'<small>'+t[1]+'</small>';d.onclick=function(){tl(i)};$('#rail').appendChild(d)});
+function tl(i){$$('.node').forEach(function(b,k){b.classList.toggle('on',k===i)});$('#tdet').innerHTML='<div class="mono" style="font-size:24px;color:var(--red);margin-bottom:6px">'+TL[i][0].toUpperCase()+'</div><h3>'+TL[i][1]+'</h3><p>'+TL[i][2]+'</p>'}
+tl(0);
+
+/* ---------- flips ---------- */
+FLIP.forEach(function(f,i){var d=document.createElement('div');d.className='flip';d.tabIndex=0;d.setAttribute('role','button');
+ d.innerHTML='<div class="in"><div class="f f1"><div class="tag">Kendala '+(i+1)+'</div><p>'+f[0]+'</p></div><div class="f f2"><div class="tag">Solusi</div><p>'+f[1]+'</p></div></div>';
+ var tg=function(){d.classList.toggle('on')};d.onclick=tg;d.onkeydown=function(e){if(e.key==='Enter'){e.stopPropagation();tg()}};$('#flips').appendChild(d)});
+
+/* ---------- segmented ---------- */
+function seg(id,pid,data,tot){
+ var el=$(id),p=$(pid);
+ data.forEach(function(d,i){var b=document.createElement('button');b.style.flexGrow=d.v;b.style.background=d.c;b.innerHTML=d.v/tot>.06?d.n:'';b.title=d.n;
+  b.onmouseenter=b.onclick=function(){sel(i)};el.appendChild(b)});
+ function sel(i){var d=data[i];$$('button',el).forEach(function(b,k){b.classList.toggle('on',k===i)});
+  p.innerHTML='<div class="mono" style="font-size:22px;opacity:.7">'+d.n.toUpperCase()+' · '+fmt(d.v/tot*100,1)+'% dari total</div><div class="big">'+rp(d.v)+'</div><ul style="margin-top:14px">'+d.d.map(function(x){return '<li><span>'+x[0]+'</span><span>'+(x[1]!=null?rp(x[1]):'')+'</span></li>'}).join('')+'</ul>'}
+ sel(0);
+}
+seg('#seg1','#dp1',SEG1,655000);
+seg('#seg2','#dp2',SEG2,911000);
+
+/* ---------- flavor bars ---------- */
+var fm='p';
+FB.forEach(function(f,i){var d=document.createElement('div');d.className='fb'+(i===0?' top':'');d.innerHTML='<span>'+f[0]+'</span><div class="trk"><div class="bar"></div></div>';$('#fbars').appendChild(d)});
+function fbars(){$$('.fb').forEach(function(d,i){var v=fm==='p'?FB[i][1]:FB[i][2],mx=fm==='p'?31:372000,b=$('.bar',d);
+ b.style.width=(v/mx*100)+'%';b.textContent=fm==='p'?v+' porsi':rp(v)})}
+$$('#togg button').forEach(function(b){b.onclick=function(){fm=b.dataset.m;$$('#togg button').forEach(function(x){x.classList.toggle('on',x===b)});fbars()}});
+
+/* ---------- waterfall ---------- */
+WF.forEach(function(w,i){var d=document.createElement('div');d.className='wc';var mx=911000,H=330;
+ d.style.setProperty('--h',(w[2]/mx*H)+'px');d.style.setProperty('--y',(w[1]/mx*H)+'px');
+ d.innerHTML='<div class="v">'+fmt(w[2]/1000,w[2]%1000?0:0)+'</div><div class="b" style="background:'+w[3]+'"></div><div class="lab">'+w[0]+'</div>';
+ d.querySelector('.v').textContent=(i===1||i===3?'−':'')+fmt(w[2]);d.querySelector('.v').style.fontSize='32px';
+ d.onclick=d.onmouseenter=function(){wf(i)};$('#wf').appendChild(d)});
+function wf(i){$$('.wc').forEach(function(b,k){b.classList.toggle('on',k===i)});$('#wnote').innerHTML='<p><b>'+WF[i][0]+':</b> '+WF[i][4]+'</p>'}
+wf(4);
+
+/* ---------- sliders ---------- */
+function sld(r,o,m,u,l,g,hpp,base,max){
+ var R=$(r);function up(){var p=+R.value,gk=p-hpp,mg=gk/p*100;$(o).textContent=rp(p);$(l).textContent=rp(gk);$(g).textContent=fmt(mg,1)+'%';$(m).style.width=(mg/40*100)+'%';$(u).style.left=((base-hpp)/base*100/40*100)+'%'}
+ R.oninput=up;up();
+}
+sld('#r1','#o1','#m1','#u1','#l1','#g1',9448,12000);
+sld('#r2','#o2','#m2','#u2','#l2','#g2',7448,10000);
+
+/* ---------- target / rings: handled via CSS + enter ---------- */
+$$('.tg .track i').forEach(function(i){i.dataset.w=i.style.getPropertyValue('--w')});
+
+/* ---------- tabs ---------- */
+$$('[data-t]').forEach(function(b){b.onclick=function(){$$('[data-t]').forEach(function(x){x.classList.toggle('on',x===b)});$('#p-g').classList.toggle('on',b.dataset.t==='g');$('#p-b').classList.toggle('on',b.dataset.t==='b')}});
+
+/* ---------- todo ---------- */
+TODO.forEach(function(t){var b=document.createElement('button');b.className='td';b.innerHTML='<span><b>'+t[0]+'</b>'+(t[1]?'<br><span style="font-weight:500;font-size:25px">'+t[1]+'</span>':'')+'</span>';
+ b.onclick=function(){b.classList.toggle('on');$('#cnt').textContent=$$('.td.on').length+' / 7 prioritas'};$('#todo').appendChild(b)});
+
+/* ---------- team ---------- */
+var AVC=['#f7a3b6','#ffd35c','#b9dfa0','#cfe6f7','#f6a43c'];
+TEAM.forEach(function(t,i){var d=document.createElement('div');d.className='mem hov'+(i===0?' k':'');d.innerHTML='<div class="av" style="background:'+AVC[i%5]+'">'+t[0][0]+'</div><div><b>'+t[0]+'</b><small>'+t[1]+(t[2]?' · '+t[2]:'')+'</small></div>';$('#team').appendChild(d)});
+
+/* ---------- count-up & enter ---------- */
+function countUp(el){
+ var to=+el.dataset.count,dec=+el.dataset.dec||0,suf=el.dataset.suffix||'',t0=null,dur=1300;
+ function f(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=fmt(to*e,dec)+suf;if(k<1)requestAnimationFrame(f)}
+ el.textContent=fmt(0,dec)+suf;requestAnimationFrame(f);
+}
+function enter(s){
+ $$('[data-a]',s).forEach(function(e,i){if(!e.style.getPropertyValue('--i'))e.style.setProperty('--i',i)});
+ $$('[data-count]',s).forEach(countUp);
+ $$('.pg',s).forEach(function(c){c.style.strokeDasharray='0 600';var p=+c.dataset.p;setTimeout(function(){c.style.strokeDasharray=(p/100*722)+' 800'},60)});
+ $$('.tg .track i',s).forEach(function(i){i.style.width='0';setTimeout(function(){i.style.width=i.dataset.w},60)});
+ if(s.contains($('#fbars'))){$$('.fb .bar').forEach(function(b){b.style.width='0'});setTimeout(fbars,120)}
+ if(s.contains($('#sandwich'))){build()}
+}
+
+/* ---------- navigation ---------- */
+function fit(){var k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='scale('+k+')'}
+var dots=$('#dots');slides.forEach(function(s,i){var d=document.createElement('i');d.onclick=function(){go(i)};dots.appendChild(d);
+ var b=document.createElement('button');b.innerHTML='<b>'+(i+1)+'</b><span>'+s.dataset.title+'</span>';b.onclick=function(){go(i);ov(false)};$('#ovg').appendChild(b)});
+function go(n,nh){
+ n=Math.max(0,Math.min(slides.length-1,n));if(n===cur)return;
+ slides.forEach(function(s,i){s.classList.remove('active','before');if(i===n)s.classList.add('active');else if(i<n)s.classList.add('before')});
+ cur=n;$('#prog').style.width=((n+1)/slides.length*100)+'%';$('#ct').textContent=(n+1)+' / '+slides.length;
+ $$('#dots i').forEach(function(d,i){d.classList.toggle('on',i===n)});$$('#ovg button').forEach(function(b,i){b.classList.toggle('on',i===n)});
+ if(!nh)history.replaceState(null,'','#'+(n+1));
+ enter(slides[n]);
+}
+function ov(on){$('#ov').classList.toggle('on',on===undefined?!$('#ov').classList.contains('on'):on)}
+$('#bP').onclick=function(){go(cur-1)};$('#bN').onclick=function(){go(cur+1)};$('#bO').onclick=function(){ov()};
+$('#eL').onclick=function(){go(cur-1)};$('#eR').onclick=function(){go(cur+1)};
+$('#bF').onclick=function(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()};
+addEventListener('keydown',function(e){
+ if(e.key==='Escape'){ov(false);if(document.activeElement)document.activeElement.blur();return}
+ if(e.target.tagName==='INPUT'&&/Arrow/.test(e.key))return;
+ var k=e.key;
+ if(['ArrowRight','PageDown',' '].indexOf(k)>-1){e.preventDefault();go(cur+1)}
+ else if(['ArrowLeft','PageUp'].indexOf(k)>-1){e.preventDefault();go(cur-1)}
+ else if(k==='Home')go(0);else if(k==='End')go(slides.length-1);
+ else if(k==='g'||k==='G')ov();else if(k==='f'||k==='F')$('#bF').click();
+});
+var tx=null;addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',function(e){if(tx===null)return;var d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>70)go(cur+(d<0?1:-1));tx=null});
+/* parallax on cover */
+addEventListener('mousemove',function(e){if(cur!==0)return;var x=(e.clientX/innerWidth-.5),y=(e.clientY/innerHeight-.5);
+ $$('[data-depth]',slides[0]).forEach(function(el){var d=+el.dataset.depth;el.style.translate=(x*d*2)+'px '+(y*d*2)+'px'})});
+addEventListener('resize',fit);
+addEventListener('hashchange',function(){var n=parseInt(location.hash.slice(1),10);if(n)go(n-1,true)});
+fit();go((parseInt(location.hash.slice(1),10)||1)-1,true);
 })();
 </script>
 </body>
