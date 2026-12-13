@@ -205,7 +205,7 @@ function Bars3D({ mode, sel, onHover, onSelect, topRefs, baseRefs }) {
     onProject: (arr) => arr.forEach((a, i) => {
       const t = topRefs.current[i], b = baseRefs.current[i];
       if (t) { t.style.left = a.top.x + 'px'; t.style.top = a.top.y - 34 + 'px'; }
-      if (b) { b.style.left = a.base.x + 'px'; b.style.top = a.base.y + 26 + 'px'; }
+      if (b) { b.style.left = a.base.x + 'px'; b.style.top = a.base.y + 30 + 'px'; }
     }),
   }, []);
   useEffect(() => { sc.current && sc.current.setValues(FB.map((f) => (mode === 'p' ? f.porsi : f.rev))); }, [mode]);
@@ -226,7 +226,7 @@ function Jual() {
       <${P} i=${3} className="c3w" style="flex:none;width:980px;height:640px">
         ${mounted ? html`<${Bars3D} mode=${mode} sel=${sel} onHover=${setHov} onSelect=${setSel} topRefs=${topRefs} baseRefs=${baseRefs} />` : null}
         ${FB.map((x, i) => html`<div key=${'t' + i} ref=${(el) => { topRefs.current[i] = el; }} className="lbl3d" style=${css('font-size:30px')}>${mode === 'p' ? x.porsi + ' porsi' : 'Rp ' + fmt(x.rev / 1000) + 'rb'}</div>`)}
-        ${FB.map((x, i) => html`<div key=${'b' + i} ref=${(el) => { baseRefs.current[i] = el; }} className="lbl3d n">${x.n}</div>`)}
+        ${FB.map((x, i) => html`<div key=${'b' + i} ref=${(el) => { baseRefs.current[i] = el; }} className="lbl3d n">${x.n.split(' ')[0]}</div>`)}
       <//>
       <div className="col" style=${css('display:flex;flex-direction:column;gap:22px')}>
         <${P} i=${4} className="st yl hov"><div className="mono" style=${css('font-size:21px;opacity:.7')}>${f.n.toUpperCase()}</div>
@@ -294,6 +294,12 @@ function Target() {
 }
 
 /* ---------- 14 RESPONS ---------- */
+const REV = [
+  ['Dipan', 'Durian Musang King', 'Gila sih ini enak banget asli, gak nyesel beli di sini'],
+  ['Andika P.', 'Es Teler + Marshmallow', 'Rotinya empuk dan rasanya pas, tidak membuat enek. Kemasan rapi dan praktis.'],
+  ['Afif S.', 'Durian + Chocolate Sauce', 'Es krimnya kelihatan simpel, tapi rasanya worth the wait.'],
+  ['Aabid', 'Neapolitan', 'Roti lembut dan es krim enak. Saran: alur pengambilan pesanan diperjelas.'],
+];
 function Reviews() {
   const [ok, setOk] = useState(0);
   return html`<div style=${{ display: ok ? 'flex' : 'none', gap: 28, marginTop: 8, height: 250 }}>
@@ -302,17 +308,16 @@ function Reviews() {
   </div>`;
 }
 function Respons() {
-  const bub = (cls, rot, ml, small, text, i) => html`<${P} i=${i} style=${'margin-bottom:26px;margin-left:' + ml}><span className=${'bub ' + cls} style=${css('rotate:' + rot)}><small>${small}</small>${text}</span><//>`;
   return html`<div style=${css('display:flex;flex-direction:column;flex:1;min-height:0')}>
     <${P} className="kicker"><b>12</b>Respons konsumen<//>
-    <div className="row fill" style=${css('align-items:center;gap:90px')}>
-      <${P} i=${1} style="width:760px"><div className="score"><${Count} to=${4.9} dec=${1} /></div><div className="stars">★★★★★<i>★★★★★</i></div>
+    <div className="row fill" style=${css('align-items:center;gap:80px')}>
+      <${P} i=${1} style="width:640px"><div className="score"><${Count} to=${4.9} dec=${1} /></div><div className="stars">★★★★★<i>★★★★★</i></div>
         <p style=${css('margin-top:26px;font-size:30px;opacity:.85')}>rata-rata rating pada halaman ulasan Brread! Studio</p><//>
-      <div className="col"><${P} i=${2} className="mono" style="font-size:22px;margin-bottom:20px;color:var(--red)">RANGKUMAN KOMENTAR PEMBELI<//>
-        ${bub('', '-1deg', '0', 'roti', 'Roti bertekstur lembut', 3)}${bub('', '1deg', '70px', 'es krim', 'Es krim enak dan padat', 4)}${bub('', '-.5deg', '0', 'kemasan', 'Rapi dan praktis', 5)}${bub('s', '1.2deg', '40px', 'masukan', 'Alur dan jadwal pengambilan perlu diperjelas', 6)}
+      <div className="col"><${P} i=${2} className="mono" style="font-size:22px;margin-bottom:18px;color:var(--red)">ULASAN PEMBELI · brread-neon.vercel.app/reviews<//>
+        <div className="revs">${REV.map((r, i) => html`<${P} key=${i} i=${3 + i} className="rev"><div className="rh"><b>${r[0]}</b><span>★★★★★</span></div><small>${r[1]}</small><p>${r[2]}</p><//>`)}</div>
       </div>
     </div>
-    <${P} i=${7}><${Reviews} /><//>
+    <${P} i=${8}><${Reviews} /><//>
   </div>`;
 }
 

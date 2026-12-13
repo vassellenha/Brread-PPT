@@ -76,13 +76,13 @@ export class BarScene {
     this.canvas = canvas; this.w = w; this.h = h;
     this.r = baseRenderer(canvas, w, h, scale);
     this.scene = new THREE.Scene();
-    this.cam = new THREE.PerspectiveCamera(26, w / h, 0.1, 100);
-    this.cam.position.set(0.8, 5.2, 14.5); this.cam.lookAt(0, 1.9, 0);
+    this.cam = new THREE.PerspectiveCamera(31, w / h, 0.1, 100);
+    this.cam.position.set(0, 5.4, 15.5); this.cam.lookAt(0, 1.9, 0);
     lights(this.scene);
     this.items = items; this.cb = { onHover, onSelect, onProject };
     this.gap = 1.75; this.max = 4.6;
     const n = items.length;
-    this.floor = new THREE.Mesh(new THREE.BoxGeometry(n * this.gap + 1, 0.3, 2.6), new THREE.MeshStandardMaterial({ color: 0x3b1a0d, roughness: 0.7 }));
+    this.floor = new THREE.Mesh(new THREE.BoxGeometry(n * this.gap + 1, 0.3, 2.6), new THREE.MeshStandardMaterial({ color: 0xe6d3bd, roughness: 0.8 }));
     this.floor.position.y = -0.15; this.scene.add(this.floor);
     this.bars = items.map((it, i) => {
       const m = new THREE.Mesh(new THREE.BoxGeometry(1.15, 1, 1.15), new THREE.MeshStandardMaterial({ color: it.color, roughness: 0.4 }));
@@ -122,9 +122,8 @@ export class BarScene {
       b.scale.y = u.h; b.position.y = u.h / 2 + u.lift;
       b.scale.x = b.scale.z = 1 + u.lift * 0.25;
       b.material.emissive.setHex(i === this.hover ? 0x7a3a10 : i === this.sel ? 0x4a2a10 : 0x000000);
-      out.push({ top: this._proj(new THREE.Vector3(b.position.x, u.h + u.lift, 0)), base: this._proj(new THREE.Vector3(b.position.x, 0, 1.4)) });
+      out.push({ top: this._proj(new THREE.Vector3(b.position.x, u.h + u.lift, 0)), base: this._proj(new THREE.Vector3(b.position.x, -0.3, 1.3)) });
     });
-    this.scene.rotation.y = Math.sin(this.t * 0.5) * 0.06;
     this.cb.onProject && this.cb.onProject(out);
     this.r.render(this.scene, this.cam);
   }

@@ -304,3 +304,11 @@ input[type=range]:focus-visible{outline:4px solid var(--blue)}
 .stmt .sub{background:var(--mint);margin:0 -44px;padding:22px 44px;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
 .stmt .tot{background:var(--yellow);margin:0 -44px;padding:26px 44px;border-top:4px solid var(--ink);border-radius:0 0 26px 26px}
 .stmt .tot .v{font-size:68px}
+
+/* kartu ulasan */
+.revs{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.rev{background:#fff;border:4px solid var(--ink);border-radius:26px;box-shadow:7px 7px 0 var(--ink);padding:22px 28px}
+.rev .rh{display:flex;justify-content:space-between;align-items:baseline;font-size:30px}
+.rev .rh span{color:var(--orange);font-size:26px;letter-spacing:2px}
+.rev small{display:block;font-family:var(--mono);font-size:19px;opacity:.65;margin:4px 0 10px}
+.rev p{font-size:27px;line-height:1.35;font-weight:600}
