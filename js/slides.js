@@ -18,7 +18,7 @@ function Head({ n, kicker, hint, children }) {
 function Seg({ data, total, sel, onSel, height }) {
   return html`<div className="seg" style=${{ height: height || 130 }}>
     ${data.map((d, i) => html`<button key=${i} className=${sel === i ? 'on' : ''} title=${d.n}
-      style=${{ flexGrow: d.v, background: d.c }} onMouseEnter=${() => onSel(i)} onClick=${() => onSel(i)}>${d.v / total > 0.06 ? d.n : ''}</button>`)}
+      style=${{ flexGrow: d.v, background: d.c }} onMouseEnter=${() => onSel(i)} onClick=${() => onSel(i)}>${d.v / total > 0.06 ? (d.s || d.n) : ''}</button>`)}
   </div>`;
 }
 function Detail({ d, total, className, style }) {

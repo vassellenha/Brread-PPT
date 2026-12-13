@@ -26,7 +26,7 @@ export const SEG1 = [
 ];
 export const SEG2 = [
   { n: 'Rasa dasar + topping', v: 369000, c: '#e0445f', d: [['28 porsi · Rp 12.000–16.000', null]] },
-  { n: 'Matcha/Durian + topping', v: 137000, c: '#f6a43c', d: [['9 porsi · Rp 14.000–17.000', null]] },
+  { n: 'Matcha/Durian + topping', s: 'Matcha / Durian + topping', v: 137000, c: '#f6a43c', d: [['9 porsi · Rp 14.000–17.000', null]] },
   { n: 'Roti + rasa dasar', v: 300000, c: '#5aa7e0', d: [['29 porsi · Rp 10.000', null]] },
   { n: 'Roti + Matcha/Durian', v: 48000, c: '#b9dfa0', d: [['4 porsi · Rp 12.000', null]] },
   { n: 'Tambahan', v: 9000, c: '#f7a3b6', d: [['pembayaran tambahan topping, di luar porsi', null]] },
