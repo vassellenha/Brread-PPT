@@ -30,20 +30,14 @@ function Detail({ d, total, className, style }) {
 }
 
 /* ---------- 1 COVER ---------- */
-function Cover3D() {
-  const [ref] = useScene(BuilderScene, { w: 700, h: 700, still: true }, []);
-  return html`<canvas ref=${ref} className="cv3d" style=${{ width: 700, height: 700, cursor: 'grab' }} />`;
-}
 function Cover() {
-  const { mounted } = useActive();
   return html`<div className="row" style=${css('align-items:center;flex:1;gap:20px')}>
     <div className="col" style=${css('flex:1.1')}>
-      <${P}><span className="hint" style=${css('rotate:0deg;background:var(--cream)')}>Laporan Market Day · Kewirausahaan</span><//>
-      <${P} i=${1} style="margin-top:30px"><img src="img/image2.png" alt="Logo Brread!" style=${css('width:640px;filter:drop-shadow(8px 10px 0 rgba(59,26,13,.2))')} /><//>
+      <${P} i=${1}><img src="img/image2.png" alt="Logo Brread!" style=${css('width:640px;filter:drop-shadow(8px 10px 0 rgba(59,26,13,.2))')} /><//>
       <${P} i=${2} style="font-family:var(--disp);font-size:50px;margin:10px 0 36px">Es Krim Sandwich Singapore Style<//>
       <${P} i=${3} tag="p" style="font-size:28px;line-height:1.5;font-weight:600"><b>Kelompok 6</b> · S1SI-KJ-23-03 · Sistem Informasi<br />Fakultas Rekayasa Industri · Telkom University Kampus Jakarta · 2026<br /><span style=${css('font-weight:500')}>Dosen: Muhammad Ardiansyah, S.Kom., M.M</span><//>
     </div>
-    <${P} i=${2} style="flex:none;width:700px;height:700px;position:relative">${mounted ? html`<${Cover3D} />` : null}<//>
+    <${P} i=${2} style="flex:none;width:700px;height:700px"><img src="https://brread-neon.vercel.app/img/marketing/hero-held.jpg" alt="Es krim sandwich Brread! dengan sprinkles" style=${css('width:100%;height:100%;object-fit:cover;border-radius:50%;display:block')} /><//>
   </div>`;
 }
 
@@ -301,7 +295,7 @@ const REV = [
   ['Afif S.', 'Durian Musang King + Chocolate Sauce', 4, 'Es krimnya kelihatan simpel, tapi rasanya worth the wait. Mungkin mohon diperbaiki waktu pengambilan pesanan nya agar tidak sulit dalam mencari jadwal pick up nya', ['9?v=1797155644']],
   ['Nopal', 'Neapolitan + Marshmallow Mini', 5, 'Es krim Neapolitan sabi sih', ['8?v=1797155487']],
   ['Irgi R.', 'Matcha + Rainbow Sprinkles', 5, 'Gw nyesel belinya, gw nyesel cmn beli 1', ['4?v=1795692696', '5?v=1795692766']],
-  ['Dipan', 'Durian Musang King', 5, 'Gila sih ini enak banget asli, gak nyesel beli di sini', ['6?v=1795773393']],
+  ['Dipan', 'Durian Musang King', 5, 'Gila sih ini enak banget asli, gak nyesel beli di sini', []],
   ['Fadking', 'Matcha + Marshmallow Mini', 5, 'dingin banget mas kayak sikap dia ke aku🥴🥶', ['1?v=1795691560', '3?v=1795692795']],
   ['Dhias A.', 'Matcha', 5, 'jujurly enak parah brread ini sekali gigit langsung nagih next time mau cobain varian rasa yang lain lagi ah', ['7?v=1795776644']],
 ];
@@ -324,9 +318,9 @@ function Lightbox({ i, setI }) {
   });
   return html`<div className="lb" onClick=${() => setI(null)}>
     <div className="lbc" onClick=${(e) => e.stopPropagation()}>
-      <div className="lbp"><img src=${photo(r[4][ph])} alt=${'Foto dari ' + r[0]} />
+      ${r[4].length ? html`<div className="lbp"><img src=${photo(r[4][ph])} alt=${'Foto dari ' + r[0]} />
         ${r[4].length > 1 ? html`<div className="lbt">${r[4].map((id, k) => html`<button key=${id} className=${k === ph ? 'on' : ''} onClick=${() => setPh(k)}><img src=${photo(id)} alt=${'Foto ' + (k + 1)} /></button>`)}</div>` : null}
-      </div>
+      </div>` : null}
       <div className="lbi"><h3>${r[0]}</h3><${Stars} n=${r[2]} /><small>${r[1]}</small><p>“${r[3]}”</p>
         <div className="lbn"><button onClick=${() => go(-1)} aria-label="Ulasan sebelumnya">←</button><span>${i + 1} / ${REV.length}</span><button onClick=${() => go(1)} aria-label="Ulasan berikutnya">→</button><button onClick=${() => setI(null)}>Tutup</button></div>
       </div>
@@ -334,25 +328,21 @@ function Lightbox({ i, setI }) {
   </div>`;
 }
 
-function Respons() {
+function Respons({ from = 0, page = 1 }) {
   const { active } = useActive();
   const [sel, setSel] = useState(null);
   useEffect(() => { if (!active) setSel(null); }, [active]);
   return html`<div style=${css('display:flex;flex-direction:column;flex:1;min-height:0')}>
-    <${P} className="kicker"><b>12</b>Respons konsumen<//>
-    <div className="row fill" style=${css('align-items:center;gap:60px')}>
-      <${P} i=${1} style="width:560px"><div className="score"><${Count} to=${4.9} dec=${1} /></div><div className="stars">★★★★★<i>★★★★★</i></div>
-        <p style=${css('margin-top:26px;font-size:30px;opacity:.85')}>rata-rata rating pada halaman ulasan Brread! Studio</p>
-        <p className="mono" style=${css('margin-top:18px;font-size:22px;color:var(--red)')}>klik foto untuk baca ulasan</p><//>
-      <div className="col"><${P} i=${2} className="mono" style="font-size:22px;margin-bottom:18px;color:var(--red)">ULASAN PEMBELI · brread-neon.vercel.app/reviews<//>
-        <div className="rvws">${REV.map((r, i) => html`<${P} key=${r[0]} i=${3 + i}><button className="rvw" onClick=${() => setSel(i)}>
-          <img src=${photo(r[4][0])} alt=${'Foto dari ' + r[0]} />
-          <span className="rvw-nm"><b>${r[0]}</b><${Stars} n=${r[2]} /></span></button><//>`)}</div>
-      </div>
-    </div>
+    <${P} className="kicker"><b>12</b>Respons konsumen · ${page}/2<//>
+    <${P} i=${1} className="rvh"><span className="sc">4,9</span><span className="rs">★★★★★</span><p>rata-rata rating pada halaman ulasan Brread! Studio<br /><small>brread-neon.vercel.app/reviews</small></p><//>
+    <div className="rvws">${REV.slice(from, from + 4).map((r, i) => html`<${P} key=${r[0]} i=${2 + i}><button className="rvw" onClick=${() => setSel(from + i)}>
+      ${r[4].length ? html`<img src=${photo(r[4][0])} alt=${'Foto dari ' + r[0]} />` : html`<span className="rvq">“${r[3]}”</span>`}
+      <span className="rvw-nm"><b>${r[0]}</b><${Stars} n=${r[2]} /><small>${r[1]}</small></span>
+      ${r[4].length ? html`<span className="rvt">${r[3]}</span>` : null}</button><//>`)}</div>
     ${sel === null ? null : html`<${Lightbox} i=${sel} setI=${setSel} />`}
   </div>`;
 }
+const Respons2 = () => html`<${Respons} from=${4} page=${2} />`;
 
 /* ---------- 15 EVALUASI ---------- */
 function Evaluasi() {
@@ -398,7 +388,8 @@ export const SLIDES = [
   { t: 'Laba rugi', bg: BG, C: LabaRugi, steps: 0 },
   { t: 'Performa keuangan', bg: BG, C: Performa, steps: 0 },
   { t: 'Target vs realisasi', bg: BG, C: Target, steps: 0 },
-  { t: 'Respons konsumen', bg: BG, C: Respons, steps: 0 },
+  { t: 'Respons konsumen 1', bg: BG, C: Respons, steps: 0 },
+  { t: 'Respons konsumen 2', bg: BG, C: Respons2, steps: 0 },
   { t: 'Evaluasi', bg: BG, C: Evaluasi, steps: 1 },
   { t: 'Tim & terima kasih', bg: BG, C: Tim, steps: 0 },
 ];
