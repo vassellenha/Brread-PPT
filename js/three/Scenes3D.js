@@ -105,6 +105,7 @@ export class BarScene {
     this.setValues(items.map((i) => i.value));
     this._loop = this._loop.bind(this); this.raf = requestAnimationFrame(this._loop);
   }
+  select(i) { this.sel = i; }
   setValues(vals) {
     const mx = Math.max(...vals);
     this.bars.forEach((b, i) => { b.userData.t = Math.max(0.05, (vals[i] / mx) * this.max); });

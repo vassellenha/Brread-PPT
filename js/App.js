@@ -6,14 +6,15 @@ const { useState, useEffect, useRef, useMemo, useCallback } = React;
 const N = SLIDES.length;
 const clamp = (n) => Math.max(0, Math.min(N - 1, n));
 
-function SlideWrap({ i, cur, s }) {
+function SlideWrap({ i, cur, s, step }) {
   const active = i === cur;
   const [m, setM] = useState(false);
   useEffect(() => {
     const t = setTimeout(() => setM(active), active ? 260 : 900);
     return () => clearTimeout(t);
   }, [active]);
-  const val = useMemo(() => ({ active, mounted: m, i }), [active, m, i]);
+  const st = active ? step : 0;
+  const val = useMemo(() => ({ active, mounted: m, i, step: st }), [active, m, i, st]);
   const cls = 'slide' + (s.cls ? ' ' + s.cls : '') + (active ? ' active' : i < cur ? ' before' : '');
   return html`<section className=${cls} aria-hidden=${!active}><${ActiveCtx.Provider} value=${val}><${s.C} /><//></section>`;
 }
@@ -55,6 +56,9 @@ class Boundary extends React.Component {
 export function App() {
   const init = () => { const n = parseInt(location.hash.slice(1), 10); return n >= 1 && n <= N ? n - 1 : 0; };
   const [idx, setIdx] = useState(init);
+  const [step, setStepState] = useState(0);
+  const stepRef = useRef(0);
+  const setStep = (n) => { stepRef.current = n; setStepState(n); };
   const [scale, setScale] = useState(1);
   const [ov, setOv] = useState(false);
   const [frost, setFrost] = useState(false);
@@ -85,16 +89,19 @@ export function App() {
     const el = stageRef.current; if (!el) return;
     el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake');
   };
-  const goTo = useCallback((n) => {
-    idxRef.current = n; setIdx(n);
+  const goTo = useCallback((n, st = 0) => {
+    idxRef.current = n; setIdx(n); stepRef.current = st; setStepState(st);
     history.replaceState(null, '', '#' + (n + 1));
     if (bgRef.current) bgRef.current.setSlide(n);
   }, []);
   const move = useCallback((d) => {
-    const cur = idxRef.current, n = clamp(cur + d), bg = bgRef.current;
-    if (n !== cur) goTo(n);
-    if (bg) { bg.press(d); if (n === cur) bg.bump(d); }
-    if (n === cur) shake();
+    const cur = idxRef.current, bg = bgRef.current, st = stepRef.current;
+    if (bg) bg.press(d);
+    if (d > 0 && st < SLIDES[cur].steps) { setStep(st + 1); return; }
+    if (d < 0 && st > 0) { setStep(st - 1); return; }
+    const n = clamp(cur + d);
+    if (n !== cur) goTo(n, d < 0 ? SLIDES[n].steps : 0);
+    else { if (bg) bg.bump(d); shake(); }
   }, [goTo]);
   const jump = useCallback((n) => { if (n !== idxRef.current) goTo(n); }, [goTo]);
 
@@ -112,7 +119,7 @@ export function App() {
     let tx = null;
     const ts = (e) => { tx = e.touches[0].clientX; };
     const te = (e) => { if (tx == null) return; const d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 70) move(d < 0 ? 1 : -1); tx = null; };
-    const hc = () => { const n = parseInt(location.hash.slice(1), 10); if (n >= 1 && n <= N && n - 1 !== idxRef.current) { idxRef.current = n - 1; setIdx(n - 1); bgRef.current && bgRef.current.setSlide(n - 1); } };
+    const hc = () => { const n = parseInt(location.hash.slice(1), 10); if (n >= 1 && n <= N && n - 1 !== idxRef.current) { idxRef.current = n - 1; stepRef.current = 0; setStepState(0); setIdx(n - 1); bgRef.current && bgRef.current.setSlide(n - 1); } };
     addEventListener('keydown', key); addEventListener('touchstart', ts, { passive: true }); addEventListener('touchend', te); addEventListener('hashchange', hc);
     return () => { removeEventListener('keydown', key); removeEventListener('touchstart', ts); removeEventListener('touchend', te); removeEventListener('hashchange', hc); };
   }, [move, jump]);
@@ -124,7 +131,7 @@ export function App() {
     <div id="viewport"><div id="stage" ref=${stageRef}>
       <div className="bgl" style=${{ background: SLIDES[idx].bg }}></div>
       <canvas id="gl" ref=${glRef}></canvas>
-      ${SLIDES.map((s, i) => html`<${SlideWrap} key=${i} i=${i} cur=${idx} s=${s} />`)}
+      ${SLIDES.map((s, i) => html`<${SlideWrap} key=${i} i=${i} cur=${idx} s=${s} step=${step} />`)}
       <div id="prog" style=${{ width: ((idx + 1) / N) * 100 + '%' }}></div>
     </div></div>
     <${Hud} bgRef=${bgRef} />
@@ -132,6 +139,7 @@ export function App() {
       <button onClick=${() => move(-1)} aria-label="Sebelumnya">←</button>
       <div className="dots">${SLIDES.map((s, i) => html`<i key=${i} className=${i === idx ? 'on' : ''} onClick=${() => jump(i)}></i>`)}</div>
       <span className="ct">${idx + 1} / ${N}</span>
+      ${SLIDES[idx].steps ? html`<span className="sp">${Array.from({ length: SLIDES[idx].steps + 1 }, (_, k) => html`<i key=${k} className=${k <= step ? 'on' : ''}></i>`)}</span>` : null}
       <button onClick=${() => move(1)} aria-label="Berikutnya">→</button>
       <button onClick=${() => setOv((v) => !v)}>Daftar</button>
       <button onClick=${toggleFs}>Layar penuh</button>

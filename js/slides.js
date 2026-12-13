@@ -1,4 +1,4 @@
-import { html, React, css, P, ActiveCtx, FxCtx, useActive, Count, useScene, Tilt, fmt, rp } from './core.js';
+import { html, React, css, P, ActiveCtx, FxCtx, useActive, useStep, fc, Count, useScene, Tilt, fmt, rp } from './core.js';
 import { FLAVORS, TOPPINGS } from './three/sandwich.js';
 import { BuilderScene, BarScene, DonutScene } from './three/Scenes3D.js';
 import { STEPS, TL, FLIP, SEG1, SEG2, FB, FB_COL, WF, TODO, TEAM, GOOD, BAD } from './data.js';
@@ -42,13 +42,14 @@ function Cover() {
       <${P} i=${3} className="badge float" style="width:230px;height:230px;left:0;top:480px;background:var(--orange);font-size:34px"><div>71<br /><span style=${css('font-size:26px;font-family:var(--body);font-weight:800')}>porsi terjual</span></div><//>
       <${P} i=${4} className="badge" style="width:200px;height:200px;right:20px;top:560px;background:var(--blue2);font-size:44px;rotate:8deg"><div>55,3%<br /><span style=${css('font-size:22px;font-family:var(--body);font-weight:800')}>ROI</span></div><//>
     </div>
-    <${P} i=${6} className="tip"><span className="hint" style=${css('rotate:0deg')}>Tips: tekan ← → berulang kali dan lihat reaksinya</span><//>
+    <${P} i=${6} className="tip"><span className="hint" style=${css('rotate:0deg')}>Navigasi: tekan → untuk menelusuri tiap bagian slide · tekan cepat berkali-kali untuk kejutan</span><//>
   </div>`;
 }
 
 /* ---------- 2 HASIL ---------- */
 function Hasil() {
-  const tile = (cls, rot, label, body, i) => html`<${P} i=${i} style=${'rotate:' + rot}>
+  const { step } = useActive();
+  const tile = (cls, rot, label, body, i) => html`<${P} i=${i} className=${fc(step, i - 2).trim()} style=${'rotate:' + rot}>
     <${Tilt} className=${'st tile ' + cls}><div className="l">${label}</div><div className="n">${body}</div><//><//>`;
   return html`<div>
     <${P} className="kicker"><b>01</b>Ringkasan eksekutif<//>
@@ -72,6 +73,8 @@ function Builder3D({ fl, tp }) {
 function Produk() {
   const { mounted } = useActive(); const fx = useContext(FxCtx);
   const [fl, setFl] = useState('neo'), [tp, setTp] = useState('none');
+  const PL = [['neo', 'none'], ['choco', 'marsh'], ['matcha', 'sprk'], ['durian', 'gummy']];
+  useStep((s) => { setFl(PL[s][0]); setTp(PL[s][1]); if (s > 0) fx.burst(14); });
   const f = FLAVORS[fl], t = TOPPINGS[tp], tot = 3000 + f.p + t.p, hpp = f.c + 1233 + 715, gk = 3000 + f.p - hpp;
   return html`<div className="row" style=${css('flex:1;min-height:0;flex-direction:column;gap:0')}>
     <${Head} n="02" kicker="Produk & harga" hint="simulasi: seret sandwich, pilih rasa & topping">Produk dan <em>harga jual</em><//>
@@ -104,6 +107,7 @@ function Produk() {
 /* ---------- 4 STUDIO + ALUR ---------- */
 function Studio() {
   const [s, setS] = useState(0);
+  useStep((k) => setS(k));
   return html`<div className="row" style=${css('flex:1;min-height:0;flex-direction:column;gap:0')}>
     <${Head} n="03" kicker="Situs & operasional" hint="interaktif: pilih langkah">Alur pemesanan <em>terintegrasi</em><//>
     <div className="row fill" style=${css('gap:56px')}>
@@ -125,6 +129,7 @@ function Studio() {
 /* ---------- 5 TIMELINE ---------- */
 function Timeline() {
   const [s, setS] = useState(0);
+  useStep((k) => setS(k));
   return html`<div className="row" style=${css('flex:1;min-height:0;flex-direction:column;gap:0')}>
     <${Head} n="04" kicker="Persiapan & pemasaran" hint="interaktif: pilih tahapan">Strategi pemasaran <em>bertahap</em><//>
     <${P} i=${2} className="rail">${TL.map((t, i) => html`<button key=${i} className=${'node' + (s === i ? ' on' : '')} onClick=${() => setS(i)}><i></i>${t[0]}<small>${t[1]}</small></button>`)}<//>
@@ -137,7 +142,8 @@ function Timeline() {
 
 /* ---------- 6 DOKUMENTASI ---------- */
 function Dok() {
-  const pol = (src, alt, cap, st, i, pos) => html`<${P} i=${i} className="pol" style=${st}><div className="tape"></div><img src=${src} alt=${alt} style=${css(pos || '')} /><span>${cap}</span><//>`;
+  const { step } = useActive();
+  const pol = (src, alt, cap, st, i, pos) => html`<${P} i=${i} className=${'pol' + fc(step, i - 2)} style=${st}><div className="tape"></div><img src=${src} alt=${alt} style=${css(pos || '')} /><span>${cap}</span><//>`;
   return html`<div style=${css('display:flex;flex-direction:column;flex:1')}>
     <${P} className="kicker"><b>05</b>Dokumentasi<//>
     <${P} tag="h2" i=${1}>Dokumentasi <em>pelaksanaan</em><//>
@@ -154,6 +160,7 @@ function Kendala() {
   const fx = useContext(FxCtx);
   const [on, setOn] = useState([false, false, false, false]);
   const tg = (i) => { setOn((o) => o.map((v, k) => (k === i ? !v : v))); fx.burst(12); };
+  useStep((s) => { setOn(FLIP.map((_, k) => k < s)); if (s > 0) fx.burst(14); });
   return html`<div style=${css('display:flex;flex-direction:column;flex:1;min-height:0')}>
     <${Head} n="06" kicker="Kendala & solusi" hint="interaktif: klik kartu">Kendala operasional dan <em>mitigasinya</em><//>
     <${P} i=${3} className="flips">${FLIP.map((f, i) => html`<div key=${i} className=${'flip' + (on[i] ? ' on' : '')} tabIndex=${0} role="button" onClick=${() => tg(i)} onKeyDown=${(e) => { if (e.key === 'Enter') tg(i); }}>
@@ -162,19 +169,21 @@ function Kendala() {
 }
 
 /* ---------- 8 BELANJA (3D donut) ---------- */
-function Donut3D({ onHover, onSelect }) {
-  const [ref] = useScene(DonutScene, { w: 760, h: 640, data: SEG1, onHover, onSelect }, []);
+function Donut3D({ onHover, onSelect, sel }) {
+  const [ref, sc] = useScene(DonutScene, { w: 760, h: 640, data: SEG1, onHover, onSelect }, []);
+  useEffect(() => { sc.current && sc.current.select(sel); }, [sel]);
   return html`<canvas ref=${ref} className="cv3d" style=${{ width: 760, height: 640, cursor: 'pointer' }} />`;
 }
 function Belanja() {
   const { mounted } = useActive();
   const [sel, setSel] = useState(0), [hov, setHov] = useState(-1);
   const cur = hov >= 0 ? hov : sel;
+  useStep((s) => setSel(s));
   return html`<div style=${css('display:flex;flex-direction:column;flex:1;min-height:0')}>
     <${Head} n="07" kicker="Modal & biaya" hint="interaktif: arahkan atau klik irisan">Alokasi belanja <em>Rp 655.000</em><//>
     <div className="row fill" style=${css('gap:40px')}>
       <${P} i=${3} style="flex:none;width:760px;height:640px;position:relative">
-        ${mounted ? html`<${Donut3D} onHover=${setHov} onSelect=${setSel} />` : null}
+        ${mounted ? html`<${Donut3D} onHover=${setHov} onSelect=${setSel} sel=${sel} />` : null}
         <div style=${css('position:absolute;left:0;right:0;top:50%;margin-top:-52px;text-align:center;pointer-events:none')}><div className="mono" style=${css('font-size:20px;opacity:.7')}>TOTAL</div><div style=${css('font-family:var(--disp);font-size:46px;line-height:1.1')}>Rp 655.000</div></div>
       <//>
       <div className="col" style=${css('display:flex;flex-direction:column;gap:26px')}>
@@ -189,7 +198,7 @@ function Belanja() {
 }
 
 /* ---------- 9 PENJUALAN (3D bars) ---------- */
-function Bars3D({ mode, onHover, onSelect, topRefs, baseRefs }) {
+function Bars3D({ mode, sel, onHover, onSelect, topRefs, baseRefs }) {
   const items = FB.map((f, i) => ({ color: FB_COL[i], value: f.porsi }));
   const [ref, sc] = useScene(BarScene, {
     w: 980, h: 640, items, onHover, onSelect,
@@ -200,6 +209,7 @@ function Bars3D({ mode, onHover, onSelect, topRefs, baseRefs }) {
     }),
   }, []);
   useEffect(() => { sc.current && sc.current.setValues(FB.map((f) => (mode === 'p' ? f.porsi : f.rev))); }, [mode]);
+  useEffect(() => { sc.current && sc.current.select(sel); }, [sel]);
   return html`<canvas ref=${ref} className="cv3d" style=${{ width: 980, height: 640, cursor: 'default' }} />`;
 }
 function Jual() {
@@ -207,6 +217,7 @@ function Jual() {
   const [mode, setMode] = useState('p'), [hov, setHov] = useState(-1), [sel, setSel] = useState(0), [seg, setSeg] = useState(0);
   const topRefs = useRef([]), baseRefs = useRef([]);
   const cur = hov >= 0 ? hov : sel, f = FB[cur];
+  useStep((s) => { if (s < 5) { setSel(s); setMode('p'); } else { setSel(0); setMode('r'); } });
   return html`<div style=${css('display:flex;flex-direction:column;flex:1;min-height:0')}>
     <div className="row" style=${css('align-items:flex-end')}>
       <div className="col"><${P} className="kicker"><b>08</b>Hasil penjualan<//><${P} tag="h2" i=${1} style="margin-bottom:26px">Neapolitan memimpin <em>penjualan</em><//></div>
@@ -214,7 +225,7 @@ function Jual() {
     </div>
     <div className="row fill" style=${css('gap:44px')}>
       <${P} i=${3} className="c3w" style="flex:none;width:980px;height:640px">
-        ${mounted ? html`<${Bars3D} mode=${mode} onHover=${setHov} onSelect=${setSel} topRefs=${topRefs} baseRefs=${baseRefs} />` : null}
+        ${mounted ? html`<${Bars3D} mode=${mode} sel=${sel} onHover=${setHov} onSelect=${setSel} topRefs=${topRefs} baseRefs=${baseRefs} />` : null}
         ${FB.map((x, i) => html`<div key=${'t' + i} ref=${(el) => { topRefs.current[i] = el; }} className="lbl3d" style=${css('font-size:30px')}>${mode === 'p' ? x.porsi + ' porsi' : 'Rp ' + fmt(x.rev / 1000) + 'rb'}</div>`)}
         ${FB.map((x, i) => html`<div key=${'b' + i} ref=${(el) => { baseRefs.current[i] = el; }} className="lbl3d n">${x.n}</div>`)}
       <//>
@@ -232,7 +243,8 @@ function Jual() {
 
 /* ---------- 10 LABA RUGI ---------- */
 function LabaRugi() {
-  const [s, setS] = useState(4); const mx = 911000, H = 330;
+  const [s, setS] = useState(0); const mx = 911000, H = 330;
+  useStep((k) => setS(k));
   return html`<div style=${css('display:flex;flex-direction:column;flex:1;min-height:0')}>
     <${Head} n="09" kicker="Laba rugi" hint="interaktif: pilih batang">Dari Rp 911.000 <em>ke Rp 276.735</em><//>
     <${P} i=${2} className="wf">${WF.map((w, i) => html`<div key=${i} className=${'wc' + (s === i ? ' on' : '')} style=${{ '--h': (w[2] / mx) * H + 'px', '--y': (w[1] / mx) * H + 'px' }} onMouseEnter=${() => setS(i)} onClick=${() => setS(i)}>
@@ -254,6 +266,7 @@ function Sim({ title, hpp, base, min, max, v, set }) {
 function Simulasi() {
   const fx = useContext(FxCtx);
   const [a, setA] = useState(12000), [b, setB] = useState(10000);
+  useStep((s) => { setA(s >= 1 ? 13000 : 12000); setB(10000); if (s > 0) fx.burst(24); });
   return html`<div style=${css('display:flex;flex-direction:column;flex:1;min-height:0')}>
     <${Head} n="10" kicker="HPP & margin" hint="interaktif: geser slider">Simulasi harga <em>dan margin</em><//>
     <div className="row fill" style=${css('gap:50px')}>
@@ -266,8 +279,8 @@ function Simulasi() {
 
 /* ---------- 12 PERFORMA ---------- */
 function Ring({ p, to, dec, suffix, label, i }) {
-  const { active } = useActive();
-  return html`<${P} i=${i} className="st ring hov"><svg viewBox="0 0 300 300"><circle className="tr" cx="150" cy="150" r="115" /><circle className="pg" cx="150" cy="150" r="115" style=${{ strokeDasharray: (active ? (p / 100) * 722 : 0) + ' 800' }} /></svg>
+  const { active, step } = useActive();
+  return html`<${P} i=${i} className=${'st ring hov' + fc(step, i - 2)}><svg viewBox="0 0 300 300"><circle className="tr" cx="150" cy="150" r="115" /><circle className="pg" cx="150" cy="150" r="115" style=${{ strokeDasharray: (active ? (p / 100) * 722 : 0) + ' 800' }} /></svg>
     <div className="ov"><${Count} to=${to} dec=${dec} suffix=${suffix} /></div><div className="l">${label}</div><//>`;
 }
 function Performa() {
@@ -289,8 +302,8 @@ function Performa() {
 
 /* ---------- 13 TARGET ---------- */
 function Target() {
-  const { active } = useActive();
-  const row = (lab, pct, wd, sub, i) => html`<${P} i=${i} className="tg"><div className="head"><span>${lab}</span><b><${Count} to=${pct} suffix="%" /></b></div>
+  const { active, step } = useActive();
+  const row = (lab, pct, wd, sub, i) => html`<${P} i=${i} className=${'tg' + fc(step, i - 2)}><div className="head"><span>${lab}</span><b><${Count} to=${pct} suffix="%" /></b></div>
     <div className="track"><i style=${{ width: active ? wd + '%' : '0%' }}></i><u></u></div><div className="sub">${sub}</div><//>`;
   return html`<div>
     <${P} className="kicker"><b>12</b>Target vs realisasi<//>
@@ -303,7 +316,8 @@ function Target() {
 
 /* ---------- 14 RESPONS ---------- */
 function Respons() {
-  const bub = (cls, rot, ml, small, text, i) => html`<${P} i=${i} style=${'margin-bottom:30px;margin-left:' + ml}><span className=${'bub ' + cls} style=${css('rotate:' + rot)}><small>${small}</small>${text}</span><//>`;
+  const { step } = useActive();
+  const bub = (cls, rot, ml, small, text, i) => html`<${P} i=${i} className=${fc(step, i - 3).trim()} style=${'margin-bottom:30px;margin-left:' + ml}><span className=${'bub ' + cls} style=${css('rotate:' + rot)}><small>${small}</small>${text}</span><//>`;
   return html`<div style=${css('display:flex;flex-direction:column;flex:1')}>
     <${P} className="kicker"><b>13</b>Respons konsumen<//>
     <div className="row fill" style=${css('align-items:center;gap:90px')}>
@@ -320,6 +334,7 @@ function Respons() {
 function Evaluasi() {
   const fx = useContext(FxCtx); const [t, setT] = useState('g');
   const L = t === 'g' ? GOOD : BAD;
+  useStep((s) => setT(s ? 'b' : 'g'));
   return html`<div>
     <${P} className="kicker"><b>14</b>Evaluasi<//>
     <${P} tag="h2" i=${1}>Kekuatan dan <em>area perbaikan</em><//>
@@ -332,6 +347,7 @@ function Evaluasi() {
 function Rekom() {
   const fx = useContext(FxCtx); const [on, setOn] = useState(TODO.map(() => false));
   const n = on.filter(Boolean).length;
+  useStep((s) => { setOn(TODO.map((_, k) => k < s)); if (s > 0) fx.burst(22); });
   return html`<div style=${css('display:flex;flex-direction:column;flex:1')}>
     <div className="row" style=${css('align-items:flex-end')}>
       <div className="col"><${P} className="kicker"><b>15</b>Rekomendasi<//><${P} tag="h2" i=${1} style="margin-bottom:22px">Rencana pengembangan <em>tujuh langkah</em><//></div>
@@ -360,21 +376,21 @@ function Tim() {
 }
 
 export const SLIDES = [
-  { t: 'Cover', bg: '#f7a3b6', cls: 'cover', C: Cover },
-  { t: 'Hasil sekilas', bg: '#fff1dc', C: Hasil },
-  { t: 'Produk & harga (3D)', bg: '#fff1dc', C: Produk },
-  { t: 'Situs & alur penjualan', bg: '#fcd3dc', C: Studio },
-  { t: 'Persiapan & pemasaran', bg: '#fff1dc', C: Timeline },
-  { t: 'Dokumentasi', bg: '#cfe6f7', C: Dok },
-  { t: 'Kendala & mitigasi', bg: '#3b1a0d', cls: 'bg-ink', C: Kendala },
-  { t: 'Modal & belanja (3D)', bg: '#fff1dc', C: Belanja },
-  { t: 'Penjualan per rasa (3D)', bg: '#fcd3dc', C: Jual },
-  { t: 'Laba rugi', bg: '#fff1dc', C: LabaRugi },
-  { t: 'Simulasi harga & margin', bg: '#cfe6f7', C: Simulasi },
-  { t: 'Performa keuangan', bg: '#fff1dc', C: Performa },
-  { t: 'Target vs realisasi', bg: '#f6a43c', C: Target },
-  { t: 'Respons konsumen', bg: '#3b1a0d', cls: 'bg-ink', C: Respons },
-  { t: 'Evaluasi', bg: '#fff1dc', C: Evaluasi },
-  { t: 'Rekomendasi', bg: '#fcd3dc', C: Rekom },
-  { t: 'Tim & terima kasih', bg: '#f7a3b6', C: Tim },
+  { t: 'Cover', bg: '#f7a3b6', cls: 'cover', C: Cover, steps: 0 },
+  { t: 'Hasil sekilas', bg: '#fff1dc', C: Hasil, steps: 4 },
+  { t: 'Produk & harga (3D)', bg: '#fff1dc', C: Produk, steps: 3 },
+  { t: 'Situs & alur penjualan', bg: '#fcd3dc', C: Studio, steps: 4 },
+  { t: 'Persiapan & pemasaran', bg: '#fff1dc', C: Timeline, steps: 3 },
+  { t: 'Dokumentasi', bg: '#cfe6f7', C: Dok, steps: 3 },
+  { t: 'Kendala & mitigasi', bg: '#3b1a0d', cls: 'bg-ink', C: Kendala, steps: 4 },
+  { t: 'Modal & belanja (3D)', bg: '#fff1dc', C: Belanja, steps: 4 },
+  { t: 'Penjualan per rasa (3D)', bg: '#fcd3dc', C: Jual, steps: 5 },
+  { t: 'Laba rugi', bg: '#fff1dc', C: LabaRugi, steps: 4 },
+  { t: 'Simulasi harga & margin', bg: '#cfe6f7', C: Simulasi, steps: 1 },
+  { t: 'Performa keuangan', bg: '#fff1dc', C: Performa, steps: 4 },
+  { t: 'Target vs realisasi', bg: '#f6a43c', C: Target, steps: 3 },
+  { t: 'Respons konsumen', bg: '#3b1a0d', cls: 'bg-ink', C: Respons, steps: 4 },
+  { t: 'Evaluasi', bg: '#fff1dc', C: Evaluasi, steps: 1 },
+  { t: 'Rekomendasi', bg: '#fcd3dc', C: Rekom, steps: 7 },
+  { t: 'Tim & terima kasih', bg: '#f7a3b6', C: Tim, steps: 0 },
 ];

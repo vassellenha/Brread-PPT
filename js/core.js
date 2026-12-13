@@ -4,7 +4,7 @@ import htm from 'htm';
 export const html = htm.bind(React.createElement);
 export { React };
 
-export const ActiveCtx = createContext({ active: false, mounted: false, i: 0 });
+export const ActiveCtx = createContext({ active: false, mounted: false, i: 0, step: 0 });
 export const FxCtx = createContext({ burst() {}, press() {} });
 export const ScaleCtx = createContext(1);
 
@@ -32,6 +32,16 @@ export function P({ i = 0, tag = 'div', className, style, children, ...rest }) {
 }
 
 export function useActive() { return useContext(ActiveCtx); }
+
+/** Runs apply(step) whenever the slide becomes active or its step changes. */
+export function useStep(apply) {
+  const { active, step } = useContext(ActiveCtx);
+  const f = useRef(apply); f.current = apply;
+  useEffect(() => { if (active) f.current(step); }, [active, step]);
+  return step;
+}
+/** Focus / dim class for the part k (0-based) that step k+1 spotlights. */
+export const fc = (step, k) => (step === k + 1 ? ' foc' : step > 0 ? ' dm' : '');
 
 export function useCount(to, { dec = 0, prefix = '', suffix = '', dur = 1300 } = {}) {
   const { active } = useContext(ActiveCtx);
